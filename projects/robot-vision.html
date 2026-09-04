@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《机器人技术》课程报告正文第2至26页网页转换">
+  <title>移动机器人与机械臂综合实践 · 林芝叶</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/report.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <header class="topbar report-topbar">
+    <a class="brand" href="../index.html">林芝叶</a>
+    <nav class="nav">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#projects">Projects</a>
+    </nav>
+    <nav class="report-language" aria-label="Language"><a href="robot-vision-en.html">EN</a><a href="robot-vision-ja.html">日本語</a><a href="robot-vision.html" class="active" aria-current="page">中文</a></nav>
+  </header>
+
+  <div class="report-shell">
+    <aside class="report-sidebar" aria-label="报告目录">
+      <p class="report-kicker">REPORT BODY · SOURCE PAGES 2–26</p>
+      <a class="report-home-link" href="../index.html#projects">← 返回项目列表</a>
+      <details open>
+        <summary>报告目录</summary>
+        <ul>
+        <li><a href="#一移动机器人概括"
+        id="toc-一移动机器人概括">一、移动机器人概括</a>
+        <ul>
+        <li><a href="#1-移动机器人应用领域总结分析"
+        id="toc-1-移动机器人应用领域总结分析">1.
+        移动机器人应用领域总结分析</a></li>
+        <li><a href="#2-移动机器人的共性技术总结"
+        id="toc-2-移动机器人的共性技术总结">2.
+        移动机器人的共性技术总结</a></li>
+        </ul></li>
+        <li><a href="#二移动机器人控制技术分析"
+        id="toc-二移动机器人控制技术分析">二、移动机器人控制技术分析</a>
+        <ul>
+        <li><a href="#1-移动底盘分析" id="toc-1-移动底盘分析">1.
+        移动底盘分析</a></li>
+        <li><a href="#2-电机特性分析" id="toc-2-电机特性分析">2.
+        电机特性分析</a></li>
+        <li><a href="#3-电机控制策略及-pid-特性分析"
+        id="toc-3-电机控制策略及-pid-特性分析">3. 电机控制策略及 PID
+        特性分析</a></li>
+        <li><a href="#4-嵌入式控制系统总结分析"
+        id="toc-4-嵌入式控制系统总结分析">4.
+        嵌入式控制系统总结分析</a></li>
+        <li><a href="#5-传感系统总结分析" id="toc-5-传感系统总结分析">5.
+        传感系统总结分析</a></li>
+        </ul></li>
+        <li><a href="#三执行机构分析"
+        id="toc-三执行机构分析">三、执行机构分析</a>
+        <ul>
+        <li><a href="#1-机械臂结构分析" id="toc-1-机械臂结构分析">1.
+        机械臂结构分析</a></li>
+        <li><a href="#2-机械臂正运动学模型"
+        id="toc-2-机械臂正运动学模型">2. 机械臂正运动学模型</a></li>
+        <li><a href="#3-机械臂逆运动学求解"
+        id="toc-3-机械臂逆运动学求解">3. 机械臂逆运动学求解</a></li>
+        </ul></li>
+        <li><a href="#四综合实践环节报告"
+        id="toc-四综合实践环节报告">四、综合实践环节报告</a>
+        <ul>
+        <li><a href="#1-任务分解" id="toc-1-任务分解">1.
+        任务分解</a></li>
+        <li><a href="#2-任务分工" id="toc-2-任务分工">2.
+        任务分工</a></li>
+        <li><a href="#3-实现过程" id="toc-3-实现过程">3.
+        实现过程</a></li>
+        <li><a href="#4-心得体会" id="toc-4-心得体会">4.
+        心得体会</a></li>
+        </ul></li>
+        </ul>
+      </details>
+      <a class="report-download-side" href="../assets/reports/robotics-course-report.pdf" target="_blank" rel="noreferrer">下载原始 PDF</a>
+    </aside>
+
+    <main class="project-page report-full">
+      <section class="project-resources" aria-labelledby="project-resources-title">
+        <div class="project-resource-heading"><div><p class="resource-kicker">PROJECT RESOURCES</p><h2 id="project-resources-title">项目代码与演示</h2></div><a class="repo-button" href="https://github.com/ranhly96-lang/robot-basic" target="_blank" rel="noreferrer">查看 GitHub 源代码 ↗</a></div>
+        <p class="resource-intro">本项目的 Arduino 与 OpenMV 程序已整理为公开仓库；以下视频用于展示机器人综合实践过程中的视觉、底盘与机械臂协同执行。</p>
+        <div class="video-grid"><figure class="project-video"><video controls preload="metadata" src="../assets/project-media/demo-short.mp4"></video><figcaption>演示视频：机器人综合实践片段</figcaption></figure><figure class="project-video"><video controls preload="metadata" src="../assets/project-media/demo-full.mp4"></video><figcaption>演示视频：完整项目过程（约 5 分钟）</figcaption></figure></div>
+      </section>
+      <h2 id="一移动机器人概括">一、移动机器人概括</h2>
+      <h3 id="1-移动机器人应用领域总结分析">1.
+      移动机器人应用领域总结分析</h3>
+      <p>随着科技的发展，移动机器人已广泛应用于多个领域，成为现代科技不可或缺的一部分。移动机器人应用领域可以大致分为以下几个方面：</p>
+      <p>在工业领域，移动机器人主要应用于物料搬运、自动化生产线、库存管理等工作。例如，仓库自动化系统中的
+      AGV（自动导引车）能够高效、准确地进行货物运输。工业机器人通过与自动化生产线结合，提高了生产效率和精度，降低了人为错误的发生。</p>
+      <p>移动机器人在餐饮、酒店、零售等服务行业也得到了广泛应用。例如，服务机器人可以进行桌面清洁、食物配送等任务，不仅提高了服务效率，还能减少人力成本。</p>
+      <p>移动机器人在灾后搜救、太空探索等特殊环境中具有重要应用。例如，地震救援中的无人驾驶机器人能够进入人力难以到达的区域，帮助搜寻幸存者。</p>
+      <p>农业领域的移动机器人应用包括农作物种植、精准施肥、自动化收割等。通过高精度的传感器和自动化控制，机器人可以提高农业生产效率，降低人力成本，并实现智能化管理。</p>
+      <p>在家庭环境中，移动机器人应用主要集中在家务管理，如扫地机器人、家居安防机器人等，能够帮助家庭用户减少家务负担，提高生活质量。</p>
+      <h3 id="2-移动机器人的共性技术总结">2.
+      移动机器人的共性技术总结</h3>
+      <p>移动机器人应用广泛，涉及的技术领域也十分广泛，但仍然有一些共性技术贯穿于其各个领域。</p>
+      <h4 id="1运动控制技术">（1）运动控制技术</h4>
+      <p>运动控制技术是移动机器人最核心的技术之一。其目标是使机器人能够高效、精确地完成预定的运动任务。常见的运动控制技术包括轨迹规划、路径优化、碰撞避免等。</p>
+      <h4 id="2传感器技术">（2）传感器技术</h4>
+      <p>传感器是移动机器人实现环境感知和决策的基础。常见的传感器包括激光雷达（LIDAR）、超声波传感器、红外传感器、摄像头、IMU（惯性测量单元）等。传感器提供的数据帮助机器人获取环境信息，进行导航和定位。</p>
+      <h4 id="3嵌入式系统技术">（3）嵌入式系统技术</h4>
+      <p>移动机器人通常依赖嵌入式控制系统来完成任务。这些系统需要高效、稳定，具备实时处理能力，且能够处理多个传感器和执行器的输入输出。</p>
+      <h2 id="二移动机器人控制技术分析">二、移动机器人控制技术分析</h2>
+      <p>本章包含移动底盘分析、电机特性分析、电机控制策略与 PID
+      特性分析、嵌入式控制系统总结分析和传感系统总结分析。</p>
+      <h3 id="1-移动底盘分析">1. 移动底盘分析</h3>
+      <p>麦克纳姆轮底盘是采用全向驱动的常见底盘类型。与传统的差速驱动或履带式驱动系统不同，麦克纳姆轮底盘可以实现机器人在任意方向上的独立运动，从而具备更高的机动性，尤其适用于需要高精度和灵活度的应用场景。</p>
+      <h4 id="1麦克纳姆轮底盘特点">（1）麦克纳姆轮底盘特点</h4>
+      <p>麦克纳姆轮（Mecanum
+      Wheel）是一种特殊设计的轮子，能够在不转动轮轴的情况下，在多个方向上独立运动。每个麦克纳姆轮上有多个倾斜的滚轮，排列角度通常为
+      45
+      度。通过控制四个麦克纳姆轮的转速和旋转方向，可以实现机器人前进、后退、左右平移和旋转等运动。</p>
+      <h4 id="2控制方式">（2）控制方式</h4>
+      <p>麦克纳姆轮底盘的运动控制需要精确的电机速度和方向调节。通过四个电动机分别驱动四个麦克纳姆轮，控制其转速和旋转方向，可以实现机器人的任意方向的平滑移动。常见的控制算法通常基于逆运动学来计算每个轮子的转速。</p>
+      <p>定义如下变量：</p>
+      <p><strong>表 1　计算中的符号定义</strong></p>
+      <table>
+      <thead>
+      <tr class="header">
+      <th>符号</th>
+      <th>定义</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td><span
+      class="math inline"><em>V</em><sub><em>x</em></sub></span></td>
+      <td>沿 x 轴的线速度</td>
+      </tr>
+      <tr class="even">
+      <td><span
+      class="math inline"><em>V</em><sub><em>y</em></sub></span></td>
+      <td>沿 y 轴的线速度</td>
+      </tr>
+      <tr class="odd">
+      <td><span class="math inline"><em>ω</em></span></td>
+      <td>绕机器人中心的角速度</td>
+      </tr>
+      <tr class="even">
+      <td><span class="math inline"><em>r</em></span></td>
+      <td>轮子的半径</td>
+      </tr>
+      <tr class="odd">
+      <td><span class="math inline"><em>L</em></span></td>
+      <td>底盘的长度</td>
+      </tr>
+      <tr class="even">
+      <td><span class="math inline"><em>W</em></span></td>
+      <td>底盘的宽度</td>
+      </tr>
+      </tbody>
+      </table>
+      <p>速度映射关系：</p>
+      <p>左前轮：</p>
+      <p><span
+      class="math display">$$V_{FL}=\frac{1}{r}\left(V_x-V_y-\omega(L+W)\right)$$</span></p>
+      <p>右前轮：</p>
+      <p><span
+      class="math display">$$V_{FR}=\frac{1}{r}\left(V_x+V_y+\omega(L+W)\right)$$</span></p>
+      <p>左后轮：</p>
+      <p><span
+      class="math display">$$V_{RL}=\frac{1}{r}\left(V_x+V_y-\omega(L+W)\right)$$</span></p>
+      <p>右后轮：</p>
+      <p><span
+      class="math display">$$V_{RR}=\frac{1}{r}\left(V_x-V_y+\omega(L+W)\right)$$</span></p>
+      <p>麦克纳姆轮运动方式及对应的轮子速度关系：</p>
+      <p>前进/后退：</p>
+      <p><span
+      class="math display"><em>V</em><sub><em>F</em><em>L</em></sub> = <em>V</em><sub><em>F</em><em>R</em></sub> = <em>V</em><sub><em>R</em><em>L</em></sub> = <em>V</em><sub><em>R</em><em>R</em></sub> = <em>V</em><sub><em>x</em></sub></span></p>
+      <p>左移/右移：</p>
+      <p><span
+      class="math display"><em>V</em><sub><em>F</em><em>L</em></sub> =  − <em>V</em><sub><em>R</em><em>L</em></sub>,   <em>V</em><sub><em>F</em><em>R</em></sub> =  − <em>V</em><sub><em>R</em><em>R</em></sub></span></p>
+      <p>顺时针/逆时针旋转：</p>
+      <p><span
+      class="math display"><em>V</em><sub><em>F</em><em>L</em></sub> =  − <em>V</em><sub><em>F</em><em>R</em></sub> =  − <em>V</em><sub><em>R</em><em>L</em></sub> = <em>V</em><sub><em>R</em><em>R</em></sub> = <em>ω</em>(<em>L</em>+<em>W</em>)</span></p>
+      <p>斜向平移：</p>
+      <p><span
+      class="math display"><em>V</em><sub><em>x</em></sub> = <em>V</em>cos <em>θ</em>,   <em>V</em><sub><em>y</em></sub> = <em>V</em>sin <em>θ</em></span></p>
+      <p><span class="math display">$$V_{FL}=\frac{1}{r}(V_x-V_y),\qquad
+      V_{FR}=\frac{1}{r}(V_x+V_y)$$</span></p>
+      <p><span class="math display">$$V_{RL}=\frac{1}{r}(V_x+V_y),\qquad
+      V_{RR}=\frac{1}{r}(V_x-V_y)$$</span></p>
+      <p>复合运动（旋转 + 平移）：</p>
+      <p><span
+      class="math display">$$V_{FL}=\frac{1}{r}\left(V_x-V_y-\omega(L+W)\right)$$</span></p>
+      <p><span
+      class="math display">$$V_{FR}=\frac{1}{r}\left(V_x+V_y+\omega(L+W)\right)$$</span></p>
+      <p><span
+      class="math display">$$V_{RL}=\frac{1}{r}\left(V_x+V_y-\omega(L+W)\right)$$</span></p>
+      <p><span
+      class="math display">$$V_{RR}=\frac{1}{r}\left(V_x-V_y+\omega(L+W)\right)$$</span></p>
+      <h3 id="2-电机特性分析">2. 电机特性分析</h3>
+      <p>电机是移动机器人驱动系统的核心部件，常见的电机类型包括直流电机、步进电机和伺服电机。电机的选择直接影响机器人的运动性能和控制精度。直流电机具有结构简单、控制方便、成本较低等特点，是移动机器人中最常用的驱动电机。其转速与电压成正比，输出力矩与电流成正比。</p>
+      <figure><img src="../assets/reports/motor-speed-voltage.jpg" alt="转速与电压之间的关系"><figcaption>图 1　转速与电压之间的关系</figcaption></figure>
+
+      <h3 id="3-电机控制策略及-pid-特性分析">3. 电机控制策略及 PID
+      特性分析</h3>
+      <p>电机控制是移动机器人控制技术中的重要一环，我们主要使用的控制策略为
+      PID 控制（比例-积分-微分控制）。PID
+      控制是一种广泛应用的控制策略，它通过调整比例、积分和微分三个参数来优化系统响应。在移动机器人中，PID
+      控制器广泛应用于电机速度、位置和方向控制，能够提供平稳的运动和高效的调节。</p>
+      <p><strong>表 2　计算中的符号定义</strong></p>
+      <table>
+      <thead>
+      <tr class="header">
+      <th>符号</th>
+      <th>定义</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td><span class="math inline"><em>u</em>(<em>t</em>)</span></td>
+      <td>控制器输出</td>
+      </tr>
+      <tr class="even">
+      <td><span class="math inline"><em>e</em>(<em>t</em>)</span></td>
+      <td>误差</td>
+      </tr>
+      <tr class="odd">
+      <td><span
+      class="math inline"><em>K</em><sub><em>p</em></sub></span></td>
+      <td>比例增益</td>
+      </tr>
+      <tr class="even">
+      <td><span
+      class="math inline"><em>K</em><sub><em>i</em></sub></span></td>
+      <td>积分增益</td>
+      </tr>
+      <tr class="odd">
+      <td><span
+      class="math inline"><em>K</em><sub><em>d</em></sub></span></td>
+      <td>微分增益</td>
+      </tr>
+      </tbody>
+      </table>
+      <p>PID 控制器的输出 <span
+      class="math inline"><em>u</em>(<em>t</em>)</span>
+      是比例（P）、积分（I）、微分（D）三项的综合作用：</p>
+      <p><span class="math display">$$u(t)=K_p e(t)+K_i\int_0^t
+      e(\tau)\,d\tau+K_d\frac{de(t)}{dt}$$</span></p>
+      <h3 id="4-嵌入式控制系统总结分析">4. 嵌入式控制系统总结分析</h3>
+      <p>在移动机器人的控制系统中，嵌入式控制系统是实现机器人智能化、自动化的核心部分。随着嵌入式技术的发展，许多开发者和研究人员选择了
+      Arduino 作为嵌入式控制系统的核心平台。Arduino
+      平台因其开源、易于开发和广泛的社区支持，成为许多入门级和中级项目的首选控制平台。</p>
+      <h3 id="5-传感系统总结分析">5. 传感系统总结分析</h3>
+      <p>在移动机器人中，传感系统是实现环境感知、导航、避障等功能的核心组件。常见的例如红外传感器、OpenMV
+      摄像头和超声波传感器等，各自有不同的功能和优势，可以为机器人提供不同类型的感知信息，支持机器人的自主决策和运动控制。</p>
+      <h4 id="1红外传感器infrared-sensors">（1）红外传感器（Infrared
+      Sensors）</h4>
+      <p>在该项目中，红外传感器常用于移动机器人或自动小车的循迹任务，通过检测地面标志（如黑线或白线）来实现路径跟踪。</p>
+      <p>工作原理：红外传感器通过发射红外光并检测地面的反射信号来判断地面的特性。根据地面材质（如黑色吸收光线，白色反射光线）的反射强度不同，传感器能够识别出路径标志（如黑线或白线），并据此调整机器人或小车的运动方向。</p>
+      <h4 id="2openmv-摄像头openmv-camera">（2）OpenMV 摄像头（OpenMV
+      Camera）</h4>
+      <p>OpenMV
+      摄像头是一种基于视觉的智能传感器，它结合了图像处理能力，可以实现较为复杂的视觉任务。OpenMV
+      摄像头能够运行简单的图像处理算法，如颜色识别、物体识别、条形码扫描、二维码解码等。OpenMV
+      摄像头内置了一个小型的图像处理单元（通常为 ARM
+      Cortex-M7），可以直接进行图像采集、处理和分析。它能够通过内建的算法进行图像分割、边缘检测、物体识别等任务，并通过串口或
+      I2C 接口将处理结果传送给 Arduino 等微控制器进行控制。</p>
+      <h4
+      id="3超声波传感器ultrasonic-sensors">（3）超声波传感器（Ultrasonic
+      Sensors）</h4>
+      <p>该项目中超声波传感器主要用于测量距离，尤其适合在机器人的前方或周围实现障碍物的探测。</p>
+      <p>具体应用方案：传感器发射一束超声波信号，超声波传播到障碍物表面并被反射，接收器接收到反射的回波信号。根据超声波的传播速度（约
+      343 m/s）和飞行时间 <span
+      class="math inline"><em>t</em></span>，计算与障碍物的距离 <span
+      class="math inline"><em>d</em></span>：</p>
+      <p><span class="math display">$$d=\frac{v\,t}{2}$$</span></p>
+      <p>Arduino
+      通过控制超声波传感器的触发信号，并测量返回的回波信号来计算距离。</p>
+      <h2 id="三执行机构分析">三、执行机构分析</h2>
+      <p>本章基于课上的机械臂传动方式与尺寸，包含机械臂结构分析（机构简图）、机械臂正运动学模型和机械臂逆运动学求解。</p>
+      <h3 id="1-机械臂结构分析">1. 机械臂结构分析</h3>
+      <p>机械臂作为一种常见的自动化执行机构，广泛应用于工业生产、医疗、科研等领域。其基本结构通常由多个连杆和关节组成，通过不同的传动方式来实现机械臂的自由度运动。在本部分中，将以课上讨论的机械臂传动方式与尺寸为基础，分析其基本结构。</p>
+      <h4 id="1机械臂的结构组成">（1）机械臂的结构组成</h4>
+      <p>机械臂的基本组成部分包括：</p>
+      <ul>
+      <li>基座：机械臂的固定部分，通常安装在工作平台或机器人的主体上。</li>
+      <li>关节：连接连杆的可动部分，通过旋转来改变连杆的相对位置。</li>
+      <li>连杆：连接不同关节的刚性结构，承担力传递并确定机械臂的工作空间。</li>
+      <li>执行末端：即末端执行器，为夹爪。</li>
+      </ul>
+      <h4 id="2机械臂的传动方式">（2）机械臂的传动方式</h4>
+      <p>机械臂的传动方式可以采用舵机作为核心驱动组件。舵机通过内部的舵机、齿轮组和控制电路，实现对机械臂各关节的精准控制。不同的舵机传动方式会影响机械臂的运动精度、速度和负载能力。</p>
+      <h4 id="3机械臂结构简图">（3）机械臂结构简图</h4>
+      <p>以下为机械臂结构图，描述了基座、关节、连杆和末端执行器的关系。每个关节的自由度和运动方式均可由不同的舵机控制。</p>
+      <figure><img src="../assets/reports/arm-structure-corrected.jpg" alt="机械臂结构简图"><figcaption>图 2　机械臂结构简图（已按原图内容逆时针旋转 90° 校正）</figcaption></figure>
+
+      <h3 id="2-机械臂正运动学模型">2. 机械臂正运动学模型</h3>
+      <p>正运动学是指给定机械臂各关节角度或位移（即关节的输入），求解末端执行器的位置和姿态（即输出）。在正运动学模型中，利用各个连杆的长度和关节角度，可以计算出机械臂末端的位置。</p>
+      <h4
+      id="1denavit-hartenbergdh参数表">（1）Denavit-Hartenberg（DH）参数表</h4>
+      <p>DH
+      参数法是常用的机械臂运动学建模方法，通过定义每一对相邻关节的坐标变换矩阵来描述机械臂的运动。每个关节的变换矩阵由四个
+      DH 参数决定：连杆长度、连杆扭转角 <span
+      class="math inline"><em>α</em></span>、关节角 <span
+      class="math inline"><em>θ</em></span>、关节偏移。</p>
+      <p><strong>表 3　DH 参数表</strong></p>
+      <table>
+      <thead>
+      <tr class="header">
+      <th><span class="math inline"><em>i</em></span></th>
+      <th><span
+      class="math inline"><em>α</em><sub><em>i</em> − 1</sub></span></th>
+      <th><span
+      class="math inline"><em>a</em><sub><em>i</em> − 1</sub></span></th>
+      <th><span
+      class="math inline"><em>d</em><sub><em>i</em></sub></span></th>
+      <th><span
+      class="math inline"><em>θ</em><sub><em>i</em></sub></span></th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td><span class="math inline"><em>θ</em><sub>1</sub></span></td>
+      </tr>
+      <tr class="even">
+      <td>2</td>
+      <td><span class="math inline"><em>α</em><sub>1</sub></span></td>
+      <td><span class="math inline"><em>a</em><sub>1</sub></span></td>
+      <td><span class="math inline"><em>d</em><sub>1</sub></span></td>
+      <td><span class="math inline"><em>θ</em><sub>2</sub></span></td>
+      </tr>
+      <tr class="odd">
+      <td>3</td>
+      <td><span class="math inline"><em>α</em><sub>2</sub></span></td>
+      <td><span class="math inline"><em>a</em><sub>2</sub></span></td>
+      <td><span class="math inline"><em>d</em><sub>2</sub></span></td>
+      <td><span class="math inline"><em>θ</em><sub>3</sub></span></td>
+      </tr>
+      <tr class="even">
+      <td>4</td>
+      <td><span class="math inline"><em>α</em><sub>3</sub></span></td>
+      <td><span class="math inline"><em>a</em><sub>3</sub></span></td>
+      <td><span class="math inline"><em>d</em><sub>3</sub></span></td>
+      <td><span class="math inline"><em>θ</em><sub>4</sub></span></td>
+      </tr>
+      <tr class="odd">
+      <td>5</td>
+      <td><span class="math inline"><em>α</em><sub>4</sub></span></td>
+      <td><span class="math inline"><em>a</em><sub>4</sub></span></td>
+      <td><span class="math inline"><em>d</em><sub>4</sub></span></td>
+      <td><span class="math inline"><em>θ</em><sub>5</sub></span></td>
+      </tr>
+      </tbody>
+      </table>
+      <h4 id="2正运动学方程">（2）正运动学方程</h4>
+      <p>假设有一个 4
+      自由度的机械臂，其正运动学方程可以通过各关节的变换矩阵乘积来计算末端执行器的位置和姿态。对于每一对相邻关节的坐标变换矩阵
+      <span
+      class="math inline"><em>T</em><sub><em>i</em></sub><sup><em>i</em> − 1</sup></span>，正运动学公式推导如下。</p>
+      <p>给定 <span class="math inline"><em>n</em></span>
+      个关节，从第一个关节到第 <span
+      class="math inline"><em>n</em></span>
+      个关节，计算末端的位姿。第一个关节的末端位姿矩阵为：</p>
+      <p><span class="math display">$$
+      T_1^0=\begin{bmatrix}
+      \cos\theta_1 &amp; -\sin\theta_1\cos\alpha_0 &amp;
+      \sin\theta_1\sin\alpha_0 &amp; a_0\cos\theta_1\\
+      \sin\theta_1 &amp; \cos\theta_1\cos\alpha_0 &amp;
+      -\cos\theta_1\sin\alpha_0 &amp; a_0\sin\theta_1\\
+      0 &amp; \sin\alpha_0 &amp; \cos\alpha_0 &amp; d_1\\
+      0 &amp; 0 &amp; 0 &amp; 1
+      \end{bmatrix}
+      $$</span></p>
+      <figure class="source-formula"><img src="../assets/reports/dh-diagram.jpg" alt="原 PDF 中的第一关节变换矩阵图"><figcaption>图 3　原 PDF 内嵌的第一关节变换矩阵图（网页公式已在上方以 MathJax 重建）</figcaption></figure>
+
+      <p>以此类推，第 <span class="math inline"><em>i</em></span>
+      个关节的变换矩阵为：</p>
+      <p><span class="math display">$$
+      T_i^{i-1}=\begin{bmatrix}
+      \cos\theta_i &amp; -\sin\theta_i\cos\alpha_{i-1} &amp;
+      \sin\theta_i\sin\alpha_{i-1} &amp; a_{i-1}\cos\theta_i\\
+      \sin\theta_i &amp; \cos\theta_i\cos\alpha_{i-1} &amp;
+      -\cos\theta_i\sin\alpha_{i-1} &amp; a_{i-1}\sin\theta_i\\
+      0 &amp; \sin\alpha_{i-1} &amp; \cos\alpha_{i-1} &amp; d_i\\
+      0 &amp; 0 &amp; 0 &amp; 1
+      \end{bmatrix}
+      $$</span></p>
+      <figure class="source-formula"><img src="../assets/reports/dh-transform.jpg" alt="原 PDF 中的第 i 关节变换矩阵图"><figcaption>图 4　原 PDF 内嵌的第 i 关节变换矩阵图（网页公式已在上方以 MathJax 重建）</figcaption></figure>
+
+      <p>将所有关节的变换矩阵相乘，就得到了机械臂末端的位姿矩阵：</p>
+      <p><span
+      class="math display"><em>T</em><sub>0</sub><sup><em>n</em></sup> = <em>T</em><sub>0</sub><sup>1</sup><em>T</em><sub>1</sub><sup>2</sup><em>T</em><sub>2</sub><sup>3</sup>⋯<em>T</em><sub><em>n</em> − 1</sub><sup><em>n</em></sup></span></p>
+      <figure class="source-formula"><img src="../assets/reports/dh-chain.jpg" alt="原 PDF 中的总体变换矩阵连乘关系图"><figcaption>图 5　原 PDF 内嵌的总体变换矩阵连乘关系图（网页公式已在上方以 MathJax 重建）</figcaption></figure>
+
+      <p>其中，各变换矩阵由 DH 参数计算得到，最终的结果 <span
+      class="math inline"><em>T</em></span>
+      给出机械臂末端的位置和姿态。</p>
+      <h4 id="3末端位置计算">（3）末端位置计算</h4>
+      <ul>
+      <li>位置：末端执行器的 <span
+      class="math inline"><em>x</em>, <em>y</em>, <em>z</em></span>
+      坐标可以从变换矩阵的右上角提取。</li>
+      <li>姿态：末端执行器的旋转矩阵可以从变换矩阵的左上角提取。</li>
+      </ul>
+      <h3 id="3-机械臂逆运动学求解">3. 机械臂逆运动学求解</h3>
+      <p>逆运动学是指给定末端执行器的目标位置和姿态，求解各个关节角度或位移的过程。逆运动学求解是机械臂控制中的关键问题，因为机器人通常是根据任务需求来确定目标位置，而需要通过逆运动学来计算相应的关节位置。</p>
+      <p>求解步骤：在本课程中，我们使用几何法进行求解。具体步骤如下。</p>
+      <h4 id="step-1theta_2-的求解">step 1）<span
+      class="math inline"><em>θ</em><sub>2</sub></span> 的求解</h4>
+      <p><span class="math display">$$\cos(\angle
+      BAC)=\frac{L_{AC}^2+L_2^2-L_3^2}{2L_{AC}L_2}$$</span></p>
+      <p><span class="math display">$$\cos(\angle
+      CAC')=\frac{L_{C'C}}{L_{AC}}$$</span></p>
+      <p>若 <span class="math inline"><em>θ</em><sub>2</sub></span>
+      在第一相位，<span
+      class="math inline"><em>θ</em><sub>2</sub> ∈ [0<sup>∘</sup>,90<sup>∘</sup>]</span>：</p>
+      <p><span
+      class="math display"><em>θ</em><sub>2</sub> = ∠<em>C</em><em>A</em><em>C</em>′ + ∠<em>B</em><em>A</em><em>C</em></span></p>
+      <p>若 <span class="math inline"><em>θ</em><sub>2</sub></span>
+      在第二相位，<span
+      class="math inline"><em>θ</em><sub>2</sub> ∈ [90<sup>∘</sup>,180<sup>∘</sup>]</span>：</p>
+      <p><span
+      class="math display"><em>θ</em><sub>2</sub> = 180<sup>∘</sup> − (∠<em>C</em><em>A</em><em>C</em>′−∠<em>B</em><em>A</em><em>C</em>)</span></p>
+      <h4 id="step-2theta_3-的求解">step 2）<span
+      class="math inline"><em>θ</em><sub>3</sub></span> 的求解</h4>
+      <p><span
+      class="math display"><em>θ</em><sub>3</sub> = 180<sup>∘</sup> − ∠<em>A</em><em>B</em><em>C</em></span></p>
+      <p><span class="math display">$$\cos(\angle
+      ABC)=\frac{L_2^2+L_3^2-L_{BC}^2}{2L_2L_3}$$</span></p>
+      <p>当 C 在不同相位时，需要根据方向调整符号。</p>
+      <h4 id="step-3theta_4-的求解">step 3）<span
+      class="math inline"><em>θ</em><sub>4</sub></span> 的求解</h4>
+      <p><span
+      class="math display"><em>θ</em><sub>4</sub> = 180<sup>∘</sup> − ∠<em>B</em><em>C</em><em>D</em></span></p>
+      <p><span
+      class="math display">$$k_{AB}=\frac{y_B-y_A}{x_B-x_A},\qquad
+      k_{BC}=\frac{y_C-y_B}{x_C-x_B}$$</span></p>
+      <p>通过该逆运动学求解步骤可计算得到该位姿下每个关节的角度值。</p>
+      <h2 id="四综合实践环节报告">四、综合实践环节报告</h2>
+      <h3 id="1-任务分解">1. 任务分解</h3>
+      <h4 id="1机械臂和底盘检查">（1）机械臂和底盘检查</h4>
+      <p>确保底盘可以沿轨道平稳运动并测试机械爪是否能够精准抓取物料。确保摄像头、传感器（如红外、超声波等）正常工作。</p>
+      <h4 id="2巡线任务">（2）巡线任务</h4>
+      <p>确保机器人能够按照地面上的黑线行驶，并在偏离路径时自动修正。</p>
+      <h4 id="3到达物料点后停靠">（3）到达物料点后停靠</h4>
+      <p>利用超声波测距识别并停靠到物料位置。</p>
+      <h4 id="4物料识别任务">（4）物料识别任务</h4>
+      <p>使用 OpenMV
+      摄像头，识别物料的颜色（红、蓝、绿），并将识别到的颜色存储到任务队列。</p>
+      <h4 id="5机械臂抓取放置物料">（5）机械臂抓取/放置物料</h4>
+      <p>控制机械臂精准地抓取和放置物料。</p>
+      <h4 id="6写字任务">（6）写字任务</h4>
+      <p>携带最后一块物料的颜色信息（红、蓝、绿）。控制机械臂使用写字模块在写字台上写对应颜色的字（红写“十”、蓝写“T”、绿写“二”）。</p>
+      <p><strong>表 4　任务分解表</strong></p>
+      <table>
+      <thead>
+      <tr class="header">
+      <th>阶段</th>
+      <th>任务</th>
+      <th>关键技术</th>
+      <th>目标</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td>准备阶段</td>
+      <td>检查设备运行状态</td>
+      <td>设备测试、调试代码</td>
+      <td>确保设备正常运行</td>
+      </tr>
+      <tr class="even">
+      <td>循迹</td>
+      <td>巡线至各物料点</td>
+      <td>巡线识别，偏离调节</td>
+      <td>准确到达物料点</td>
+      </tr>
+      <tr class="odd">
+      <td>物料识别与抓取</td>
+      <td>识别物料颜色并抓取</td>
+      <td>OpenMV 图像处理、机械臂控制</td>
+      <td>准确识别并抓取物料</td>
+      </tr>
+      <tr class="even">
+      <td>物料运输与放置</td>
+      <td>将物料运输到对应物料台</td>
+      <td>路径规划、机械臂操作</td>
+      <td>正确放置物料</td>
+      </tr>
+      <tr class="odd">
+      <td>写字任务</td>
+      <td>根据最后物料颜色写字</td>
+      <td>写字模块控制</td>
+      <td>正确写出颜色名称</td>
+      </tr>
+      </tbody>
+      </table>
+      <h3 id="2-任务分工">2. 任务分工</h3>
+      <h4 id="1姓名贺诗璐">（1）姓名：贺诗璐</h4>
+      <p>主要职责：</p>
+      <ul>
+      <li>负责项目的整体协调和进度管理，确保各项任务按时完成。</li>
+      <li>负责各模块的集成与系统调试，确保整个系统协同工作。</li>
+      <li>在任务过程中负责故障排查，确保系统无故障运行。</li>
+      </ul>
+      <h4 id="2姓名李振兴">（2）姓名：李振兴</h4>
+      <p>主要职责：</p>
+      <ul>
+      <li>负责机器人沿轨道的巡线行驶，确保机器人能够按照任务要求从起点到各个物料点。</li>
+      <li>负责 PID
+      控制算法的调节，优化循迹过程，确保机器人沿着轨道平稳行驶。</li>
+      <li>负责机械臂的控制，确保机械臂能精确抓取、运输和放置物料。</li>
+      </ul>
+      <h4 id="3姓名林芝叶">（3）姓名：林芝叶</h4>
+      <p>主要职责：</p>
+      <ul>
+      <li>负责写字模块的操作，确保在最后一个物料运输完成后，能准确写出物料的颜色名称。</li>
+      <li>负责调整机械臂操作，确保每一步都精准无误。</li>
+      <li>负责物料颜色的初步识别，并将颜色信息传输给机械臂组，确保物料可以正确抓取。</li>
+      </ul>
+      <h3 id="3-实现过程">3. 实现过程</h3>
+      <p>本部分包含任务描述、技术路径与策略、核心程序逻辑和实现的实际效果。</p>
+      <h4 id="1任务描述">（1）任务描述</h4>
+      <p>本项目的主要任务是通过控制一个机器人在规定轨道上完成多个任务，任务包括：沿轨道从起点到各个物料点，识别物料颜色并按照抽签顺序将物料运输到指定位置，最后在写字台上写出最后物料的颜色。具体任务分解如下：</p>
+      <ul>
+      <li>路径导航任务：从起点（A）出发，沿着轨道前往不同物料点（B）。</li>
+      <li>物料识别任务：使用摄像头识别物料的颜色（红、蓝、绿）。</li>
+      <li>物料运输任务：按抽签指定的顺序将物料运输到相应的物料台（C、D、E）。</li>
+      <li>写字任务：将最后一块物料的颜色信息写字，并放在指定写字台（F）。</li>
+      <li>返回终点任务：完成任务后返回起点。</li>
+      </ul>
+      <h4 id="2技术路径与策略">（2）技术路径与策略</h4>
+      <p>项目的技术实现路径主要围绕机器人硬件控制、软件控制及模块间的配合展开，具体包括以下几个关键点。</p>
+      <h5 id="路径规划与导航">路径规划与导航</h5>
+      <ul>
+      <li>传感器选择：采用视觉传感器 OpenMV
+      作为导航的核心工具，用于机器人识别轨道路径。</li>
+      <li>PID 调节：为了实现精准循迹，使用 PID
+      控制算法调整机器人行进的稳定性，确保其平稳、准确地沿轨道行驶。</li>
+      </ul>
+      <h5 id="物料识别与抓取">物料识别与抓取</h5>
+      <ul>
+      <li><p>传感器选择：使用 OpenMV
+      摄像头进行物料颜色的实时识别。</p></li>
+      <li><p>颜色识别算法：通过图像处理算法识别红、蓝、绿三种颜色，并将识别到的颜色信息存储到任务队列中。</p></li>
+      <li><p>机械臂控制：根据颜色信息控制机械臂抓取对应的物料，抓取成功后通过反馈信号传送到路径规划模块，确保物料能够按照规定的顺序被正确运输。</p></li>
+      </ul>
+      <h5 id="物料运输与放置">物料运输与放置</h5>
+      <ul>
+      <li>运输路径规划：机器人通过路径规划算法确保能够精准到达指定的物料台（C、D、E）。</li>
+      <li>机械臂精准放置：在到达目标物料台后，机械臂将物料精确放置在指定的物料台上，确保物料不会掉落或偏移。</li>
+      </ul>
+      <h5 id="写字任务">写字任务</h5>
+      <ul>
+      <li>写字模块控制：在任务的最后，机器人将最后一块物料的颜色信息写字，确保在写字台（F）上准确写出“十”、“T”或“二”字样。</li>
+      <li>反馈与返回：完成写字后，机器人将返回起点，结束任务。</li>
+      </ul>
+      <h5 id="时间与故障优化">时间与故障优化</h5>
+      <ul>
+      <li>时间优化：在各个任务环节中，通过优化路径选择、减少动作次数等方式，缩短任务执行时间。</li>
+      <li>故障恢复：在遇到问题时（无法识别颜色或偏离轨道），机器人会执行预设的应急操作方案（重新识别颜色，修正路径等）。</li>
+      </ul>
+      <h4 id="3核心程序逻辑">（3）核心程序逻辑</h4>
+      <p>核心程序主要分为以下几个模块，每个模块实现特定的功能，通过协调运行完成整体任务。</p>
+      <h5 id="路径循迹模块">路径循迹模块</h5>
+      <p>代码逻辑：</p>
+      <ol type="1">
+      <li>通过统计 <code>cx_total</code> 和 <code>cy_total</code> 中前
+      <code>cxy_num // 4</code> 的点，计算黑线的整体中心点。</li>
+      <li>使用黑线最后一个检测点 <code>cx_total[cxy_num - 1]</code>
+      与图像中心进行比较，通过 PID 控制进行调节。</li>
+      </ol>
+      <p>部分代码展示：</p>
+      <div class="sourceCode" id="cb1"><pre
+      class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 分块处理，寻找黑线中心点</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>block_count <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>block_height <span class="op">=</span> gray_channel.height() <span class="op">//</span> block_count</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>cx_total <span class="op">=</span> []</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>cy_total <span class="op">=</span> []</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>cxy_num <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(block_count):</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    y_start <span class="op">=</span> i <span class="op">*</span> block_height</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    block <span class="op">=</span> gray_channel.copy()</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    block.crop(roi<span class="op">=</span>(<span class="dv">0</span>, y_start, gray_channel.width(), block_height))</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    blobs <span class="op">=</span> block.find_blobs([(<span class="dv">0</span>, <span class="dv">0</span>)], area_threshold<span class="op">=</span><span class="dv">200</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> blobs:</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>        blob <span class="op">=</span> blobs[<span class="dv">0</span>]  <span class="co"># 取第一个黑线区域</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>        cx_total.append(blob.cx())</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>        cy_total.append(blob.cy() <span class="op">+</span> y_start)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>        cxy_num <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># 计算黑线的中心点</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> cxy_num:</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    cx_average <span class="op">=</span> <span class="bu">sum</span>(cx_total[:cxy_num <span class="op">//</span> <span class="dv">4</span>]) <span class="op">//</span> <span class="bu">max</span>(<span class="dv">1</span>, (cxy_num <span class="op">//</span> <span class="dv">4</span>))</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    gray_channel.draw_cross(</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        cx_average,</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        <span class="bu">sum</span>(cy_total[:cxy_num <span class="op">//</span> <span class="dv">4</span>]) <span class="op">//</span> <span class="bu">max</span>(<span class="dv">1</span>, (cxy_num <span class="op">//</span> <span class="dv">4</span>))</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div>
+      <div class="sourceCode" id="cb2"><pre
+      class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># PID 控制计算</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>turn_output <span class="op">=</span> pid_turn.compute(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    gray_channel.width() <span class="op">//</span> <span class="dv">2</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    cx_average <span class="cf">if</span> cxy_num <span class="cf">else</span> <span class="dv">0</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>x_output <span class="op">=</span> pid_x.compute(</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    gray_channel.width() <span class="op">//</span> <span class="dv">2</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    cx_total[<span class="op">-</span><span class="dv">1</span>] <span class="cf">if</span> cxy_num <span class="cf">else</span> <span class="dv">0</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 控制底盘运动</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>vx <span class="op">=</span> <span class="bu">max</span>(<span class="dv">300</span>, <span class="dv">477</span> <span class="op">-</span> <span class="bu">abs</span>(turn_output) <span class="op">*</span> <span class="fl">1.5</span>)  <span class="co"># 动态调整前进速度</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>send_to_chassis(vx, x_output, turn_output)</span></code></pre></div>
+      <h5 id="颜色识别模块">颜色识别模块</h5>
+      <p>代码逻辑：</p>
+      <ol type="1">
+      <li>定义颜色阈值：设置红色、蓝色和绿色的颜色范围（阈值），用于过滤图像中的特定颜色区域。</li>
+      <li>颜色区域检测：通过 <code>find_blobs</code>
+      函数在图像中查找符合阈值条件的颜色区域，过滤掉小面积区域（<code>pixels_threshold</code>
+      和 <code>area_threshold</code>）。</li>
+      <li>检测结果：分别识别红色、蓝色和绿色区域，结果存储在
+      <code>blobs_red</code>、<code>blobs_blue</code> 和
+      <code>blobs_green</code> 中，供后续处理使用。</li>
+      </ol>
+      <p>部分代码展示：</p>
+      <div class="sourceCode" id="cb3"><pre
+      class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 颜色识别参数</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>red_threshold <span class="op">=</span> [(<span class="dv">0</span>, <span class="dv">100</span>, <span class="dv">15</span>, <span class="dv">127</span>, <span class="dv">15</span>, <span class="dv">127</span>)]            <span class="co"># 红色阈值</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>blue_threshold <span class="op">=</span> [(<span class="dv">0</span>, <span class="dv">120</span>, <span class="op">-</span><span class="dv">127</span>, <span class="dv">127</span>, <span class="op">-</span><span class="dv">127</span>, <span class="op">-</span><span class="dv">15</span>)]       <span class="co"># 蓝色阈值</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>green_threshold <span class="op">=</span> [(<span class="dv">0</span>, <span class="dv">100</span>, <span class="op">-</span><span class="dv">127</span>, <span class="op">-</span><span class="dv">15</span>, <span class="op">-</span><span class="dv">127</span>, <span class="dv">127</span>)]      <span class="co"># 绿色阈值</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 彩色识别</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>blobs_red <span class="op">=</span> img_copy.find_blobs(</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    red_threshold, pixels_threshold<span class="op">=</span><span class="dv">200</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    area_threshold<span class="op">=</span><span class="dv">200</span>, merge<span class="op">=</span><span class="va">True</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+      <div class="sourceCode" id="cb4"><pre
+      class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>blobs_blue <span class="op">=</span> img_copy.find_blobs(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    blue_threshold, pixels_threshold<span class="op">=</span><span class="dv">200</span>,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    area_threshold<span class="op">=</span><span class="dv">200</span>, merge<span class="op">=</span><span class="va">True</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>blobs_green <span class="op">=</span> img_copy.find_blobs(</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    green_threshold, pixels_threshold<span class="op">=</span><span class="dv">200</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    area_threshold<span class="op">=</span><span class="dv">200</span>, merge<span class="op">=</span><span class="va">True</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+      <h5 id="机械臂控制模块">机械臂控制模块</h5>
+      <p>代码逻辑：</p>
+      <ol type="1">
+      <li>解析指令：根据 <code>data_3bit</code>
+      的值控制机械臂的位移，调整目标点在 XYZ
+      方向上的变化（向下、向上、向后、向前）。</li>
+      <li>更新目标点：根据位移更新目标位置
+      <code>target_xyz</code>。</li>
+      <li>计算逆运动学：通过 <code>total_ik</code>
+      函数计算目标点对应的关节角度，确保末端水平。</li>
+      <li>设置关节角度：将计算的关节角度赋值给舵机，更新机械臂状态以实现相应的抓取动作。</li>
+      </ol>
+      <p>部分代码展示——抓取物块：</p>
+      <div class="sourceCode" id="cb5"><pre
+      class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>bit_pin1 <span class="op">==</span> <span class="dv">1</span> <span class="op">&amp;&amp;</span> bit_pin2 <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 第一调节模式（抓取物块）</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">1</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 向下</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">-=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">5</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 向上</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">+=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">3</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 向后</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">-=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">4</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 向前</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">+=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 目标点更新</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">105</span> <span class="op">+</span> xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">];</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="dv">100</span> <span class="op">+</span> xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">];</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> target_j<span class="op">[</span><span class="dv">6</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">};</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    total_ik<span class="op">(</span>target_xyz<span class="op">[</span><span class="dv">0</span><span class="op">],</span> target_xyz<span class="op">[</span><span class="dv">1</span><span class="op">],</span> target_xyz<span class="op">[</span><span class="dv">2</span><span class="op">],</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>             <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">0</span><span class="op">],</span> <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">1</span><span class="op">],</span> <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">2</span><span class="op">],</span> <span class="dv">100</span><span class="op">,</span> <span class="dv">105</span><span class="op">);</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    target_j<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span>target_j<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> target_j<span class="op">[</span><span class="dv">2</span><span class="op">];</span> <span class="co">// 保持末端水平</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 更新关节角度</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// Base rotation</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// Shoulder</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// Elbow</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi <span class="op">+</span> <span class="dv">45</span><span class="op">;</span> <span class="co">// Wrist</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">100</span><span class="op">;</span> <span class="co">// 向右转</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">75</span><span class="op">;</span> <span class="co">// 保持抓手张开</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+      <p>放置物块：</p>
+      <div class="sourceCode" id="cb6"><pre
+      class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>bit_pin1 <span class="op">==</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> bit_pin2 <span class="op">==</span> <span class="dv">1</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 第二调节模式（放置物块）</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">1</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 向下</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">-=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">5</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 向上</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">+=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">3</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 向后</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">-=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">4</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 向前</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">+=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 目标点更新</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">105</span> <span class="op">+</span> xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">];</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="dv">100</span> <span class="op">+</span> xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">];</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> target_j<span class="op">[</span><span class="dv">6</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">};</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    total_ik<span class="op">(</span>target_xyz<span class="op">[</span><span class="dv">0</span><span class="op">],</span> target_xyz<span class="op">[</span><span class="dv">1</span><span class="op">],</span> target_xyz<span class="op">[</span><span class="dv">2</span><span class="op">],</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>             <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">0</span><span class="op">],</span> <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">1</span><span class="op">],</span> <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">2</span><span class="op">],</span> <span class="dv">100</span><span class="op">,</span> <span class="dv">105</span><span class="op">);</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    target_j<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span>target_j<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> target_j<span class="op">[</span><span class="dv">2</span><span class="op">];</span> <span class="co">// 保持末端水平</span></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 更新关节角度</span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// Base rotation</span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// Shoulder</span></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// Elbow</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi <span class="op">+</span> <span class="dv">45</span><span class="op">;</span> <span class="co">// Wrist</span></span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">100</span><span class="op">;</span> <span class="co">// 向右转</span></span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">75</span><span class="op">;</span> <span class="co">// 保持抓手张开</span></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+      <h5 id="写字模块">写字模块</h5>
+      <p>代码逻辑：</p>
+      <ol type="1">
+      <li><p>初始高位姿：在 <code>task_count &lt; 1500</code>
+      时，设置机械臂的关节角度为固定的高位姿。</p></li>
+      <li><p>线性插值：在不同的任务计数范围内，根据归一化进度 <span
+      class="math inline"><em>t</em></span>（任务计数归一化到 0～1
+      之间），实现关节角度的平滑过渡。</p></li>
+      </ol>
+      <p>插值公式为：</p>
+      <p><span
+      class="math display">new_value = (1−<em>t</em>) × start_value + <em>t</em> × end_value</span></p>
+      <p>部分代码展示（“十”字的书写）：</p>
+      <div class="sourceCode" id="cb7"><pre
+      class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 高位姿</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>task_count <span class="op">&lt;</span> <span class="dv">1500</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">150</span><span class="op">;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">115</span><span class="op">;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">61</span><span class="op">;</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="fl">145.36</span><span class="op">;</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="dv">180</span><span class="op">;</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>task_count <span class="op">&gt;=</span> <span class="dv">1500</span> <span class="op">&amp;&amp;</span> task_count <span class="op">&lt;</span> <span class="dv">3000</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 在 1500 到 3000 之间进行插值</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> t <span class="op">=</span> <span class="op">(</span>task_count <span class="op">-</span> <span class="dv">1500</span><span class="op">)</span> <span class="op">/</span> <span class="fl">1500.0</span><span class="op">;</span> <span class="co">// 归一化进度</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="dv">1</span> <span class="op">-</span> t<span class="op">)</span> <span class="op">*</span> <span class="dv">150</span> <span class="op">+</span> t <span class="op">*</span> <span class="dv">145</span><span class="op">;</span> <span class="co">// 线性插值</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">115</span><span class="op">;</span> <span class="co">// 保持不变</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">61</span><span class="op">;</span> <span class="co">// 保持不变</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="dv">1</span> <span class="op">-</span> t<span class="op">)</span> <span class="op">*</span> <span class="fl">145.36</span> <span class="op">+</span> t <span class="op">*</span> <span class="fl">146.36</span><span class="op">;</span> <span class="co">// 线性插值</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="dv">180</span><span class="op">;</span> <span class="co">// 保持不变</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="co">// 保持不变</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>task_count <span class="op">&gt;=</span> <span class="dv">3000</span> <span class="op">&amp;&amp;</span> task_count <span class="op">&lt;</span> <span class="dv">4500</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 在 3000 到 4500 之间进行插值</span></span></code></pre></div>
+      <div class="sourceCode" id="cb8"><pre
+      class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> t <span class="op">=</span> <span class="op">(</span>task_count <span class="op">-</span> <span class="dv">3000</span><span class="op">)</span> <span class="op">/</span> <span class="fl">1500.0</span><span class="op">;</span> <span class="co">// 归一化进度</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="dv">1</span> <span class="op">-</span> t<span class="op">)</span> <span class="op">*</span> <span class="dv">145</span> <span class="op">+</span> t <span class="op">*</span> <span class="dv">125</span><span class="op">;</span> <span class="co">// 线性插值</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">118</span><span class="op">;</span> <span class="co">// 保持不变</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">61</span><span class="op">;</span> <span class="co">// 保持不变</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="dv">1</span> <span class="op">-</span> t<span class="op">)</span> <span class="op">*</span> <span class="fl">146.36</span> <span class="op">+</span> t <span class="op">*</span> <span class="fl">150.36</span><span class="op">;</span> <span class="co">// 线性插值</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="dv">180</span><span class="op">;</span> <span class="co">// 保持不变</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="co">// 保持不变</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="co">// 竖直姿态</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>task_count <span class="op">&gt;=</span> <span class="dv">4500</span> <span class="op">&amp;&amp;</span> task_count <span class="op">&lt;</span> <span class="dv">5000</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">140</span><span class="op">;</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">95</span><span class="op">;</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">61</span><span class="op">;</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="fl">155.36</span><span class="op">;</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="dv">180</span><span class="op">;</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>task_count <span class="op">&gt;=</span> <span class="dv">5000</span> <span class="op">&amp;&amp;</span> task_count <span class="op">&lt;</span> <span class="dv">5500</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">135</span><span class="op">;</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">130</span><span class="op">;</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">81</span><span class="op">;</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="fl">100.36</span><span class="op">;</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="dv">180</span><span class="op">;</span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+      <h4 id="4实现的实际效果">（4）实现的实际效果</h4>
+      <p>经过多轮调试与优化，项目实现了以下效果：</p>
+      <ul>
+      <li>路径巡线导航：机器人能够精准地按照设定的路径沿轨道行驶，成功到达各个物料点。</li>
+      <li>物料识别：通过 OpenMV
+      摄像头和颜色识别算法，机器人能够准确识别红、蓝、绿三种颜色并进行信息传递。</li>
+      <li>物料运输：机械臂能够准确抓取并放置物料，确保每个物料都运输到正确的目标位置。</li>
+      <li>写字任务：机器人在完成最后一块物料运输后，能够在写字台上正确写出“十”、“T”或“二”字样。</li>
+      <li>时间优化：通过对路径规划和各个环节的时间优化，机器人能够尽可能减少任务执行时间，提升任务效率。</li>
+      </ul>
+      <h3 id="4-心得体会">4. 心得体会</h3>
+      <p>在这次综合实践环节中，我们通过团队合作与技术实现，成功完成了一个复杂的机器人任务。这不仅考验了我们的技术能力，也锻炼了我们的协作与沟通技巧。以下是我在整个项目过程中的心得体会。</p>
+      <h4 id="1团队协作与分工的重要性">（1）团队协作与分工的重要性</h4>
+      <p>项目的顺利完成离不开团队成员之间的密切配合。在实际操作过程中，每个人都承担了不同的任务，但每个环节都紧密相连。比如，路径规划模块的工作与机械臂的操作、物料识别紧密相关，任何一个模块出现问题，都可能影响到整个任务的完成。因此，明确的分工与良好的团队沟通是我们成功的关键。</p>
+      <h4 id="2技术实现中的挑战与突破">（2）技术实现中的挑战与突破</h4>
+      <p>在技术层面，整个项目涉及了多个模块的集成与调试，包括路径巡线、颜色识别、机械臂控制和写字模块等。在实现过程中，我们遇到了一些挑战，但每次问题的解决都带来了新的收获和突破。</p>
+      <p><strong>PID 调节与路径规划：</strong>
+      我负责调试机器人的路径规划和 PID 控制算法。起初，PID
+      参数的调节并不理想，机器人在转弯时出现了不稳定的情况。通过不断调整比例系数、积分系数和微分系数，我逐渐找到了一组最佳的参数，使得机器人在轨道上能够平稳行驶。这一过程中让我深入理解了
+      PID 控制算法的原理，也提升了我调试控制系统的能力。</p>
+      <p><strong>颜色识别与抓取：</strong>
+      物料颜色识别是另一个关键任务。在进行颜色识别时，我们遇到了不同光照环境下识别不准确的问题。我们通过调整摄像头参数和改进颜色识别算法，使得机器人能够在不同的环境条件下保持较高的识别准确度。</p>
+      <p><strong>写字模块：</strong>
+      在写字任务中，机器人需要根据最后物料的颜色写字。初期，写字模块的笔画效果不理想，经过调试机械臂和笔控系统，终于实现了清晰且稳定的写字效果。</p>
+      <h4 id="3时间与效率的优化">（3）时间与效率的优化</h4>
+      <p>项目的成功不仅取决于技术实现，还依赖于时间管理与效率优化。在整个任务过程中，我们不断寻找各环节中的时间瓶颈，并尝试进行优化。尤其是在机器人抓取物料和物料放置的过程，我们尽量减少多余的动作，以提高整体任务的完成效率。</p>
+      <p>通过多次实验和优化，我们缩短了路径规划的时间，优化了机械臂的抓取速度，最终能够在规定时间内完成任务，提升了比赛中的竞争力。</p>
+      <h4 id="4应急处理与故障恢复能力">（4）应急处理与故障恢复能力</h4>
+      <p>在实际操作中，难免会遇到机器人无法预期的故障。例如，在某次测试中，机器人在识别颜色时出现了偏差，导致错误地抓取了物料。经过紧急调试，我们通过重启摄像头和调整阈值参数解决了问题。这让我深刻体会到应急处理能力的重要性。</p>
+      <p>在实际应用中，机器人系统的稳定性很重要，但面对突发故障时，快速找到问题并解决它的能力更加关键。</p>
+      <h4 id="5个人能力的提升与反思">（5）个人能力的提升与反思</h4>
+      <p>通过参与这次项目，我在多个方面都得到了提升。首先，我的编程能力得到了增强，特别是在调试
+      PID
+      控制、颜色识别算法和机械臂控制等方面，我学到了很多新的技术细节。其次，我的团队沟通能力也得到了锻炼。在任务执行过程中，如何与队友有效沟通、协调各个模块的进度，成为了我必须掌握的技能。</p>
+      <p>我也意识到自己在某些环节的不足。例如，在路径巡线初期，由于对算法理解不够深入，造成了规划效率低下的情况，这让我意识到深入理解算法原理的重要性。尽管我在调试时能够解决很多问题，但在面对复杂的系统集成时，我仍然需要加强系统思维，提升整体项目的调度和优化能力。</p>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll('.report-language a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        var file = link.getAttribute('href');
+        var lang = file.indexOf('-en') > -1 ? 'en' : file.indexOf('-ja') > -1 ? 'ja' : 'zh';
+        localStorage.setItem('site-lang', lang);
+      });
+    });
+  </script>
+</body>
+</html>

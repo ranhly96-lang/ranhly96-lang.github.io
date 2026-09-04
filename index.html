@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="林芝叶的学术个人主页：具身智能、机器人视觉感知、嵌入式实时控制与数字信号处理。">
+  <title data-i18n="siteTitle">林芝叶 · 学术主页</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#about">林芝叶</a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#about" data-i18n="navAbout">关于我</a>
+      <a href="#news" data-i18n="navNews">最新动态</a>
+      <a href="#education" data-i18n="navEducation">教育经历</a>
+      <a href="#directions" data-i18n="navDirections">研究方向</a>
+      <a href="#projects" data-i18n="navProjects">项目</a>
+      <a href="#notes" data-i18n="navNotes">研究记录</a>
+      <a href="assets/cv.pdf" data-i18n="navCv">简历</a>
+    </nav>
+    <div class="languages" aria-label="Language switcher">
+      <button data-lang="en" class="active">EN</button>
+      <button data-lang="ja">日本語</button>
+      <button data-lang="zh">中文</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <img class="avatar" src="assets/avatar.jpg" alt="林芝叶头像">
+      <h1>林芝叶</h1>
+      <p data-i18n="degree">重庆大学机器人工程专业<br>本科四年级学生</p>
+      <p class="side-label" data-i18n="interestsLabel">研究兴趣：</p>
+      <p data-i18n="interests">具身智能、机器人视觉感知、<br>嵌入式实时控制、数字信号处理</p>
+      <div class="side-rule"></div>
+      <div class="contact-links">
+        <a href="mailto:2468272355@qq.com">✉ <span>Email</span></a>
+        <a href="https://github.com/ranhly96-lang" target="_blank" rel="noreferrer">◉ <span>GitHub</span></a>
+        <a href="assets/cv.pdf">▣ <span data-i18n="downloadCv">下载 CV</span></a>
+      </div>
+      <p class="location">重庆大学 · 机器人工程<br>Chongqing, China</p>
+    </aside>
+
+    <main class="content">
+      <section id="about" class="section first-section">
+        <h2 data-i18n="aboutTitle">关于我</h2>
+        <p data-i18n="aboutP1">我是重庆大学机器人工程专业的大四学生，研究兴趣集中于具身智能、机器人视觉感知、嵌入式实时控制与数字信号处理，关注传感器、计算与执行机构如何在资源受限的平台上实现协同工作。</p>
+        <p data-i18n="aboutP2">目前，我正在围绕机器人操作学习、嵌入式机器人控制和实时信号处理开展项目实践与研究探索。</p>
+      </section>
+
+      <section id="news" class="section">
+        <h2 data-i18n="newsTitle">最新动态</h2>
+        <ul class="timeline">
+          <li><time>2026.08</time><span data-i18n="news1">开始整理日本修士申请方向与目标研究室。</span></li>
+          <li><time>2026.07</time><span data-i18n="news2">开展机器人视觉感知与操作策略学习相关研究探索。</span></li>
+          <li><time>2026.06</time><span data-i18n="news3">完成嵌入式实时信号采集与数字信号处理项目整理。</span></li>
+        </ul>
+      </section>
+
+      <section id="education" class="section">
+        <h2 data-i18n="educationTitle">教育经历</h2>
+        <div class="education-item">
+          <span class="accent-line"></span>
+          <div><a class="institution" href="https://www.cqu.edu.cn/" target="_blank" rel="noreferrer">重庆大学</a>
+          <p data-i18n="major">机器人工程专业 · 本科</p><small data-i18n="studyYears">2023.9 — 2027.6（预计）</small></div>
+        </div>
+      </section>
+
+      <section id="directions" class="section">
+        <h2 data-i18n="directionsTitle">研究方向</h2>
+        <div class="direction-list">
+          <a href="#projects" data-i18n="direction1">机器人视觉感知与操作策略学习</a>
+          <a href="#projects" data-i18n="direction2">嵌入式机器人实时感知与运动控制</a>
+          <a href="#projects" data-i18n="direction3">嵌入式实时信号处理与数字闭环控制</a>
+        </div>
+      </section>
+
+      <section id="projects" class="section">
+        <h2 data-i18n="projectsTitle">项目</h2>
+        <div class="project-list">
+          <a class="project" href="projects/robomd.html"><span class="project-year">Ongoing</span><span><strong data-i18n="project0Title">机械臂抓取算法研究 / RoboMD 改进</strong><small data-i18n="project0Desc">具身智能、机器人操作策略与失败案例分析。</small></span></a>
+          <a class="project" href="projects/vision-distance.html"><span class="project-year">Award</span><span><strong data-i18n="project4Title">机器人视觉识别与单目测距</strong><small data-i18n="project4Desc">YOLOv5、动态目标检测与单目距离估计；国家级二等奖。</small></span></a>
+          <a class="project" href="projects/cleaning-robot.html"><span class="project-year">2026</span><span><strong data-i18n="project1Title">基于 STM32 的智能扫地机器人</strong><small data-i18n="project1Desc">多传感器感知、PID运动控制与安全行为优先级。</small></span></a>
+          <a class="project" href="projects/robot-vision.html"><span class="project-year">2025</span><span><strong data-i18n="project3Title">机器人视觉与机械臂综合实践</strong><small data-i18n="project3Desc">OpenMV视觉、机械臂运动学、抓取与轨迹控制。</small></span></a>
+          <a class="project" href="projects/ecg-processing.html"><span class="project-year">2026</span><span><strong data-i18n="project2Title">心电信号采集与数字处理系统</strong><small data-i18n="project2Desc">ADS1292、STM32、SPI/DRDY、FFT与数字滤波。</small></span></a>
+          <a class="project" href="projects/signal-analyzer.html"><span class="project-year">2025</span><span><strong data-i18n="project5Title">STM32 周期信号测量仪与正弦信号发生器</strong><small data-i18n="project5Desc">ADC+DMA、CMSIS-DSP FFT、DAC+DMA与LCD显示。</small></span></a>
+          <a class="project" href="#notes"><span class="project-year">Ongoing</span><span><strong data-i18n="exploration2Title">示教学习与 Diffusion Policy</strong><small data-i18n="exploration2Desc">Research in Progress · 需要进一步补充可复现实验材料</small></span></a>
+          <a class="project" href="#projects"><span class="project-year">Early</span><span><strong data-i18n="otherProject1Title">FPGA + 51 单片机八路红外循迹小车</strong><small data-i18n="otherProject1Desc">FPGA vs MCU · VHDL · PWM · Sensor-to-Actuator Control</small></span></a>
+          <a class="project" href="#projects"><span class="project-year">Control</span><span><strong data-i18n="otherProject2Title">STM32 + BUCK 自动调光数字控制系统</strong><small data-i18n="otherProject2Desc">Digital Feedback Control · PWM · ADC/DMA</small></span></a>
+          <a class="project" href="projects/auto-dimming-lamp.html"><span class="project-year">Control</span><span><strong data-i18n="otherProject6Title">STM32 自动调光台灯</strong><small data-i18n="otherProject6Desc">ADC/DMA · PWM · 数字反馈控制 · 渐变调光</small></span></a>
+          <a class="project" href="#projects"><span class="project-year">Engineering</span><span><strong data-i18n="otherProject3Title">QEA 电动水翼船 / 双电机差速控制系统</strong><small data-i18n="otherProject3Desc">MATLAB · Arduino · PWM · ESC · System Integration</small></span></a>
+          <a class="project" href="#projects"><span class="project-year">Modeling</span><span><strong data-i18n="otherProject4Title">Wailing Bowl 声学与流固耦合研究</strong><small data-i18n="otherProject4Desc">Modeling · COMSOL · MATLAB · Signal Analysis</small></span></a>
+          <a class="project" href="#projects"><span class="project-year">Modeling</span><span><strong data-i18n="otherProject5Title">Stirling Engine 建模、仿真与原型设计</strong><small data-i18n="otherProject5Desc">MATLAB · ANSYS · ADAMS-Simulink · Prototype</small></span></a>
+        </div>
+      </section>
+
+      <section id="notes" class="section">
+        <h2 data-i18n="notesTitle">研究记录</h2>
+        <p class="muted" data-i18n="notesText">这里将整理论文研读、RoboMD / OpenVLA 探索和后续研究计划。</p>
+      </section>
+
+      <footer>© Lin Zhiye · <span data-i18n="updated">Last updated 2026</span></footer>
+    </main>
+  </div>
+  <script src="assets/site.js"></script>
+</body>
+</html>

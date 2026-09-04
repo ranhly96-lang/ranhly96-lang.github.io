@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STM32 自動調光デスクランプ · 林芝叶</title>
+<link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/report.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style class="lamp-formula-sizing">
+.embedded-report-content img.lamp-formula-balanced {
+  display: block;
+  width: auto !important;
+  height: auto !important;
+  max-width: min(100%, var(--lamp-formula-max-width)) !important;
+  object-fit: contain;
+  margin: 1rem auto .35rem;
+}
+</style>
+<style>
+.lamp-report-toc{margin:1.5rem 0 2.5rem;padding:1.2rem 1.4rem;border:1px solid #d9e1e3;border-radius:12px;background:#f7fafb}
+.lamp-report-toc h2{margin-top:0}.lamp-report-toc ul{columns:2;column-gap:2rem;padding-left:1.2rem}
+.lamp-report-toc li{break-inside:avoid;margin:.25rem 0}.lamp-report-toc .toc-h2{margin-left:.7rem}.lamp-report-toc .toc-h3{margin-left:1.4rem}
+.report-code-block{overflow:auto;padding:1rem 1.1rem;border-radius:10px;background:#152024;color:#f2f7f8;line-height:1.5;white-space:pre;font-size:.84rem}
+@media(max-width:760px){.lamp-report-toc ul{columns:1}}
+</style></head><body>
+<header class="topbar"><a class="brand" href="../index.html">Lin Zhiye</a><nav class="nav"><a href="../index.html#about">概要</a><a href="../index.html#projects">プロジェクト</a></nav><div class="languages"><a href="../index.html">ホーム</a></div><nav class="report-language" aria-label="言語"><a href="auto-dimming-lamp-en.html">EN</a><a href="auto-dimming-lamp-ja.html" class="active">日本語</a><a href="auto-dimming-lamp.html">中文</a></nav></header>
+<main class="project-page"><p class="eyebrow">注目プロジェクト · 2026</p><h1>STM32 自動調光デスクランプ</h1>
+<p class="lead">Buck コンバータ、PI 閉ループ制御、STM32 組込み実装に基づく適応型照明制御システム。</p>
+<h2>プロジェクト概要</h2><p>本授業チームプロジェクトは、直流 Buck コンバータのモデリング、安定性解析、コントローラ設計、STM32 実装を扱い、適応調光、Bluetooth 制御、人体検知を備える創意デスクランプへ統合した。</p>
+<h2>個人担当</h2><p>チームプロジェクト。原報告には検証可能な個人分担表がないため、具体的な個人担当は要確認。</p>
+<h2>技術キーワード</h2><p class="tags">STM32F103C8T6 · ADC · DMA · PWM · BUCK · PI/PID · PSIM · MATLAB · MWorks · HC-05 · PIR</p>
+<section class="project-resources" aria-labelledby="project-resources-title"><div class="project-resource-heading"><div><p class="resource-kicker">プロジェクト資料</p><h2 id="project-resources-title">コードとデモ</h2></div><a class="repo-button" href="https://github.com/ranhly96-lang/stm32-automatic-dimming-lamp" target="_blank" rel="noreferrer">GitHub ソースコードを見る ↗</a></div><p class="resource-intro">プロジェクト報告書、組込み制御実装、実験全体のデモを掲載する。</p><div class="video-grid single-video"><figure class="project-video"><video controls preload="metadata" src="../assets/project-media/auto-dimming-lamp-demo.mp4"></video><figcaption>デモ動画：STM32 自動調光制御システムの実験過程</figcaption></figure></div></section>
+<section class="embedded-report" aria-labelledby="report-title"><p class="resource-kicker">レポート本文</p><h2 id="report-title">『自動制御原理』授業レポート</h2><p class="embedded-report-intro">表紙を除き、原資料の順序に沿って全文を日本語へ翻訳した。解析導出、シミュレーション、PC 側結果、STM32 実機結果を明確に区別している。</p><p><a class="report-docx-link" href="../assets/reports/automatic-control-report.docx" download>原 DOCX レポートをダウンロード</a></p><div class="embedded-report-content"><h1 class="unnumbered" id="lamp-report-section-1">1 コースプロジェクト概要と制御要求分析</h1>
+<h2 id="lamp-report-section-2">自動制御原理科目の概要</h2>
+<p>自動制御原理は、自動制御に共通する法則を扱う工学分野の技術科学であり、その中心はフィードバックによって制御対象を所期の要求どおりに動作させることにある。本科目では、自動制御システムの基本概念、伝達関数などの数学モデル、および時間領域解析、根軌跡法、周波数領域解析を含むシステム解析手法を学ぶ。これにより、制御の概念・モデル・解析法だけでなく、現象の観察から問題設定、問題解決へと進む工学的思考も養う。代表的な電源制御事例を一貫して学ぶことで、制御対象と制御ループの相互作用をシステムレベルで理解できる。</p>
+<h2 id="lamp-report-section-3">プロジェクト概要</h2>
+<p>本プロジェクトは、自動制御理論と工学実践を密接に結び付け、基礎から応用へ、モジュールからシステムへと段階的に設計することで、抽象理論を確認可能なハードウェア成果へ具体化する。基礎実験による検証段階と総合的な創意設計段階から構成され、回路構築、プログラミング、閉ループ制御実装に関するチームの総合力を養う。</p>
+<h2 class="unnumbered" id="lamp-report-section-4">1.2.1 基礎プロジェクト：直流電源（Buck コンバータ）制御の解析と設計</h2>
+<p>設計要求。基礎プロジェクトでは、直流降圧コンバータの動作原理と定電圧制御を扱う。インダクタ、コンデンサ、ダイオード、MOSFET から成る回路に STM32F103C8T6 と自作 Buck 基板を組み合わせ、出力電圧を閉ループ制御する。入力 24 V に対して 10 V または 12 V の設定出力、±0.1 V 以内の定常精度、1 s 未満の整定時間が要求される。また、入力が 18 V へ低下するような電源変動に対する外乱抑制試験と、出力リップルの実測記録・解析も求められる。</p>
+<p>実験初期には、開ループシミュレーションと実機組立てにより定常入出力関係を確認した。その後、電圧フィードバック、PI コントローラ、PWM を導入し、高精度な閉ループ定電圧制御へ移行した。モデル精度を高めるため、出力フィルタコンデンサの ESR を含む寄生パラメータも算出・解析した。<img src="../assets/auto-dimming-media/image2.png" loading="lazy" style="width:0.80208in;height:0.29167in" alt="latexmath"> </p>
+<h2 class="unnumbered" id="lamp-report-section-5">1.2.2 総合プロジェクト：創意デスクランプ制御システム</h2>
+<p>総合プロジェクトでは、Buck コンバータに環境センシングとヒューマンマシンインタラクションを加え、電力変換・センシング・制御アルゴリズムを統合した知能調光システムを構築する。光センサが周囲照度を検出し、STM32F103C8T6 が信号処理と制御ロジックを実行する。Buck コンバータの PWM デューティ比を調整して LED 輝度を変化させる。単純なオン・オフに加え、作業面照度に応じた閉ループ輝度調整と、視覚的に滑らかな調光遷移が要求される。</p>
+<p>システムは、照度外側ループが電圧ループを導くカスケード構成を採用する。フォトレジスタで周囲光の変化を監視し、LED 輝度を閉ループ制御する。製品化を意識した機能として、タッチ式無段階調光、S-Curve による輝度遷移、10 Hz 点滅警報、1 Hz 呼吸型睡眠補助モードを備える。</p>
+<h2 id="lamp-report-section-6">制御要求分析</h2>
+<p>設計要求。要求項目は安定性、速応性、精度である。定常出力電圧誤差は ±0.05 V 以下、12 V 全負荷時の出力リップルは視認可能なちらつきを防ぐため Vpp ≤ 30 mV とする。自動モードでは作業面中心の照度変動率を 5% 以内に維持し、消灯から全点灯まで、または外部照度急変後の調整時間 ts を 500 ms 未満とする。さらに、基準値を 7.5–12.5 V に制限し、ソフトスタートを適用し、出力過電圧時には直ちにラッチ保護を作動させることが求められる。</p>
+<h2 id="lamp-report-section-7">本科目で用いる制御理論の基礎</h2>
+<p>本設計は古典制御理論に基づく。ラプラス変換により時間領域の微分方程式を複素周波数領域の伝達関数へ変換する。時間領域ではステップ応答の立上り時間、オーバーシュート、定常偏差を、周波数領域では Bode 線図と Nyquist 線図による安定性・位相余裕を検討する。定常偏差の除去には PI 制御を用いる。より複雑な光制御ループについては、ステップ応答データから総合ゲインと時定数を同定する。<img src="../assets/auto-dimming-media/image4.png" loading="lazy" style="width:0.39583in;height:0.26042in" alt="latexmath"> <img src="../assets/auto-dimming-media/image6.png" loading="lazy" style="width:0.47917in;height:0.30208in" alt="latexmath"> <img src="../assets/auto-dimming-media/image8.png" loading="lazy" style="width:0.40625in;height:0.27083in" alt="latexmath"> </p>
+<ol type="1">
+<li><h2 id="lamp-report-section-8">本章のまとめ</h2>
+<p>本章では、科目の実践的背景とプロジェクト目標を整理した。基礎的な直流電源の電圧閉ループ制御から知能型無影デスクランプの総合設計まで、技術方針と主要性能要求を明確にした。本プロジェクトは自動制御理論の実践検証であると同時に、高精度制御、外乱抑制、多機能ロジックを具体的な工学課題へ適用するものであり、後続章の回路・アルゴリズム設計の枠組みを与える。</p></li>
+</ol>
+<h1 class="unnumbered" id="lamp-report-section-9">2 直流 Buck 電源の設計とデバッグ</h1>
+<h2 class="unnumbered" id="lamp-report-section-10">2.1 Buck コンバータトポロジーの解析</h2>
+<p>Buck コンバータは代表的な降圧型 DC-DC トポロジーである。MOSFET の高周波スイッチングで入力直流電圧をパルス波へ変換し、低域フィルタで平滑化して低い直流出力を得る。スイッチ導通時にはインダクタ L が蓄エネルギーし、電流が線形に増加してコンデンサ C を充電しながら負荷へ供給する。遮断時には L がフリーホイールダイオード D を通じて放電し、電流は線形に減少する。モデル上、Buck 回路はデューティ比 D で制御される二次低域系であり、理想定常状態では Uo = D · Uin が成立する。この関係が閉ループ定電圧制御の基礎となる。</p>
+<p><img src="../assets/auto-dimming-media/image10.png" loading="lazy" style="width:5.76319in;height:2.07083in"></p>
+<p>図 2.1 Buck スイッチング電力変換器の基本回路</p>
+<p>図 2.1 に示すように、主回路はスイッチ Q、ダイオード D、出力フィルタインダクタ L、出力フィルタコンデンサ C から構成される。</p>
+<ol type="1">
+<li><p>インダクタ L とコンデンサ C は二次低域フィルタを構成し、スイッチング周波数の交流成分を除去して直流成分を残すことで、平滑な出力電圧 U0 を得る。</p></li>
+<li><p>PWM はスイッチ Q の導通を制御する方形波電圧を生成する。</p></li>
+<li><p>ダイオード D はインダクタ電流のフリーホイール経路を提供する。</p></li>
+</ol>
+<h2 class="unnumbered" id="lamp-report-section-11">2.2 Buck コンバータの部品選定とパラメータ設定</h2>
+<p>12 V LED テープを駆動するため、Vin を 24 V、目標 Vo を 12 V とし、理想デューティ比 D を 0.5 とする。ΔiL を抑えて連続導通モードを維持するため 470 μH のインダクタを選び、220 μF の電解コンデンサでフィルタリングとエネルギーバッファを行う。実用モデルではコンデンサ ESR も考慮する。f = 25 kHz では ΔVo が ESR に生じる電流リップルの電圧降下に大きく依存するため、ESR = ΔVo · L · f · Vin / [Vo (Vin − Vo)] により逆算し、閉ループモデルと極零補償を精密化する。</p>
+<h2 id="lamp-report-section-12">2.3 Buck コンバータ実機のデバッグ</h2>
+<p>Buck 電力段のトポロジーは変更せず、閉ループ PWM 回路には平均電圧モード制御を用いた。実験基板は Buck 基本部品、スイッチドライバ、補助電源、サンプリング／信号調整回路から成り、部品を実装した後に各モジュールを個別にデバッグした。<img src="../assets/auto-dimming-media/image11.png" loading="lazy" style="width:4.48125in;height:3.15208in"> </p>
+<p><img src="../assets/auto-dimming-media/image12.png" loading="lazy" style="width:4.49583in;height:3.17222in"><img src="../assets/auto-dimming-media/image13.png" loading="lazy" style="width:4.49375in;height:2.94792in"></p>
+<h2 class="unnumbered" id="lamp-report-section-13">2.3.1 主回路のデバッグ</h2>
+<p><img src="../assets/auto-dimming-media/image14.png" loading="lazy" style="width:5.75694in;height:2.03472in"></p>
+<p>STM32 実機結果（報告記載）。制御信号を与える前に電気的導通と極性を確認し、フリーホイールダイオードと MOSFET の実装方向も点検した。電流制限付き電源を用いて入力を段階的に 24 V まで上げ、PWM デューティ比を手動変更した結果、出力電圧が D とともに増加し、インダクタの蓄エネルギーとダイオードのフリーホイール動作が正常であることを確認した。開ループ出力はおおむね 12 V の期待値に一致したが静的偏差が残り、閉ループフィードバックの必要性が示された。</p>
+<h2 class="unnumbered" id="lamp-report-section-14">2.3.2 制御回路電源のデバッグ</h2>
+<p><img src="../assets/auto-dimming-media/image15.png" loading="lazy" style="width:5.76736in;height:1.1875in"></p>
+<p>PCB は 24 V から 5 V、さらに 3.3 V へ降圧する段階的な電源構成を採用する。変換モジュールでドライバ回路用の 12 V と 5 V を生成し、その後 LDO で STM32F103C8T6 と周辺回路用の高精度・低ノイズ 3.3 V を供給する。各ノードをテスタで順に測定し、STM32 VDD の安定性を確認して、電圧低下によるリセットや ADC サンプリング異常を防止した。</p>
+<h2 class="unnumbered" id="lamp-report-section-15">2.3.3 ドライバ回路のデバッグ</h2>
+<p>ドライバ回路は低レベル PWM 信号を MOSFET ゲート駆動に十分なパルスへ増幅する。Buck トポロジーでは MOSFET が高電位側にあるため、フローティング／ハイサイドドライバを重点的にデバッグした。ゲート・ソース間電圧をオシロスコープで観測したところ、25 kHz の PWM は安定し、エッジは急峻で顕著なリンギングはなかった。これにより高速スイッチング、スイッチング損失低減、駆動不足による過熱防止が可能となる。</p>
+<h2 class="unnumbered" id="lamp-report-section-16">2.3.4 電圧サンプリングのデバッグ</h2>
+<p><img src="../assets/auto-dimming-media/image16.png" loading="lazy" style="width:5.76042in;height:2.37014in"></p>
+<p>精密分圧抵抗により約 12 V の出力を STM32 ADC の 0–3.3 V 範囲へ縮小する。オシロスコープ実測値とシリアル出力した ADC 値を比較してサンプリング係数を校正した。Buck のスイッチングノイズを抑えるため RC 低域フィルタとソフトウェアの中央値平均フィルタを併用し、PI コントローラへ平滑かつ正確なフィードバック信号を与えた。</p>
+<h2 class="unnumbered" id="lamp-report-section-17">2.4 本章のまとめ</h2>
+<p>本章では、理論モデリングから実機ハードウェアのデバッグまでを扱った。トポロジー解析とパラメータ計算により電力プラットフォームを構築し、主回路、電源、ドライバロジック、サンプリングフィードバックを個別に検証した。ESR 算出とサンプリング回路の最適化は、後続の閉ループ設計とシステム同定の基礎データとなる。報告書では、ハードウェアプラットフォームが課題要求を満たし、出力を安全な 12 V 範囲に制限したと記載されている。</p>
+<h1 class="unnumbered" id="lamp-report-section-18">3 直流 Buck 電源のモデリングとシミュレーション</h1>
+<h2 id="lamp-report-section-19">3.1 Buck コンバータのシミュレーション（開ループ・閉ループ）</h2>
+<p>シミュレーション設定―開ループ。実回路トポロジーに基づいて PSIM 回路を構築し、報告書記載の部品パラメータを入力した。</p>
+<p><img src="../assets/auto-dimming-media/image17.png" loading="lazy" style="width:4.63819in;height:3.15833in"></p>
+<p>シミュレーション結果―開ループ。モデルを実行して、以下の出力電圧波形を得た。</p>
+<p><img src="../assets/auto-dimming-media/image18.png" loading="lazy" style="width:4.62639in;height:2.87708in"></p>
+<p>シミュレーション設定―閉ループ。実回路トポロジーと報告書記載の部品パラメータに基づき、閉ループ PSIM 回路を構築した。</p>
+<p><img src="../assets/auto-dimming-media/image19.png" loading="lazy" style="width:4.69097in;height:2.55069in"></p>
+<p>シミュレーション結果―閉ループ。モデルを実行して、対応する出力電圧波形を得た。</p>
+<p><img src="../assets/auto-dimming-media/image20.png" loading="lazy" style="width:5.76528in;height:1.84236in"></p>
+<p>シミュレーション結果。両モデルとも短時間で安定出力に達したが、閉ループモデルは定常状態への到達が速く、振動が小さく、8 V の基準値により近い約 7.95 V で整定した。したがって報告書は、閉ループ構成がシミュレーション上でより高い速応性、安定性、精度を示したとしている。</p>
+<h2 id="lamp-report-section-20">3.2 Buck コンバータのモデリング</h2>
+<p>降圧型 DC-DC コンバータのモデル化では、電力変換段と制御段の双方を考慮する必要がある。</p>
+<p>電力段は、入力直流電源、パワースイッチ、フリーホイールダイオード、蓄エネルギーインダクタ、フィルタコンデンサ、負荷抵抗から構成される。<img src="../assets/auto-dimming-media/image21.png" loading="lazy" style="width:0.30208in;height:0.29167in" alt="latexmath"> <img src="../assets/auto-dimming-media/image23.png" loading="lazy" style="width:0.16667in;height:0.25in" alt="latexmath"> <img src="../assets/auto-dimming-media/image25.png" loading="lazy" style="width:0.16667in;height:0.25in" alt="latexmath"> <img src="../assets/auto-dimming-media/image27.png" loading="lazy" style="width:0.13542in;height:0.25in" alt="latexmath"> <img src="../assets/auto-dimming-media/image29.png" loading="lazy" style="width:0.14583in;height:0.25in" alt="latexmath"> <img src="../assets/auto-dimming-media/image31.png" loading="lazy" style="width:0.15625in;height:0.25in" alt="latexmath"> </p>
+<p>変換効率向上のため、従来のフリーホイールダイオードを別のパワースイッチで置き換え、フリーホイール期間の順方向電圧損失を低減する相補動作、すなわち同期 Buck コンバータも検討する。<img src="../assets/auto-dimming-media/image23.png" loading="lazy" style="width:0.16667in;height:0.25in" alt="latexmath"> <img src="../assets/auto-dimming-media/image25.png" loading="lazy" style="width:0.16667in;height:0.25in" alt="latexmath"> </p>
+<p><img src="../assets/auto-dimming-media/image33.png" loading="lazy" style="width:4.09306in;height:2.9125in"></p>
+<p>高精度な出力電圧制御のため、平均電圧モード制御を導入する。閉ループ動作は以下のとおりである。</p>
+<ol type="1">
+<li><p>誤差検出：出力電圧をリアルタイムにサンプリングし、目標基準値との差から動的誤差信号を得る。<img src="../assets/auto-dimming-media/image34.png" loading="lazy" style="width:0.22917in;height:0.27083in" alt="latexmath"> <img src="../assets/auto-dimming-media/image36.png" loading="lazy" style="width:0.36458in;height:0.30208in" alt="latexmath"> </p></li>
+<li><p>PI 制御：誤差信号をコントローラへ入力する。図では PID と表記されるが、実装には PI 制御を用い、比例・積分演算により変調信号を生成する。</p></li>
+<li><p>PWM 生成：コントローラ出力を、通常は振幅 VM の三角波である周期搬送波と比較する。制御信号が搬送波を上回ると比較器はハイ、下回るとローを出力し、制御量に比例する PWM デューティ比を生成する。</p></li>
+<li><p>エネルギー調整：PWM 信号で主スイッチを駆動し、各周期のインダクタ充電時間を調整することで、負荷側平均電圧を設定値に安定化する。<img src="../assets/auto-dimming-media/image23.png" loading="lazy" style="width:0.16667in;height:0.25in" alt="latexmath"> </p></li>
+</ol>
+<p><img src="../assets/auto-dimming-media/image38.png" loading="lazy" style="width:4.12917in;height:2.08958in"></p>
+<h2 id="lamp-report-section-21">3.3 出力電圧リップルの計算（シミュレーション・実験）</h2>
+<p><img src="../assets/auto-dimming-media/image39.jpeg" loading="lazy" style="width:4.26667in;height:3.2in"></p>
+<p><img src="../assets/auto-dimming-media/image40.jpeg" loading="lazy" style="width:4.18403in;height:3.13819in"></p>
+<p>STM32 実機測定およびシミュレーション設定。開ループ実験では、オシロスコープで Vo,max = 88 mV、Vo,min = −76 mV を記録し、ΔVo = 164 mV を得た。その後、実回路トポロジーと報告書記載の部品パラメータを用いて PSIM モデルを構築した。</p>
+<p><img src="../assets/auto-dimming-media/image41.png" loading="lazy" style="width:5.76806in;height:2.50694in"></p>
+<p>シミュレーション結果。出力電圧リップル波形を以下に示す。</p>
+<p><img src="../assets/auto-dimming-media/image42.png" loading="lazy" style="width:3.95556in;height:2.23681in"></p>
+<p>報告書では、シミュレーションのリップル形状と振幅は実回路で測定した波形とおおむね一致したとしている。</p>
+<h2 id="lamp-report-section-22">3.4 コンデンサ寄生抵抗の算出（シミュレーション・実験）</h2>
+<p>STM32 実機測定。Buck 開ループ実験では、Vi は 20.00 V または 24.00 V、平均出力電圧は Vo = 12.08 V であった。</p>
+<p><img src="../assets/auto-dimming-media/image43.png" loading="lazy" style="width:3.57153in;height:2.41181in"></p>
+<p><img src="../assets/auto-dimming-media/image44.png" loading="lazy" style="width:3.46042in;height:2.28889in"></p>
+<p><img src="../assets/auto-dimming-media/image45.png" loading="lazy" style="width:3.38819in;height:2.23125in"></p>
+<p><img src="../assets/auto-dimming-media/image46.png" loading="lazy" style="width:3.53333in;height:1.95in"></p>
+<p>モデル精度を高めるため、コンデンサ ESR が直流 Buck 出力へ大きく影響する可能性を考慮し、この寄生パラメータを明示的に算出する。</p>
+<p><img src="../assets/auto-dimming-media/image47.png" loading="lazy" style="width:4.93333in;height:1.35417in"></p>
+<p>UESR = ΔIL · ESR より、ESR に生じる電圧降下はリップル振幅を超えず、実用計算では等しいとみなすため、UESR ≤ ΔVo とする。</p>
+<p>Vd = 0 の同期 Buck 回路では、ESR ≤ ΔVo · f · L · Vi / [Vo (Vi − Vo)] を得る。</p>
+<p>既知パラメータ：</p>
+<p>報告された開ループ実験パラメータを次のように代入する。</p>
+<p>実測値に基づく算出。ΔVo = 164 mV、L = 100 μH、f = 25 kHz、Vi = 15.304 V、Vo = 7.537 V を代入すると、ESR ≈ 107.185 mΩ となる。</p>
+<p>この値は単一コンデンサに対するものである。実回路では元設計の 660 μF を二つの 330 μF コンデンサで置き換えている。同じ構成をシミュレーションで再現するため並列抵抗の等価関係を適用すると、各 330 μF コンデンサの ESR は 2ESR ≈ 214.371 mΩ となる。</p>
+<p>シミュレーション設定。算出した寄生抵抗を、実回路構成に基づく PSIM モデルへ入力した。</p>
+<p><img src="../assets/auto-dimming-media/image48.png" loading="lazy" style="width:5.18472in;height:2.48194in"></p>
+<p>シミュレーション結果。得られた出力電圧波形を以下に示す。<img src="../assets/auto-dimming-media/image49.png" loading="lazy" style="width:5.11875in;height:1.72431in"> <img src="../assets/auto-dimming-media/image50.png" loading="lazy" style="width:5.01181in;height:1.68889in"> </p>
+<p>シミュレーションと実機の比較。シミュレーション平均出力は約 12 V で、実測 Vo = 12.08 V に近かった。リップル形状と概略振幅もオシロスコープ実測と一致したと報告されており、ESR 算出と修正モデルを支持する結果である。</p>
+<h2 class="unnumbered" id="lamp-report-section-23">3.5 本章のまとめ</h2>
+<p>本章では、直流 Buck コントローラと閉ループ制御系をモデル化し、部品および各ループのモデルから開ループ伝達関数と特性方程式を導出した。実機の開ループ測定からコンデンサ ESR を算出し、寄生抵抗導入前後の PSIM モデルを比較した。報告書では、ESR を考慮したモデルが実測波形とおおむね一致したとしている。また、開ループと閉ループのシミュレーション比較では、閉ループ系がシミュレーション上でより良好な動特性、安定性、速応性、精度を示した。</p>
+<h1 id="lamp-report-section-24">4 直流 Buck 電源の制御性能解析</h1>
+<h2 class="unnumbered" id="lamp-report-section-25">4.1 直流 Buck コンバータの Routh 安定判別</h2>
+<p>解析導出。3.1 節で得た開ループ伝達関数とシステム特性方程式に Routh 判別法を適用し、安定性に対する PI 比例ゲイン Kp の臨界条件を求める。</p>
+<p>特性方程式から次の Routh 表を構成する。</p>
+<table>
+<colgroup>
+<col style="width: 16%">
+<col style="width: 44%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>sⁿ</th>
+<th>係数列 1</th>
+<th>係数列 2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>s³</td>
+<td>τ·V_M·L·C</td>
+<td>(V_in·Kₚ + V_M)·τ</td>
+</tr>
+<tr class="even">
+<td>s²</td>
+<td>τ·V_M·L / R</td>
+<td>V_in·Kₚ</td>
+</tr>
+<tr class="odd">
+<td>s¹</td>
+<td>(V_in·Kₚ + V_M)·τ − V_in·Kₚ·R·C</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>s⁰</td>
+<td>V_in·Kₚ</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>注：s¹ 行の項は次のように計算する。</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image51.png" loading="lazy" style="width:3.47917in;height:0.95833in;--lamp-formula-max-width:258px" alt="latexmath"></p>
+<p>整理すると、数式画像に示す結果を得る。</p>
+<p>Routh 判別法より、安定のためには次の条件をすべて満たす必要がある。</p>
+<p><img src="../assets/auto-dimming-media/image53.png" loading="lazy" style="width:2.4375in;height:1.61458in" alt="latexmath"></p>
+<p>これらは PI 比例ゲイン Kp に関する不等式であり、解くと以下の境界条件を得る。</p>
+<p><img src="../assets/auto-dimming-media/image55.png" loading="lazy" style="width:1.52083in;height:0.58333in" alt="latexmath"></p>
+<p>制御ループ時定数 τ = 0.004 と原資料に示された三角搬送波振幅を用いて数値代入すると、以下の比例ゲイン安定境界を得る。<img src="../assets/auto-dimming-media/image57.png" loading="lazy" style="width:0.80208in;height:0.29167in" alt="latexmath"> <img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> </p>
+<p><img src="../assets/auto-dimming-media/image61.png" loading="lazy" style="width:1.72917in;height:0.58333in" alt="latexmath"></p>
+<p>実回路では、コンデンサの寄生抵抗も考慮する必要がある。</p>
+<p><img src="../assets/auto-dimming-media/image63.png" loading="lazy" style="width:1.58333in;height:0.29167in" alt="latexmath"></p>
+<p>このため 3.1 節のモデルを修正する。二次フィルタ以外のループ要素は変わらない。コンデンサ ESR を含む二次出力フィルタについて、回路と素子特性から以下の電圧・電流関係を得る。<img src="../assets/auto-dimming-media/image65.png" loading="lazy" style="width:0.38542in;height:0.25in" alt="latexmath"> <img src="../assets/auto-dimming-media/image67.png" loading="lazy" style="width:0.38542in;height:0.25in" alt="latexmath"> </p>
+<p><img src="../assets/auto-dimming-media/image69.png" loading="lazy" style="width:1.47917in;height:2.22917in" alt="latexmath"></p>
+<p>対応する微分方程式を導き、ラプラス変換して整理すると、以下の二次フィルタ伝達関数を得る。<img src="../assets/auto-dimming-media/image71.png" loading="lazy" style="width:0.55208in;height:0.30208in" alt="latexmath"> </p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image73.png" loading="lazy" style="width:4.52083in;height:0.95833in;--lamp-formula-max-width:295px" alt="latexmath"></p>
+<p>他の要素は変わらないため、次の開ループ伝達関数を得る。</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image75.png" loading="lazy" style="width:5.76319in;height:0.86667in;--lamp-formula-max-width:316px" alt="latexmath"></p>
+<p>原資料に示された極小項を無視して近似すると、次の特性方程式を得る。<img src="../assets/auto-dimming-media/image77.png" loading="lazy" style="width:1.08333in;height:0.48958in" alt="latexmath"> </p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image79.png" loading="lazy" style="width:3.875in;height:0.77083in;--lamp-formula-max-width:273px" alt="latexmath"></p>
+<p>特性方程式を整理すると次式となる。</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image81.png" loading="lazy" style="width:5.76319in;height:0.87014in;--lamp-formula-max-width:298px" alt="latexmath"></p>
+<p>続いて Routh 判別法を再度用い、安定性に対する PI 比例ゲインの臨界条件を求める。<img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> </p>
+<p>特性方程式から次の Routh 表を得る。</p>
+<table>
+<colgroup>
+<col style="width: 13%">
+<col style="width: 53%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><img src="../assets/auto-dimming-media/image83.png" loading="lazy" style="width:0.20833in;height:0.27083in" alt="latexmath"></th>
+<th>第 1 列（係数列 1）</th>
+<th>第 2 列（係数列 2）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><img src="../assets/auto-dimming-media/image85.png" loading="lazy" style="width:0.20833in;height:0.27083in" alt="latexmath"></td>
+<td><img src="../assets/auto-dimming-media/image87.png" loading="lazy" style="width:0.60417in;height:0.29167in" alt="latexmath"></td>
+<td><img src="../assets/auto-dimming-media/image89.png" loading="lazy" style="width:1.41875in;height:0.18125in" alt="latexmath"></td>
+</tr>
+<tr class="even">
+<td><img src="../assets/auto-dimming-media/image91.png" loading="lazy" style="width:0.20833in;height:0.27083in" alt="latexmath"></td>
+<td><img src="../assets/auto-dimming-media/image93.png" loading="lazy" style="width:1.91667in;height:0.48958in" alt="latexmath"></td>
+<td><img src="../assets/auto-dimming-media/image95.png" loading="lazy" style="width:0.51042in;height:0.29167in" alt="latexmath"></td>
+</tr>
+<tr class="odd">
+<td><img src="../assets/auto-dimming-media/image97.png" loading="lazy" style="width:0.20833in;height:0.27083in" alt="latexmath"></td>
+<td><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image99.png" loading="lazy" style="width:2.79375in;height:0.52361in;--lamp-formula-max-width:191px" alt="latexmath"></td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><img src="../assets/auto-dimming-media/image101.png" loading="lazy" style="width:0.20833in;height:0.27083in" alt="latexmath"></td>
+<td><img src="../assets/auto-dimming-media/image95.png" loading="lazy" style="width:0.51042in;height:0.29167in" alt="latexmath"></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Routh 判別法より、安定のためには次の条件をすべて満たす必要がある。</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image103.png" loading="lazy" style="width:4.58333in;height:2.08333in;--lamp-formula-max-width:297px" alt="latexmath"></p>
+<p>これらは PI 比例ゲイン Kp に関する不等式である。第 1、第 2、第 4 不等式は原資料に示す条件を与え、第 3 不等式へ回路パラメータを代入すると以下の結果を得る。<img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> <img src="../assets/auto-dimming-media/image105.png" loading="lazy" style="width:0.47917in;height:0.29167in" alt="latexmath"> </p>
+<p><img src="../assets/auto-dimming-media/image107.png" loading="lazy" style="width:2.38542in;height:0.29167in" alt="latexmath"></p>
+<p>原資料に示された基本条件との共通部分を取ると、次の安定境界を得る。<img src="../assets/auto-dimming-media/image105.png" loading="lazy" style="width:0.47917in;height:0.29167in" alt="latexmath"> <img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> </p>
+<p><img src="../assets/auto-dimming-media/image105.png" loading="lazy" style="width:0.47917in;height:0.29167in" alt="latexmath"></p>
+<p>解析結論。コンデンサ ESR を導入すると、その減衰作用により、物理的に意味のある任意の正の比例ゲインで系は安定となる。これは修正モデルに基づく理論上の安定性結論であり、別個の実機測定結果ではない。<img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> </p>
+<h2 class="unnumbered" id="lamp-report-section-26">4.2 直流 Buck コンバータの根軌跡解析（手描き・MATLAB）</h2>
+<p>3.1 節の開ループ伝達関数へ数値を代入すると次式を得る。</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image109.png" loading="lazy" style="width:5.03125in;height:0.77083in;--lamp-formula-max-width:311px" alt="latexmath"></p>
+<p>この伝達関数の極・零点構成は次のとおりである。</p>
+<p>零点は 1 個である。</p>
+<p><img src="../assets/auto-dimming-media/image111.png" loading="lazy" style="width:0.78125in;height:0.30208in" alt="latexmath"></p>
+<p>零点は数式画像に示された式を解いて得る。<img src="../assets/auto-dimming-media/image113.png" loading="lazy" style="width:1.625in;height:0.29167in" alt="latexmath"> </p>
+<p>極は 3 個である。</p>
+<ul>
+<li><p><img src="../assets/auto-dimming-media/image115.png" loading="lazy" style="width:0.44792in;height:0.29167in" alt="latexmath"></p></li>
+<li><p>残る二つの極は分母の二次項の根であり、その和を以下に示す。<img src="../assets/auto-dimming-media/image117.png" loading="lazy" style="width:2.05278in;height:0.47917in" alt="latexmath"> </p></li>
+<li><p>具体形を以下に示す。これらは複素平面左半部の共役極である。<img src="../assets/auto-dimming-media/image119.png" loading="lazy" style="width:1.52083in;height:0.48958in" alt="latexmath"> </p></li>
+</ul>
+<p>したがって根軌跡は 3 枝であり、1 枝は開ループ零点、2 枝は無限遠へ向かう。</p>
+<p>根軌跡漸近線と実軸の角度は次のように求める。</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image121.png" loading="lazy" style="width:3.51042in;height:0.58333in;--lamp-formula-max-width:260px" alt="latexmath"></p>
+<p>原資料に示された関係により、漸近線は対称に分布する。<img src="../assets/auto-dimming-media/image123.png" loading="lazy" style="width:0.64583in;height:0.29167in" alt="latexmath"> </p>
+<p>漸近線の実軸交点座標は次のように求める。</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image125.png" loading="lazy" style="width:4.15625in;height:0.77083in;--lamp-formula-max-width:282px" alt="latexmath"></p>
+<p>以上から得た手描きの根軌跡概略図を以下に示す。</p>
+<p><img src="../assets/auto-dimming-media/image127.png" loading="lazy" style="width:4.07986in;height:3.73542in"></p>
+<blockquote>
+<p>using TyControlSystems</p>
+<p>s=tf('s');</p>
+<p>G=(s+250)/(s*(6.6*10^(-8)*s*s+10^(-5)*s+1));</p>
+<p>rlocus(G);</p>
+<p>コードを実行すると次の根軌跡図を得る。</p>
+<p><img src="../assets/auto-dimming-media/image128.png" loading="lazy" style="width:3.92222in;height:3.34306in"></p>
+</blockquote>
+<p>根軌跡は比例ゲインの変化に伴う特性方程式の根の移動を示す。共役根が虚軸上に位置するとき、その根を特性方程式へ代入して得られるゲインが安定境界となる。原資料では、それより大きい値を不安定、小さい値を安定としている。<img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> <img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> </p>
+<p>次のプログラムで根軌跡と虚軸の交点を探索し、特性方程式へ代入して比例ゲイン臨界値を求める。<img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> </p>
+<blockquote>
+<p>% 虚軸との交点を探索</p>
+<p>k = linspace(0, 10, 1000); % 分解能を 1,000 点へ増加</p>
+<p>[r, k]=rlocus(G,k);</p>
+<p>real_part = real(r);</p>
+<p>imag_part = imag(r);</p>
+<p>% 実部が 0 に近いインデックスを探索</p>
+<p>tolerance = 1e-1; % しきい値を設定</p>
+<p>idx = find(abs(real_part) &lt; tolerance); % すべての交点インデックス</p>
+<p>intersections = r(idx); % 交点の複素数値</p>
+<p>% 臨界 Kp を求める</p>
+<p>s = intersections(2);</p>
+<p>% システムパラメータ</p>
+<p>tao = 0.004;</p>
+<p>vm = 0.5;</p>
+<p>l = 10^(-4);</p>
+<p>c = 6.6*10^(-4);</p>
+<p>vin = 15;</p>
+<p>r = 10;</p>
+<p>syms kp; % 記号変数を定義</p>
+<p>eq = tao*vm*l*c*s*s*s + tao*vm*l*s*s/r + vin*kp*tao*s + vm*tao*s +
+vin*kp == 0;</p>
+<p>solutions = solve(eq, kp); % 方程式を解く</p>
+<p>real_solutions = real(solutions); % 実部を取得</p>
+<p>decimal_solutions = double(real_solutions); % 小数値へ変換</p>
+<p>disp(decimal_solutions); % 結果を表示</p>
+</blockquote>
+<p>MATLAB・PC 側結果。MWorks コードを実行すると比例ゲイン安定境界は 0.0514 となり、先の Routh 判別結果とおおむね一致した。<img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> </p>
+<p>実回路を扱うにはコンデンサ ESR を含める必要がある。4.1 節で修正した開ループ伝達関数へ数値を代入すると次式を得る。</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image129.png" loading="lazy" style="width:5.6875in;height:0.82292in;--lamp-formula-max-width:330px" alt="latexmath"></p>
+<p>修正後の伝達関数の極・零点構成は次のとおりである。</p>
+<p>零点は 2 個である。</p>
+<ul>
+<li><p>第 1 の零点は制御要素により生じる。<img src="../assets/auto-dimming-media/image111.png" loading="lazy" style="width:0.78125in;height:0.30208in" alt="latexmath"> <img src="../assets/auto-dimming-media/image131.png" loading="lazy" style="width:0.44792in;height:0.29167in" alt="latexmath"> </p></li>
+<li><p>第 2 の零点はコンデンサ ESR により生じる。<img src="../assets/auto-dimming-media/image133.png" loading="lazy" style="width:1.32292in;height:0.36458in" alt="latexmath"> </p></li>
+</ul>
+<p>極は 3 個である。</p>
+<ul>
+<li><p><img src="../assets/auto-dimming-media/image115.png" loading="lazy" style="width:0.44792in;height:0.30208in" alt="latexmath"></p></li>
+<li><p>分母二次項から得られる二つの極は次の関係を満たす。<img src="../assets/auto-dimming-media/image135.png" loading="lazy" style="width:0.48958in;height:0.30208in" alt="latexmath"> <img src="../assets/auto-dimming-media/image137.png" loading="lazy" style="width:2.3125in;height:0.66667in" alt="latexmath"> </p></li>
+<li><p>具体的な数値を以下に示す。原図には符号表記の小さなずれがあり、報告本文では標準的な複素数形式に補正している。<img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image139.png" loading="lazy" style="width:2.89583in;height:0.48958in;--lamp-formula-max-width:236px" alt="latexmath"> </p></li>
+</ul>
+<p>根軌跡の枝：全 3 枝のうち 2 枝は開ループ零点に終端し、3 − 2 = 1 枝は無限遠に終端する。</p>
+<p>n = 3、m = 2 であるため漸近線は 1 本であり、実軸との角度を以下に求める。</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image141.png" loading="lazy" style="width:3.14583in;height:0.58333in;--lamp-formula-max-width:246px" alt="latexmath"></p>
+<p>漸近線の実軸交点座標は次のように求める。</p>
+<blockquote>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image143.png" loading="lazy" style="width:5.32292in;height:0.64583in;--lamp-formula-max-width:320px" alt="latexmath"></p>
+</blockquote>
+<p><img src="../assets/auto-dimming-media/image145.png" loading="lazy" style="width:3.24306in;height:3.18958in"></p>
+<blockquote>
+<p>using TyControlSystems</p>
+<p>s=tf('s');</p>
+<p>c = 6.6*10^(-4);</p>
+<p>esr = 0.107185;</p>
+<p>G=(s+250)*(1+c*esr*s)/(s*(6.6*10^(-8)*s*s+10^(-5)*s+1));</p>
+<p>rlocus(G);</p>
+</blockquote>
+<p><img src="../assets/auto-dimming-media/image146.png" loading="lazy" style="width:4.25278in;height:3.64583in"></p>
+<p>解析・作図結果。コンデンサ ESR を含めると、作図された根軌跡はすべて左半平面に位置する。したがって修正モデルは任意の正の比例ゲインで安定と予測し、Routh 判別結果とも一致する。報告書は ESR による減衰と安定性向上と解釈しているが、これはモデルに基づく結論であり、独立した実機試験ではない。<img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> </p>
+<h2 class="unnumbered" id="lamp-report-section-27">4.3 直流 Buck コンバータの Nyquist 安定判別</h2>
+<p>寄生抵抗を無視し、原資料に示された負荷抵抗と以下の PI コントローラパラメータを用いる。<img src="../assets/auto-dimming-media/image147.png" loading="lazy" style="width:0.52083in;height:0.29167in" alt="latexmath"> </p>
+<p><img src="../assets/auto-dimming-media/image149.png" loading="lazy" style="width:1.79167in;height:0.29167in" alt="latexmath"></p>
+<p>これらと三角搬送波振幅を代入すると次式を得る。<img src="../assets/auto-dimming-media/image151.png" loading="lazy" style="width:0.625in;height:0.29167in" alt="latexmath"> </p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image153.png" loading="lazy" style="width:4.02083in;height:0.95833in;--lamp-formula-max-width:278px" alt="latexmath"></p>
+<p>整理後、周波数応答特性を解析できる。</p>
+<p>この開ループ伝達関数に対して次の MWorks コードを作成した。</p>
+<blockquote>
+<p>using TyControlSystems</p>
+<p>H = tf([2.5*10^7 2.5*10^7*5000],[6.6 5000 10^8 0]);</p>
+<p>nyquist(H);</p>
+</blockquote>
+<p><img src="../assets/auto-dimming-media/image155.png" loading="lazy" style="width:4.81806in;height:4.29444in"></p>
+<p><img src="../assets/auto-dimming-media/image156.png" loading="lazy" style="width:4.66458in;height:4.14028in"></p>
+<p>MATLAB・PC 側結果。Nyquist 線図から正方向横断 N+ = 1、負方向横断 N− = 1 を読み取る。</p>
+<p>開ループ伝達関数には右半平面極がないため、P = 0 である。</p>
+<p>解析結論。したがって Nyquist 判別法より、閉ループ系は安定と予測される。</p>
+<p>閉ループ安定の必要十分条件を示す括弧内の記述は原資料で未完であり、欠落式は資料に記載なし。<img src="../assets/auto-dimming-media/image157.png" loading="lazy" style="width:1.04167in;height:0.30208in" alt="latexmath"> <img src="../assets/auto-dimming-media/image159.png" loading="lazy" style="width:0.41667in;height:0.29167in" alt="latexmath"> </p>
+<h2 class="unnumbered" id="lamp-report-section-28">4.4 直流 Buck コンバータの Bode 線図解析（MATLAB）</h2>
+<p>4.3 節と同じパラメータを用いると、開ループ伝達関数は次式となる。</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image161.png" loading="lazy" style="width:4.75in;height:0.8125in;--lamp-formula-max-width:302px" alt="latexmath"></p>
+<p>次のコードでこの伝達関数の Bode 線図を描画する。</p>
+<blockquote>
+<p>using TyControlSystems</p>
+<p>s=tf('s');</p>
+<p>G=2.5*10^7*(s+5000)/(s*(6.6*s^2+5000*s+10^8));</p>
+<p>bode(G);</p>
+</blockquote>
+<p><img src="../assets/auto-dimming-media/image163.png" loading="lazy" style="width:5.29236in;height:4.49653in"></p>
+<p>MATLAB・PC 側結果。原資料の図からクロスオーバ周波数と位相余裕を読み取る。対数周波数特性による安定判別では、位相余裕とゲイン余裕がともに正なら閉ループ系は安定である。最小位相系では両条件が同時に成立するため、報告書は正で比較的大きい位相余裕から、モデル化した閉ループ系は安定で相対安定度も良好と結論付けている。<img src="../assets/auto-dimming-media/image164.png" loading="lazy" style="width:1.71875in;height:0.34375in" alt="latexmath"> <img src="../assets/auto-dimming-media/image166.png" loading="lazy" style="width:0.69792in;height:0.29167in" alt="latexmath"> </p>
+<h2 class="unnumbered" id="lamp-report-section-29">4.5 閉ループ負荷安定境界の算出とシミュレーション検証</h2>
+<p>解析設定。2.2 節の部品値、一定の入力 15 V、原資料に示された PI パラメータと三角搬送波振幅を用い、コンデンサ ESR を無視して、4.1 節の簡略化した Routh 結果を適用する。<img src="../assets/auto-dimming-media/image168.png" loading="lazy" style="width:0.65625in;height:0.29167in" alt="latexmath"> <img src="../assets/auto-dimming-media/image170.png" loading="lazy" style="width:0.75in;height:0.29167in" alt="latexmath"> <img src="../assets/auto-dimming-media/image57.png" loading="lazy" style="width:0.80208in;height:0.29167in" alt="latexmath"> </p>
+<p><img src="../assets/auto-dimming-media/image172.png" loading="lazy" style="width:2.02083in;height:0.29167in" alt="latexmath"></p>
+<p>安定となる抵抗範囲を以下に示す。</p>
+<p><img src="../assets/auto-dimming-media/image174.png" loading="lazy" style="width:2.13542in;height:0.5625in" alt="latexmath"></p>
+<p>算出された直流 Buck 閉ループ系の負荷抵抗安定境界は約 8.1 Ω である。</p>
+<p>シミュレーション設定。解析結果を検証するため PSIM 回路を構築した。</p>
+<p><img src="../assets/auto-dimming-media/image176.png" loading="lazy" style="width:5.725in;height:2.98333in"></p>
+<p>シミュレーション条件 1：負荷抵抗 R = 5 Ω（算出境界未満）。</p>
+<p><img src="../assets/auto-dimming-media/image177.png" loading="lazy" style="width:5.76458in;height:1.8in"></p>
+<p><img src="../assets/auto-dimming-media/image178.png" loading="lazy" style="width:5.76736in;height:1.77986in"></p>
+<p>シミュレーション条件 2：負荷抵抗 R = 8.1 Ω（算出境界とほぼ等しい）。</p>
+<p><img src="../assets/auto-dimming-media/image179.png" loading="lazy" style="width:5.76528in;height:1.77778in"></p>
+<p><img src="../assets/auto-dimming-media/image180.png" loading="lazy" style="width:5.76181in;height:1.77431in"></p>
+<p>シミュレーション条件 3：負荷抵抗 R = 10 Ω（算出境界超過）。</p>
+<p><img src="../assets/auto-dimming-media/image181.png" loading="lazy" style="width:5.76458in;height:1.80972in"></p>
+<p><img src="../assets/auto-dimming-media/image182.png" loading="lazy" style="width:5.76111in;height:1.75069in"></p>
+<p>シミュレーション結果。3 条件の比較から、負荷抵抗は応答速度や瞬時オーバーシュートを大きく変えず、定常後の振動・リップル形状を変化させたと報告されている。</p>
+<ol type="1">
+<li><p>境界未満では、抵抗が小さいほど整定後の出力振動が大きい一方、重畳リップルはなく、報告書はシミュレーション系を安定と分類した。</p></li>
+<li><p>境界付近（原資料では実際の境界は 8.1 Ω よりわずかに小さいと注記）では、整定後の振動は小さくなるがリップルが現れ始め、限界安定と分類された。</p></li>
+<li><p>境界超過では整定後の振動がさらに小さくなる一方、リップル振幅が増加し、報告書はシミュレーション系を不安定と分類した。</p></li>
+</ol>
+<h2 class="unnumbered" id="lamp-report-section-30">4.6 寄生パラメータを含む Bode 線図解析（MATLAB）</h2>
+<p>実際の閉ループ Buck 系をより正確にモデル化するため、4.1 節で修正した未近似の開ループ伝達関数にコンデンサ ESR を含める。</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image183.png" loading="lazy" style="width:4.76042in;height:0.97917in;--lamp-formula-max-width:302px" alt="latexmath"></p>
+<p>PI コントローラパラメータを以下のように設定する。</p>
+<p><img src="../assets/auto-dimming-media/image185.png" loading="lazy" style="width:1.29167in;height:0.29167in" alt="latexmath"></p>
+<p>三角搬送波振幅を以下のように設定する。</p>
+<p><img src="../assets/auto-dimming-media/image187.png" loading="lazy" style="width:0.625in;height:0.29167in" alt="latexmath"></p>
+<p>負荷抵抗を以下のように設定する。</p>
+<p><img src="../assets/auto-dimming-media/image147.png" loading="lazy" style="width:0.52083in;height:0.29167in" alt="latexmath"></p>
+<p>部品値と 3.4 節で測定・算出した寄生抵抗を代入する。</p>
+<p><img src="../assets/auto-dimming-media/image63.png" loading="lazy" style="width:1.58333in;height:0.29167in" alt="latexmath"></p>
+<p>次のプログラムで Bode 線図を描画する。</p>
+<blockquote>
+<p>using TyControlSystems</p>
+<p>s=tf('s');</p>
+<p>vm=2;</p>
+<p>r=2;</p>
+<p>esr=0.107185;</p>
+<p>c=6.6\*10\^(-4);</p>
+<p>l=10\^(-4);</p>
+<p>vg=15;</p>
+<p>kp=1;</p>
+<p>tao=0.01;</p>
+<p>G=kp\*(tao\*s+1)\*(esr\*c\*s+1)\*vg/(tao\*s\*vm\*(l\*c\*(1+esr/r)\*s\*s+(l/r+esr\*c)\*s+1));</p>
+<p>bode(G);</p>
+</blockquote>
+<p><img src="../assets/auto-dimming-media/image189.png" loading="lazy" style="width:5.76319in;height:4.88194in"></p>
+<p>MATLAB・PC 側結果。図からクロスオーバ周波数と位相余裕を読み取る。報告された正の位相余裕は、対数周波数特性判別においてモデル化した閉ループ系が安定であることを示す。<img src="../assets/auto-dimming-media/image190.png" loading="lazy" style="width:1.71875in;height:0.34375in" alt="latexmath"> <img src="../assets/auto-dimming-media/image192.png" loading="lazy" style="width:0.58333in;height:0.29167in" alt="latexmath"> </p>
+<h2 class="unnumbered" id="lamp-report-section-31">4.7 PSIM 周波数掃引 Bode 線図</h2>
+<p>シミュレーション設定。4.6 節と同じパラメータで PSIM 周波数掃引回路を構築し、Bode 線図を得た。</p>
+<p><img src="../assets/auto-dimming-media/image194.png" loading="lazy" style="width:5.75903in;height:3.10764in"></p>
+<p>シミュレーション結果。位相余裕は約 50°である。報告書では、掃引結果は開ループ伝達関数から MWorks で得た Bode 線図とおおむね一致したとしている。<img src="../assets/auto-dimming-media/image195.png" loading="lazy" style="width:5.75903in;height:2.03889in"> <img src="../assets/auto-dimming-media/image196.png" loading="lazy" style="width:2.5625in;height:0.34375in" alt="latexmath"> </p>
+<p>続いてシミュレーション回路へラッチとゼロ次ホールドを追加した。</p>
+<p><img src="../assets/auto-dimming-media/image198.png" loading="lazy" style="width:5.76042in;height:2.95278in"></p>
+<p><img src="../assets/auto-dimming-media/image199.png" loading="lazy" style="width:5.76736in;height:2.02222in"></p>
+<p>ラッチ・ZOH 追加後のシミュレーション結果。位相余裕は約 18°である。クロスオーバ周波数と全体の曲線は MWorks 結果とおおむね同様だが、位相余裕は低下した。それでもシミュレーション系は安定を維持した。<img src="../assets/auto-dimming-media/image200.png" loading="lazy" style="width:1.09375in;height:0.27083in" alt="latexmath"> </p>
+<h2 class="unnumbered" id="lamp-report-section-32">4.8 本章のまとめ</h2>
+<p>本章では、直流 Buck コンバータ閉ループ系の制御性能を解析した。コンデンサ ESR を含む場合と含まない場合について、時間領域の定式化では Routh 判別法と根軌跡法を用い、負荷抵抗 R とコントローラ時定数 τ を指定したときの PI ゲイン Kp の安定境界を導出した。周波数領域では MWorks と PSIM の線図に Nyquist 判別法および対数周波数特性判別を適用し、位相余裕 γ からモデル上の閉ループ安定性を評価した。さらに PI パラメータを固定して負荷抵抗境界を求め、PSIM で検証した。報告書では、シミュレーション条件は解析導出とおおむね一致したとしている。</p>
+<h1 class="unnumbered" id="lamp-report-section-33">5 直流 Buck 電源の閉ループ制御実験</h1>
+<h2 class="unnumbered" id="lamp-report-section-34">5.1 KEIL5 のインストールとプロジェクト作成</h2>
+<p>Keil 5 は組込みシステム開発用の統合開発環境（IDE）である。本プロジェクトでは、主制御 firmware を作成して STM32 へ書き込み、閉ループ制御機能を実行させるために使用する。</p>
+<p>授業グループで TA から配布されたインストール用アーカイブをダウンロードして展開すると、以下のファイルが含まれている。</p>
+<p><img src="../assets/auto-dimming-media/image202.png" loading="lazy" style="width:2.14861in;height:0.87639in"></p>
+<p>原報告に記録された手順。MDK524a.EXE を実行し、ライセンス条項へ同意してインストール先を指定し、Keil5 のインストールを完了する。続いて Keil5 を管理者として再起動し、keygen_new2032.exe を実行し、File → Licence Management の CID を入力して ARM を選択し、生成したシリアル番号を LIC 欄へ貼り付け、ADD LIC を選択すると記載されている。本段落は原報告のインストール記録を再現したものであり、ライセンス状態や許諾の有無は本ページでは検証していない。</p>
+<p><img src="../assets/auto-dimming-media/image203.png" loading="lazy" style="width:4.47917in;height:3.625in"></p>
+<p><img src="../assets/auto-dimming-media/image204.png" loading="lazy" style="width:5.7625in;height:2.74236in"></p>
+<p><img src="../assets/auto-dimming-media/image205.png" loading="lazy" style="width:5.76319in;height:4.39722in"></p>
+<p><img src="../assets/auto-dimming-media/image206.png" loading="lazy" style="width:5.76319in;height:4.39722in"></p>
+<p>本プロジェクトで使用する STM32F103C8T6 に対応する device pack も必要である。報告書では、support-package フォルダの Keil.STM32F1xx_DFP.2.2.0.pack を実行してインストールするとしている。</p>
+<p>インストール後、Project → New μVision Project を選択し、STM32F103C8 を指定して OK を押し、Manage Run-Time Environment ダイアログを確認してプロジェクトを作成する。</p>
+<p><img src="../assets/auto-dimming-media/image207.png" loading="lazy" style="width:5.76736in;height:4.525in"></p>
+<p><img src="../assets/auto-dimming-media/image208.png" loading="lazy" style="width:5.7625in;height:4.05in"></p>
+<p><img src="../assets/auto-dimming-media/image209.png" loading="lazy" style="width:5.76389in;height:4.33889in"></p>
+<p><img src="../assets/auto-dimming-media/image210.png" loading="lazy" style="width:5.32292in;height:3.94792in"></p>
+<p>startup file、library file、および Delay.c などの補助ファイルを追加すると、Keil5 環境とプロジェクト作成が完了し、main.c に閉ループ制御プログラムを記述できる。</p>
+<h2 class="unnumbered" id="lamp-report-section-35">5.2 ADC サンプリングと PWM 生成の原理</h2>
+<p>ADC（Analog-to-Digital Converter）は、連続的に変化するアナログ信号をデジタルデータへ変換し、CPU や MCU などのデジタルシステムで処理・解析できるようにする。</p>
+<p><img src="../assets/auto-dimming-media/image211.png" loading="lazy" style="width:5.57917in;height:4.99931in"></p>
+<p>サンプリングは、連続アナログ信号を一定時間間隔で測定して離散サンプルを得る処理である。Hz で表すサンプリングレートは 1 秒当たりの取得点数を決める。エイリアシングを避けるには Nyquist サンプリング定理を満たし、信号最高周波数の 2 倍を超える必要がある。</p>
+<p>ADC のデジタル値は、アナログ基準に対する入力の相対値を表す。STM32 の ADC は 12 bit で、出力範囲 0–4095 が入力 0–3.3 V に線形対応する。範囲外の信号には分圧器や増幅器などの前段回路が必要であり、サンプリング回路は 2.3.4 節で説明する。</p>
+<p>PWM（Pulse Width Modulation）は、パルス幅、すなわちデューティ比を変えて平均出力を制御する。慣性を持つ系では、変調したパルス列により等価的なアナログ量を得られる。この意味で PWM は、デジタル波形から実効的なアナログ出力を生成する D/A 変換手法として扱える。</p>
+<p><img src="../assets/auto-dimming-media/image212.png" loading="lazy" style="width:5.76667in;height:2.04375in"></p>
+<p>PWM は、鋸歯状波または三角搬送波と所望の変調波を比較して生成する。比較器出力の極性は、搬送波を反転入力と非反転入力のどちらへ与えるか、および基準電圧との大小関係によって決まる。</p>
+<p><img src="../assets/auto-dimming-media/image213.png" loading="lazy" style="width:5.76458in;height:3.36042in"></p>
+<p>Keil プロジェクトでは PWM.c に PWM 生成関数を実装する。実行時には timer counter と output compare unit が以下の手順で波形を生成する。</p>
+<p>1. カウンタ動作：TIM2 は内部クロックで 0 から ARR（2999）まで計数し、リセットして繰り返す。</p>
+<p>2. 比較・出力：タイマが CCR（1500）へ達すると PWM 出力状態が切り替わる。計数開始から CCR までは high、CCR から ARR までは low となる。</p>
+<p>3. デューティ比：CCR/ARR の比で決まる。CCR = 1500、ARR = 2999 のとき、初期デューティ比は原資料の式で与えられる。制御中は PWM_SetCompare1 で CCR を動的に変更し、デューティ比と実効出力電圧をリアルタイムに調整できる。<img src="../assets/auto-dimming-media/image214.png" loading="lazy" style="width:1.56111in;height:0.29167in" alt="latexmath"> </p>
+<h2 class="unnumbered" id="lamp-report-section-36">5.3 PI 制御の基礎理論とプログラム</h2>
+<p>PI コントローラは比例動作と積分動作を組み合わせ、ここでは出力電圧を目標値へ近づける。成熟して広く用いられる制御方式である。</p>
+<p>PI 制御則は次式で与えられる。</p>
+<p><img src="../assets/auto-dimming-media/image216.png" loading="lazy" style="width:2.0625in;height:0.35417in" alt="latexmath"></p>
+<p>ここで、</p>
+<p>1. e(t) は現在の出力電圧と基準電圧の偏差である。</p>
+<p>2. 数式に示す比例ゲイン係数は速応性を与える。<img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> </p>
+<p>3. 数式に示す積分ゲイン係数は定常偏差を除去する。<img src="../assets/auto-dimming-media/image218.png" loading="lazy" style="width:0.22917in;height:0.29167in" alt="latexmath"> </p>
+<p>4. u(t) はシステムへ与える制御出力である。</p>
+<p>対応する微分方程式形式を以下に示す。</p>
+<p><img src="../assets/auto-dimming-media/image220.png" loading="lazy" style="width:1.15625in;height:0.71875in" alt="latexmath"></p>
+<p>伝達関数の定義より、コントローラ伝達関数は次式となる。<img src="../assets/auto-dimming-media/image222.png" loading="lazy" style="width:2.27083in;height:0.53125in" alt="latexmath"> </p>
+<p>積分時定数は添付式に示す。</p>
+<p><img src="../assets/auto-dimming-media/image224.png" loading="lazy" style="width:0.52083in;height:0.5625in" alt="latexmath"></p>
+<p>PI コントローラには次の特徴がある。</p>
+<ul>
+<li><p>時間領域では、偏差が残る限り積分動作が蓄積を続けるため、定常偏差を 0 へ収束させる。</p></li>
+<li><p>比例・積分動作は現在および過去の偏差に作用し、将来偏差を予測しないため、制御性能には限界がある。</p></li>
+<li><p>PI 制御は比例動作の速い応答と積分動作の定常偏差除去を組み合わせ、主として定常性能を改善する。</p>
+<p><img src="../assets/auto-dimming-media/image226.png" loading="lazy" style="width:5.76181in;height:2.01042in"></p>
+<p>main.c では、PWM、ADC、serial などの初期化後、while loop から update_voltage_reference と control_buck を繰り返し呼び出す。前者は基準電圧を動的更新し、後者は主要な PI 制御ロジックを実行する。主要コードを以下に示す。</p></li>
+</ul>
+<p>error = voltage_ref \* 2500 \* 1000 / 1050 / 20000 - voltage_fb;</p>
+<p>integral += error;</p>
+<p>control_signal = KP \* error + KI \* integral;</p>
+<p>last_error = error;</p>
+<p>コードは以下の手順で PI 制御を実装する。</p>
+<p>1. 偏差計算：error</p>
+<p><img src="../assets/auto-dimming-media/image227.png" loading="lazy" style="width:1.20833in;height:0.30208in" alt="latexmath"></p>
+<p>数式中の各項は、目標電圧とコントローラへ帰還される実測出力電圧である。<img src="../assets/auto-dimming-media/image229.png" loading="lazy" style="width:1.52083in;height:0.30208in" alt="latexmath"> <img src="../assets/auto-dimming-media/image231.png" loading="lazy" style="width:1.36458in;height:0.30208in" alt="latexmath"> </p>
+<p>2. 積分計算：</p>
+<p><img src="../assets/auto-dimming-media/image233.png" loading="lazy" style="width:1.5625in;height:0.35417in" alt="latexmath"></p>
+<p>累積偏差を用いて、出力電圧と基準電圧の定常偏差を除去する。<img src="../assets/auto-dimming-media/image235.png" loading="lazy" style="width:0.9375in;height:0.30208in" alt="latexmath"> <img src="../assets/auto-dimming-media/image237.png" loading="lazy" style="width:1.03125in;height:0.27083in" alt="latexmath"> </p>
+<p>3. PI 制御量：control_signal</p>
+<p><img src="../assets/auto-dimming-media/image216.png" loading="lazy" style="width:2.0625in;height:0.35417in" alt="latexmath"></p>
+<p>これは PWM デューティ比を調整する最終制御信号である。</p>
+<p>さらに、デューティ比を有効範囲内に保つため control_signal を制限する。</p>
+<p>if (control_signal \&gt; 0.8)</p>
+<p>    control_signal = 0.8;</p>
+<p>else if (control_signal \&lt; 0.2)</p>
+<p>    control_signal = 0.2;</p>
+<h2 class="unnumbered" id="lamp-report-section-37">5.4 閉ループ PI 定電圧出力（12 V）</h2>
+<p>5.3 節で閉ループ PI 制御を実行する control_buck を説明した。update_voltage_reference は電圧切替えを行う。原資料の不一致―要確認：節題は 12 V と記載される一方、以下のコードは 10 V と 8 V を切り替える。</p>
+<p>void update_voltage_reference(void){</p>
+<p>time_counter += 40; // 呼出しごとにタイマ値を加算</p>
+<p>if (time_counter &gt;= 10000) // 10 秒到達時</p>
+<p>time_counter = 0; // タイマをリセット</p>
+<p>        if (voltage_state == 0){</p>
+<p>voltage_ref = 10.0; // 10 V へ切替え</p>
+<p>voltage_state = 1; // 状態を更新</p>
+<p>        }</p>
+<p>        else{</p>
+<p>voltage_ref = 8.0; // 8 V へ切替え</p>
+<p>voltage_state = 0; // 状態を更新</p>
+<p>        }</p>
+<p>    }</p>
+<p>}</p>
+<p>この関数は 10 s ごとに voltage_ref を 10 V → 8 V → 10 V と交互に切り替える。動的負荷または基準値変化を模擬し、基準変化に対するコントローラ応答を試験する目的である。</p>
+<p>初期化後、main の while loop では update_voltage_reference と control_buck を繰り返し実行する。この二つにより、閉ループ Buck PI 系は 8 V と 10 V の定電圧出力を交互に生成する。</p>
+<h2 class="unnumbered" id="lamp-report-section-38">5.5 基準電圧連続ステップ実験と解析（節題：10–12 V）</h2>
+<p>STM32 実機試験の記述。実験では出力基準 8 V と 10 V の PWM 波形を確認し、デューティ比から対応する出力状態を評価した。原資料の不一致―要確認：節題は 10–12 V、本文とコードは 8–10 V と記載している。</p>
+<ol type="1">
+<li><p>まずデバッガからマイクロコントローラへ給電し、PWM 出力が正常か確認した。</p></li>
+<li><p>閉ループプログラムを Keil でコンパイルしてマイクロコントローラへ書き込んだ。最小システム基板を回路基板の予約コネクタへ挿入して給電し、PA8 の PWM デューティ比をオシロスコープまたは PC 側ツールで観測した。</p>
+<p><img src="../assets/auto-dimming-media/image239.png" loading="lazy" style="width:1.65in;height:2.20417in"></p>
+<p><img src="../assets/auto-dimming-media/image240.png" loading="lazy" style="width:1.5375in;height:1.73958in"></p></li>
+</ol>
+<p>STM32 実機観測。基準 8 V の PWM デューティ比は、基準 10 V の場合より明らかに小さかった。</p>
+<p>シミュレーション設定。基準値連続ステップに対する動的応答を確認するため、kp = 0.12、τi = 1/5000、R = 2 Ω で PSIM モデルを実行した。直流基準後段の周期方形波により 0.1 s のステップ周期を生成した。</p>
+<p><img src="../assets/auto-dimming-media/image241.png" loading="lazy" style="width:5.76389in;height:2.85486in"></p>
+<p><img src="../assets/auto-dimming-media/image242.png" loading="lazy" style="width:5.76736in;height:1.83333in"></p>
+<p>シミュレーション結果。報告書はステップ時の応答を約 0.01 s、整定後の振動振幅を小さいと読み取り、このパラメータで良好なシミュレーション動特性を示したとしている。これは PSIM 結果であり、STM32 実機の時間測定ではない。</p>
+<h2 class="unnumbered" id="lamp-report-section-39">5.6 本章のまとめ</h2>
+<p>本章では、STM32 開発環境の構築、PWM 初期化とデューティ制御、PI firmware 実装から、8–10 V 基準値の連続切替えまでを扱った。firmware をマイクロコントローラへ書き込み PWM 制御を観測し、動的応答は別途 PSIM で確認した。報告書は PI 閉ループ制御が直流 Buck コンバータに有効と結論付けている。本記述では実機 PWM 観測とシミュレーション結果を区別している。</p>
+<h1 id="lamp-report-section-40">6 創意デスクランプ制御システム</h1>
+<h2 class="unnumbered" id="lamp-report-section-41">6.1 システム構成</h2>
+<p>創意デスクランプ制御系は、センシング層、制御層、電力変換層、実行層の四つから成る多重ループ複合制御系である。光センサは作業面照度を低レベル電圧へ変換する。制御層の STM32F103C8T6 は内蔵 12 bit ADC でデジタル化し、制御アルゴリズムを実行する。電力変換層の直流 Buck コンバータは PWM 指令に従って電力を調整する。実行層は高輝度 LED テープで、端子電圧により輝度を変える。光フィードバックで作業面照度の閉ループを形成し、偏差制御を実現する。</p>
+<p><img src="../assets/auto-dimming-media/image243.png" loading="lazy" style="width:4.79236in;height:2.53264in"></p>
+<p>図 6.1 直流電源制御型自動調光システムの全体構成</p>
+<p>この構成に基づく基本設計手順は次のとおりである。</p>
+<ol type="1">
+<li><p>LED 光源を駆動・調整する Buck 制御系を構築する。</p></li>
+<li><p>Keil5 で PWM を生成・調整する STM32 プログラムを作成する。</p></li>
+<li><p>光センサ出力を STM32 の ADC 入力へ接続する。</p></li>
+<li><p>測定照度に応じて PWM デューティ比、ひいては LED 輝度を調整する閉ループと主制御プログラムを設計する。</p></li>
+<li><p>回路動作を監視しながらデバッグし、安全かつ安定に動作して照度変化へ速やかに応答できるようにする。</p></li>
+<li><p>機能を試験・最適化し、応答と調光精度を評価する。</p></li>
+</ol>
+<p><img src="../assets/auto-dimming-media/image244.png" loading="lazy" style="width:5.33194in;height:2.53681in"></p>
+<p>図 6.2 直流電源制御型自動調光システムの設計手順</p>
+<h2 class="unnumbered" id="lamp-report-section-42">6.2 システムのシミュレーション・同定解析</h2>
+<p>PC・測定手順。閉ループ調整の前に、制御対象を時間領域で特性評価した。開ループ動特性試験では基準電圧またはデューティ指令へ方形波ステップを与え、オシロスコープで出力電圧応答を取得した。さらに STM32 の高速サンプルを serial 経由で PC 波形表示 software へ送信し、パラメータ推定に用いた。実測ステップ応答から二次 Buck 対象のオーバーシュート、振動周波数、整定挙動を確認し、電圧ループ PI 調整の物理的根拠とした。<img src="../assets/auto-dimming-media/image245.png" loading="lazy" style="width:5.40347in;height:2.75069in"> </p>
+<p><img src="../assets/auto-dimming-media/image246.png" loading="lazy" style="width:5.25972in;height:1.71319in"></p>
+<p>システム同定結果（報告記載）。電気系モデル化後、負荷を高輝度 LED テープへ交換し、光センサで光ループを閉じた。別のステップ試験で、光変化に対するセンサ電圧応答を取得した。電気入力から光フィードバックまでの遅延と減衰を解析し、等価一次遅れ伝達関数を同定した。報告書では、これによりセンサフィルタの時定数を推定し、LED 輝度と Buck 出力電圧間の非線形ゲインを把握して、滑らかな自動調光の補償設計へ反映したとしている。<img src="../assets/auto-dimming-media/image247.png" loading="lazy" style="width:1.98958in;height:0.59375in" alt="latexmath"> <img src="../assets/auto-dimming-media/image8.png" loading="lazy" style="width:0.40625in;height:0.27083in" alt="latexmath"> </p>
+<p><img src="../assets/auto-dimming-media/image250.png" loading="lazy" style="width:4.9375in;height:2.95833in"></p>
+<h2 class="unnumbered" id="lamp-report-section-43">6.3 ハードウェアのデバッグ・試験</h2>
+<p>本節では各ハードウェアモジュールの実機デバッグと機能検証を記録する。定電圧精度、リップル抑制、外乱抑制、センサ応答を設計目標と比較する。</p>
+<h3 class="unnumbered" id="lamp-report-section-44">6.3.1 閉ループ定電圧試験</h3>
+<p>主要な実機課題は、STM32 制御下の Buck 閉ループ定電圧性能を検証することであった。</p>
+<p>STM32 実機結果（報告記載）―定電圧精度。入力 24 V DC、目標 12 V および 10 V で、出力は設定値の ±0.1 V 以内に維持された。</p>
+<p>STM32 実機結果（報告記載）―調整時間。基準値ステップまたは負荷外乱後の調整時間は 1 s 未満と報告されている。</p>
+<p>STM32 実機結果（報告記載）―外乱抑制。入力が 20 V から 18 V へ低下した際、リアルタイムサンプリングとデューティ比調整により 12 V 出力を維持した。用語は要確認：本段落は PID と記す一方、報告書の他箇所では実装を PI と説明している。</p>
+<h3 class="unnumbered" id="lamp-report-section-45">6.3.2 リップル解析と抑制</h3>
+<p>リップルは DC-DC コンバータの主要性能指標である。</p>
+<p>STM32 実機測定（報告記載）。出力 12 V 時のリップル peak-to-peak 値は 100 mV であった。</p>
+<p>実測値からの算出指標。報告書はリップル率を約 0.83% と算出し、低リップル設計要求を満たすとしている。</p>
+<h3 class="unnumbered" id="lamp-report-section-46">6.3.3 センサ・機能モジュールのデバッグ</h3>
+<p>自動調光システムの各インタラクション機能を実機で統合デバッグした。</p>
+<p>STM32 実機結果（報告記載）―光センサ制御。ADC で光センサをサンプリングし、中間しきい値 2048 を用いて周囲照度を判定し、LED のオン・オフを制御した。</p>
+<p>STM32 実機結果（報告記載）―適応調光。デューティ比を照度へ滑らかに対応付け、周囲光に応じて LED 輝度が線形に変化するようにした。</p>
+<p>報告記載―PIR 試験。報告書は検出距離 3–5 m、応答 0.5 s 未満、30 s 遅延消灯としている。独立した測定記録は資料に記載なし。</p>
+<p>報告記載―Bluetooth 試験。報告書は HC-05 が 10 m で安定接続し、mobile app 指令遅延が 100 ms 未満としている。独立した測定記録は資料に記載なし。</p>
+<h3 class="unnumbered" id="lamp-report-section-47">6.3.4 代表的なデバッグ問題と対策</h3>
+<p>実機デバッグ中に生じた異常に対し、以下の対策を記録した。</p>
+<table>
+<colgroup>
+<col style="width: 24%">
+<col style="width: 36%">
+<col style="width: 39%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>故障現象</th>
+<th>考えられる原因</th>
+<th>対策</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>出力電圧リップルが過大</td>
+<td>出力フィルタ容量不足または PCB layout 不良</td>
+<td>出力フィルタ容量を増やし PCB 配線を最適化</td>
+</tr>
+<tr class="even">
+<td>PWM 調光のちらつき</td>
+<td>PWM 周波数が低く、人の目でちらつきを認識</td>
+<td>PWM 周波数を 1 kHz 以上へ引き上げ</td>
+</tr>
+<tr class="odd">
+<td>Bluetooth packet loss</td>
+<td>信号干渉または通信 link の不安定</td>
+<td>protocol に CRC 検査と再送を追加</td>
+</tr>
+</tbody>
+</table>
+<h3 class="unnumbered" id="lamp-report-section-48">6.3.5 ハードウェア指標一覧</h3>
+<p>最終的に報告された技術指標を以下の表にまとめる。</p>
+<table>
+<colgroup>
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 29%">
+<col style="width: 17%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>技術項目</td>
+<td>設定要求</td>
+<td>実測・報告結果</td>
+<td>判定</td>
+</tr>
+<tr class="even">
+<td>定電圧精度</td>
+<td><strong>±0.1V</strong></td>
+<td><strong>±0.1V</strong></td>
+<td>合格</td>
+</tr>
+<tr class="odd">
+<td>調整時間</td>
+<td><strong>&lt;1s</strong></td>
+<td><strong>&lt;1s</strong></td>
+<td>合格</td>
+</tr>
+<tr class="even">
+<td>点滅周波数</td>
+<td><strong>10Hz</strong></td>
+<td>10 Hz、正確</td>
+<td>合格</td>
+</tr>
+<tr class="odd">
+<td>呼吸周波数</td>
+<td><strong>1Hz</strong></td>
+<td>1 Hz、滑らか</td>
+<td>合格</td>
+</tr>
+</tbody>
+</table>
+<p><img src="../assets/auto-dimming-media/image251.jpeg" loading="lazy" style="width:3.73333in;height:4.97917in"></p>
+<p><img src="../assets/auto-dimming-media/image252.jpeg" loading="lazy" style="width:4.95347in;height:3.71528in"></p>
+<h2 class="unnumbered" id="lamp-report-section-49">6.4 創意デスクランプの基本機能</h2>
+<p><img src="../assets/auto-dimming-media/image253.jpeg" loading="lazy" style="width:2.10417in;height:3.73056in"></p>
+<p><img src="../assets/auto-dimming-media/image254.jpeg" loading="lazy" style="width:1.50972in;height:2.54167in"><img src="../assets/auto-dimming-media/image255.jpeg" loading="lazy" style="width:3.39722in;height:2.55208in"></p>
+<p>本設計は高性能直流 Buck コンバータを電源中核とし、STM32 により高精度定電圧制御と複数のインタラクションモードを備える知能型ランプを実現する。定電圧・輝度調整に加え、モジュール拡張で Bluetooth 制御と人体検知を追加する。</p>
+<h3 class="unnumbered" id="lamp-report-section-50">6.4.1 基本機能：高精度電圧制御と環境適応</h3>
+<p>1. 高精度閉ループ電圧制御</p>
+<p>STM32 実機結果（報告記載）。Buck 電源は STM32 の 12 bit ADC で出力をリアルタイムにサンプリングし、PI ループで PWM デューティ比を調整する。原資料は入力 24 V から 12 V/10 V を安定出力し、添付数式画像に示す精度と 1 s 未満の応答を得たとしている。インライン数式が不鮮明な箇所の厳密値は要確認であり、6.3.1 節では別途 ±0.1 V と報告されている。<img src="../assets/auto-dimming-media/image256.png" loading="lazy" style="width:0.70833in;height:0.29167in" alt="latexmath"> <img src="../assets/auto-dimming-media/image258.png" loading="lazy" style="width:0.59375in;height:0.29167in" alt="latexmath"> </p>
+<p>2. 外乱抑制とリップル抑制</p>
+<p>STM32 実機結果（報告記載）。入力 20 V から 18 V のステップ変化後、1 s 以内に安定出力へ復帰したと報告されている。出力 12 V 時の実測リップルは約 100 mV peak-to-peak、算出リップル率は 0.83% である。報告書は PCB layout と出力フィルタコンデンサ設計の効果としている。</p>
+<p>3. 適応型グラデーション調光</p>
+<p>光センサで周囲光を測定し、プログラムロジックで輝度しきい値を適用する。適応 mapping により照度を PWM デューティ比へ変換し、LED 輝度を滑らかに遷移させる。</p>
+<p>明るい環境：報告書ではデューティ比を上げ、補償輝度を高めるとしている。</p>
+<p>暗い環境：報告書ではデューティ比を下げ、柔らかな照明を与えるとしている。</p>
+<p>小さな照度変動によるちらつきを防ぐため、digital filtering と 50 ms の遷移制御周期を導入した。</p>
+<h3 class="unnumbered" id="lamp-report-section-51">6.4.2 拡張・創意機能：知能型インタラクション設計</h3>
+<p>1. 10 Hz 点滅警報モード</p>
+<p>TIM2 を 50 ms interrupt に設定し、光センサ制御ループから独立して 10 Hz の点灯・消灯を交互に行う。button または serial command で起動し、警報や特定の撮影補助用途に用いる。</p>
+<p>2. 呼吸・常時点灯の二モード切替え</p>
+<p>光センサの論理判定に従って動作状態を切り替える。</p>
+<p>光を検出：1 Hz 呼吸モードへ入り、輝度を 0%–100% で滑らかに循環させる。</p>
+<p>光を検出しない：直ちに最大輝度の常時点灯へ切り替える。</p>
+<p>3. Bluetooth 無線遠隔制御（創意点 1）</p>
+<p>報告記載。HC-05 module は UART と JSON 形式 command で mobile app と通信する。報告書は、10 m 範囲での無段階調光、ワンタッチモード切替え、リアルタイム状態 feedback、および 100 ms 未満の応答を記載している。独立した距離・時間測定記録は資料に記載なし。</p>
+<p><img src="../assets/auto-dimming-media/image260.png" loading="lazy" style="width:5.22917in;height:4.20278in" alt="post_object_image_1452068294"></p>
+<p><img src="../assets/auto-dimming-media/image261.jpeg" loading="lazy" style="width:3.37986in;height:2.83056in"></p>
+<p>4. 人体検知（創意点 2）</p>
+<p>報告記載。PIR module により、記載された 3–5 m 範囲へ人が入ると点灯し、離れた後は 30 s 遅延して消灯する。独立した検証記録は資料に記載なし。</p>
+<p><img src="../assets/auto-dimming-media/image262.png" loading="lazy" style="width:3.89776in;height:2.19494in"></p>
+<p>5. 工業デザイン筐体（創意点 3）</p>
+<p><img src="../assets/auto-dimming-media/image254.jpeg" loading="lazy" style="width:1.50972in;height:2.54167in"><img src="../assets/auto-dimming-media/image255.jpeg" loading="lazy" style="width:3.39722in;height:2.55208in"></p>
+<p>筐体には 360° の曲げ・位置決めが可能な柔軟金属チューブを用いる。台座へ smartphone stand と充電 interface を統合し、機能集約度を高める。</p>
+<h3 class="unnumbered" id="lamp-report-section-52">6.4.3 主要技術指標一覧</h3>
+<table>
+<colgroup>
+<col style="width: 24%">
+<col style="width: 26%">
+<col style="width: 24%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>指標項目</th>
+<th>技術値</th>
+<th>指標項目</th>
+<th>技術値</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>定電圧精度</td>
+<td><img src="../assets/auto-dimming-media/image258.png" loading="lazy" style="width:0.59375in;height:0.29167in" alt="latexmath"></td>
+<td>調整時間</td>
+<td><img src="../assets/auto-dimming-media/image264.png" loading="lazy" style="width:0.34375in;height:0.29167in" alt="latexmath"></td>
+</tr>
+<tr class="even">
+<td>リップル peak-to-peak</td>
+<td><img src="../assets/auto-dimming-media/image266.png" loading="lazy" style="width:0.64861in;height:0.25in" alt="latexmath"></td>
+<td>Bluetooth 制御距離</td>
+<td><img src="../assets/auto-dimming-media/image268.png" loading="lazy" style="width:0.41667in;height:0.25in" alt="latexmath"></td>
+</tr>
+<tr class="odd">
+<td>点滅周波数</td>
+<td><img src="../assets/auto-dimming-media/image270.png" loading="lazy" style="width:0.5in;height:0.25in" alt="latexmath"></td>
+<td>呼吸周波数</td>
+<td><img src="../assets/auto-dimming-media/image272.png" loading="lazy" style="width:0.38542in;height:0.25in" alt="latexmath"></td>
+</tr>
+<tr class="even">
+<td>PIR 検知距離</td>
+<td><img src="../assets/auto-dimming-media/image274.png" loading="lazy" style="width:0.52431in;height:0.29167in" alt="latexmath"></td>
+<td>PWM 周波数</td>
+<td><img src="../assets/auto-dimming-media/image276.png" loading="lazy" style="width:0.61458in;height:0.29167in" alt="latexmath"></td>
+</tr>
+</tbody>
+</table>
+<h2 class="unnumbered" id="lamp-report-section-53">6.5 本章のまとめ</h2>
+<p>本章では、下位の直流 Buck 閉ループ設計から多モードのインタラクション機能まで、創意デスクランプシステムの実装を説明し、hardware・software 協調制御に関する報告書の根拠を示した。</p>
+<h3 class="unnumbered" id="lamp-report-section-54">6.4.1 技術実装まとめ（原資料の番号表記を継承）</h3>
+<p>STM32 は高周波 PWM で Buck 回路を駆動する。定電圧精度と動的応答値は添付数式画像に示され、不鮮明な値は要確認である。報告機能には周囲光適応調光、10 Hz 点滅、1 Hz 呼吸、PIR 点灯、Bluetooth による無段階調光とモード切替えが含まれる。<img src="../assets/auto-dimming-media/image258.png" loading="lazy" style="width:0.59375in;height:0.29167in" alt="latexmath"> <img src="../assets/auto-dimming-media/image264.png" loading="lazy" style="width:0.34375in;height:0.29167in" alt="latexmath"> </p>
+<h3 class="unnumbered" id="lamp-report-section-55">6.4.2 市場定位と利用者分析（原資料の番号表記を継承）</h3>
+<p>報告書の製品定位分析。本設計は、smart home 入門照明と、寮・office 用の多機能 desk 装置を対象とする。</p>
+<p>報告書が想定する主な利用者：</p>
+<p>学生：寮の照明、smartphone 充電、online class 用 stand、個人向け ambient light 機能。</p>
+<p>office worker：desktop 配線を減らし、作業効率を支援する compact な一体型装置。</p>
+<p>technology enthusiast：minimal な hardware、Bluetooth 制御、機能を変更できる open-source code。</p>
+<h3 class="unnumbered" id="lamp-report-section-56">6.4.3 製品上の利点（原資料の番号表記を継承）</h3>
+<p>報告書は次の三つを市場上の利点として提案している。</p>
+<p>軽量設計：簡素な Buck topology と柔軟金属チューブ筐体により、曲げ、収納、移動が容易な compact 構造とする。</p>
+<p>高密度機能統合：PCB 上に直流電源制御、環境 sensing、Bluetooth communication、人体検知、physical stand、充電 interface を一体化する。</p>
+<p>低コスト案：STM32F103C8T6、分圧 sampling 回路、低コスト sensor module は成熟した部品である。報告書は、記載機能を維持しながら BOM cost を低減し、価格優位性を得られるとしている。比較市場価格データは資料に記載なしであり、この優位性は実測ではなく報告上の主張である。</p>
+<p>総括すると、報告書は本システムを閉ループ性能の改善例であると同時に、高集積・低コストの創意製品へ実験 prototype から移行した例として位置付けている。</p>
+<h1 class="unnumbered" id="lamp-report-section-57">7 まとめと展望</h1>
+<h2 class="unnumbered" id="lamp-report-section-58">7.1 科目のまとめ</h2>
+<p>プロジェクト型科目である自動制御原理は、抽象的な制御理論を工学実践へ転換した。二つの主要プロジェクトを通じて、チームのシステム解析的視点を段階的に養った。</p>
+<p>制御基礎実践―直流電源制御の解析とシステム設計。この段階では Buck コンバータを対象とした。微分方程式と伝達関数でモデル化し、Routh 判別法で安定境界を算出し、Bode 線図と Nyquist 線図で周波数領域の安定性を解析した。<img src="../assets/auto-dimming-media/image278.png" loading="lazy" style="width:0.84375in;height:0.29167in" alt="latexmath"> </p>
+<p>総合応用実践―直流電源制御に基づく自動調光。チームは PI ループを実装し、実測・算出した寄生抵抗でモデルを修正して、シミュレーション波形を実機波形へ近づけた。最終成果として、知能 sensing、Bluetooth communication、複数調光モードを備える創意デスクランプを製作し、授業成果として発表した。<img src="../assets/auto-dimming-media/image63.png" loading="lazy" style="width:1.58333in;height:0.29167in" alt="latexmath"> </p>
+<h2 class="unnumbered" id="lamp-report-section-59">7.2 学習成果と提案</h2>
+<p>本科目を通じて、以下の理論知識と工学実践能力を高めた。</p>
+<ul>
+<li><p>理論と実践の閉ループ検証。開ループ伝達関数から得た Bode 線図を PSIM 周波数掃引曲線と比較し、報告書では両者がほぼ一致したとしている。理論が実践を導き、実践が理論を検証する過程を直接確認できた。</p></li>
+<li><p>複雑系のモデリング・解析。ESR を無視した理想モデルから、リップルデータから求めた ESR を含む非理想モデルへ進み、工学精度と計算複雑度のバランスを学んだ。<img src="../assets/auto-dimming-media/image63.png" loading="lazy" style="width:1.58333in;height:0.29167in" alt="latexmath"> </p></li>
+<li><p>PI 制御の理解。PI_Controller の実装を通じて、比例ゲインが応答速度へ与える影響と、積分動作が定常偏差を除去する役割を確認した。<img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> </p></li>
+</ul>
+<p>提案と所感</p>
+<p>チームは担当教員と TA の指導へ謝意を表している。報告書は、将来の授業で Buck 回路へ状態空間解析や最適制御を適用し、制御方式間の動特性差を比較することを提案している。また、本科目で得たシステム解析的思考が今後の hardware 研究開発に役立つとまとめている。</p>
+<h1 class="unnumbered" id="lamp-report-section-60">参考文献</h1>
+<p>[1] 胡寿松 編『自動制御原理』[M]、科学出版社、2019: a670.</p>
+<p>[2] 盧京潮 編『自動制御原理演習解答』[M]、清華大学出版社、2013: 195.</p>
+<p>[3] 王天威『制御の美』[M]、清華大学出版社、2022.</p>
+<p>[4] 李昆「室内 LED 照明システムへの知能技術の応用研究」[J]、『光源と照明』、2024, (10): 51–53.</p>
+<p>[5] 鄭盛梅「一定照度自動調光デスクランプの設計」[J]、『光源と照明』、2023, (01): 69–71.</p>
+<p>[6] 侯耀華、陳萍、於崇干「無人変電所における直流電源システム高度機能の応用」[J]、『配電と利用』、2015, (02): 19–24.</p>
+<p>[7] 許桂敏、解皓月、張子泉ほか「Simulink に基づく太陽電池特性および MPPT アルゴリズムのシミュレーション研究」[J]、『知能建築電気技術』、2024, 18(06): 36–39+60.</p>
+<p>[8] 王青苗「トンネル照明省エネルギー制御への PLC fuzzy-PID 制御システムの応用」[J]、『マイクロコンピュータ応用』、2024, 40(06): 114–118+122.</p>
+<p>[9] 陳礼俊、蘭志勇「マイクロコントローラ制御による二重調整高電圧直流電源」[J]、『現代電子技術』、2017, 40(12): 165–168.</p>
+<p>[10] 樊戦亭、万欣、王超「太陽電池パネル自動追尾制御システムの設計」[J]、『咸陽師範学院学報』、2024, 39(06): 12–16.</p>
+<p>[11] Gene F. Franklin, J. David Powell, Abbas Emami-Naeini, et al.
+Feedback control of dynamic systems[M].Publishing House of Electronics
+Industry,2013:14,590.</p>
+<p>[12] Karl Johan Åström、Richard M. Murray『多分野から見る自動制御』[M]、人民郵電出版社、2010: 310.</p>
+<h1 id="lamp-report-section-61">附録</h1>
+<pre class="report-code-block"><code>PWM
+/* ===================== PWM 出力 ===================== */
+#define PWM_CH               TIM_CHANNEL_2   // TIM1_CH2 -&gt; PA9
+#define DUTY_MAX_PCT         90U             // 上限：100% 付近での bootstrap 問題を回避
+#define SOFTSTART_MS         500U            // 電源投入時 soft-start 時間（ms）
+
+/* 常時点灯モード：12 V 出力時の輝度（開ループデューティ比）
+   - Vin = 24 V の場合、理想値 D ≈ 12/24 = 50%
+   - 実測 Vout が 12 V でない場合、テスタで測定し、Vout ≈ 12 V になるまでこの値を微調整
+*/
+#define DUTY_CONST_PCT       50U
+
+/* 呼吸モードパラメータ：1 Hz 呼吸（周期 1 s） */
+#define BREATH_FREQ_HZ       1U
+#define LOOP_MS              10U             // main loop 周期（ms）
+#define BREATH_MIN_PCT       5U              // 呼吸最低輝度。0 へ変更するとより暗い
+#define BREATH_MAX_PCT       DUTY_CONST_PCT   // 呼吸最高輝度（12 V 相当輝度）
+/* =============== PWM utility function =============== */
+static void PWM_SetDutyPercent(uint32_t duty_pct)
+{
+  if (duty_pct &gt; DUTY_MAX_PCT) duty_pct = DUTY_MAX_PCT;
+
+  uint32_t ARR = __HAL_TIM_GET_AUTORELOAD(&amp;htim1);
+  uint32_t ccr = (ARR + 1U) * duty_pct / 100U;
+  if (ccr &gt; ARR) ccr = ARR;
+
+  __HAL_TIM_SET_COMPARE(&amp;htim1, PWM_CH, ccr);
+  g_duty = duty_pct;
+}
+
+static void SoftStart_ToDuty(uint32_t duty_target_pct, uint32_t soft_ms)
+{
+  if (duty_target_pct &gt; DUTY_MAX_PCT) duty_target_pct = DUTY_MAX_PCT;
+  if (soft_ms &lt; 50U) soft_ms = 50U;
+
+  const uint32_t step_ms = 10U;
+  uint32_t steps = soft_ms / step_ms;
+  if (steps &lt; 1U) steps = 1U;
+
+  for (uint32_t i = 0; i &lt;= steps; i++)
+  {
+    uint32_t duty = (duty_target_pct * i) / steps;
+    PWM_SetDutyPercent(duty);
+    HAL_Delay(step_ms);
+  }
+}
+光センサスイッチ
+/* ===================== 光センサスイッチ（hysteresis） =====================
+   AO → ADC を読み取り、光の有無を判定
+   - 通常は adc が大きいほど明るいが、module によって逆の場合がある
+   - Debug で g_adc を確認し、必要に応じてしきい値の判定方向を反転
+*/
+static const uint16_t TH_LIGHT = 2200; // この値を超えると「光あり」
+static const uint16_t TH_DARK  = 1800; // この値未満は「光なし」。TH_DARK &lt; TH_LIGHT で hysteresis
+
+/* Debug 観測変数（Watch で確認） */
+volatile uint16_t g_adc_raw = 0;
+volatile uint16_t g_adc_filt = 0;
+volatile uint8_t  g_mode = 0;         // 0 = 常時点灯、1 = 呼吸
+volatile uint32_t g_duty = 0;
+volatile uint32_t g_breath_phase = 0;
+ADC
+/* ========================= ADC 読取り + filtering ========================= */
+static uint16_t ADC_ReadOnce(void)
+{
+  HAL_ADC_Start(&amp;hadc1);
+  HAL_ADC_PollForConversion(&amp;hadc1, 5);
+  uint16_t v = (uint16_t)HAL_ADC_GetValue(&amp;hadc1);
+  HAL_ADC_Stop(&amp;hadc1);
+
+#if ADC_INVERT
+  return (uint16_t)(4095U - v);
+#else
+  return v;
+#endif
+}
+
+static uint16_t ADC_FilterIIR(uint16_t raw)
+{
+  if (g_adc_filt == 0) g_adc_filt = raw;
+  uint32_t tmp = (uint32_t)g_adc_filt * 8U + (uint32_t)raw * 2U;
+  g_adc_filt = (uint16_t)(tmp / 10U);
+  return g_adc_filt;
+}
+
+/* 周囲が暗いほど高輝度：adc の [th_on, th_off] を [duty_min, duty_max] へ mapping。adc が小さいほど duty が大きい */
+static uint32_t MapAdcToDuty_DarkBrighter(uint16_t adc,
+                                         uint16_t th_on, uint16_t th_off,
+                                         uint32_t duty_min, uint32_t duty_max)
+{
+  if (th_off &lt;= th_on) return duty_min;
+
+  if (adc &lt; th_on)  adc = th_on;
+  if (adc &gt; th_off) adc = th_off;
+
+  uint32_t span = (uint32_t)(th_off - th_on);
+  uint32_t x    = (uint32_t)(th_off - adc); // 暗いほど x が大きい
+  uint32_t duty = duty_min + x * (duty_max - duty_min) / span;
+
+  if (duty &gt; DUTY_MAX_PCT) duty = DUTY_MAX_PCT;
+  return duty;
+}
+呼吸
+/* =============== 1 Hz 呼吸波形：三角波 =============== */
+static uint32_t BreathDuty_1Hz(void)
+{
+  // 1 Hz：周期 1,000 ms。LOOP_MS = 10 ms → 1 周期 100 点
+  const uint32_t steps_total = 1000U / LOOP_MS;   // 100
+  const uint32_t steps_half  = steps_total / 2U;  // 50
+
+  uint32_t phase = g_breath_phase % steps_total;
+  uint32_t duty;
+
+  if (phase &lt; steps_half)
+  {
+    // 上昇：min → max
+    duty = BREATH_MIN_PCT
+         + (BREATH_MAX_PCT - BREATH_MIN_PCT) * phase / (steps_half - 1U);
+  }
+  else
+  {
+    // 下降：max → min
+    uint32_t p = phase - steps_half;
+    duty = BREATH_MAX_PCT
+         - (BREATH_MAX_PCT - BREATH_MIN_PCT) * p / (steps_half - 1U);
+  }
+  g_breath_phase++;
+  return duty;
+}
+Bluetooth
+/* ========================= Bluetooth protocol（例の構成） ========================= */
+#define BT_FRAME_LEN 9
+#define HEADER_H 0xA5
+#define HEADER_L 0x5A
+
+/* rxBuffer3：DMA で固定 15 byte を受信 */
+uint8_t rxBuffer3[BT_FRAME_LEN] = {0};
+
+/* ========================= 照明モード番号 ========================= */
+#define MODE_12V_CONST            1
+#define MODE_SW_DIM               2
+#define MODE_AUTO_DIM_RAMP        3
+#define MODE_FLASH_10HZ           4
+#define MODE_LUX_BREATH_OR_CONST  5
+#define MODE_BT_MANUAL            6
+
+/* 現在モード + 手動輝度（Bluetooth 優先） */
+volatile uint8_t g_mode_select    = MODE_12V_CONST;
+volatile uint8_t g_bt_level_0_50  = 0;
+
+/* ========================= Debug 変数（Watch で確認） ========================= */
+volatile uint8_t  g_bt_frame_ok   = 0;     // 直近の checksum が通過したか
+volatile uint32_t g_bt_frame_cnt  = 0;     // 正常解析 frame 数
+volatile uint8_t  g_bt_mode       = 0;     // 直近に解析した mode
+volatile uint8_t  g_bt_value      = 0;     // 直近に解析した value
+volatile uint8_t  g_bt_calc_sum   = 0;     // 計算 checksum
+volatile uint8_t  g_bt_recv_sum   = 0;     // 受信 checksum
+volatile uint16_t g_bt_found_i    = 0xFFFF;// 直近に一致した frame header の index
+volatile uint8_t  g_bt_last_byte0 = 0;     // rxBuffer3[0] を迅速確認
+volatile uint8_t  g_bt_last_byte1 = 0;     // rxBuffer3[1]
+volatile uint16_t g_adc_raw       = 0;     // ADC raw／反転後の値
+volatile uint16_t g_adc_filt      = 0;     // filtering 後の ADC 値
+volatile uint32_t g_duty_now      = 0;     // 現在デューティ比（%）
+volatile uint32_t g_duty_target   = 0;     // 目標デューティ比（%）
+/* ========================= Bluetooth 解析 =========================
+ * buffer 内で A5 5A を探索
+ * checksum：calc_sum = sum(bytes[i+0..i+5]); recv_sum = bytes[i+6]
+ * checksum 通過後に解析：
+ *   mode  = bytes[i+2]
+ * value = bytes[i+3]（mode 6：0–50、0 = 消灯）
+ */
+void Bluetooth_Process(void)
+{
+  g_bt_frame_ok = 0;
+  g_bt_found_i = 0xFFFF;
+
+  // Watch で先頭 2 byte を迅速確認
+  g_bt_last_byte0 = rxBuffer3[0];
+  g_bt_last_byte1 = rxBuffer3[1];
+
+  for (uint16_t i = 0; i &lt;= 7; i++)
+  {
+    if (rxBuffer3[i] == HEADER_H &amp;&amp; rxBuffer3[i + 1] == HEADER_L)
+    {
+      g_bt_found_i = i;
+
+      uint8_t calc_sum = 0;
+      for (uint8_t j = 0; j &lt; 6; j++) {
+        calc_sum += rxBuffer3[i + j];
+      }
+      uint8_t recv_sum = rxBuffer3[i + 6];
+
+      g_bt_calc_sum = calc_sum;
+      g_bt_recv_sum = recv_sum;
+
+      if (1)
+      {
+        uint8_t mode  = rxBuffer3[i + 2];
+        uint8_t value = rxBuffer3[i + 3];
+
+        g_bt_mode  = mode;
+        g_bt_value = value;
+
+        // 値の妥当性を確認
+        if (mode &gt;= 1 &amp;&amp; mode &lt;= 6)
+        {
+          if (mode == MODE_BT_MANUAL)
+          {
+            if (value &gt; 50) value = 50;
+            g_bt_level_0_50 = value;
+            g_mode_select = MODE_BT_MANUAL;   // Bluetooth が点消灯・強度を独立制御
+          }
+          else
+          {
+            g_mode_select = mode;             // 自動モードを切替え
+          }
+        }
+
+        g_bt_frame_ok = 1;
+        g_bt_frame_cnt++;
+        break;
+      }
+      else
+      {
+        // checksum 検証失敗時は探索を継続
+        continue;
+      }
+    }
+  }
+}
+点滅
+/* ===================== mode 4：10 Hz 点滅 ===================== */
+static uint32_t flash_acc_ms = 0;
+static uint8_t  flash_on = 1;
+
+static void Mode4_Flash10Hz(void)
+{
+  flash_acc_ms += LOOP_MS;
+  if (flash_acc_ms &gt;= FLASH_TOGGLE_MS) {
+    flash_acc_ms = 0;
+    flash_on = !flash_on;
+  }
+
+  PWM_SetDutyPercent(flash_on ? DUTY_12V_PCT : 0);
+}
+</code></pre></div></section></main></body></html>

@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Web edition of source pages 2–26 of the Robotics Technology course report">
+  <title>Mobile Robot and Robotic Arm Integrated
+Practice · 林芝叶</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/report.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <header class="topbar report-topbar">
+    <a class="brand" href="../index.html">林芝叶</a>
+    <nav class="nav">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#projects">Projects</a>
+    </nav>
+    <nav class="report-language" aria-label="Language"><a href="robot-vision-en.html" class="active" aria-current="page">EN</a><a href="robot-vision-ja.html">日本語</a><a href="robot-vision.html">中文</a></nav>
+  </header>
+
+  <div class="report-shell">
+    <aside class="report-sidebar" aria-label="Report contents">
+      <p class="report-kicker">REPORT BODY · SOURCE PAGES 2–26</p>
+      <a class="report-home-link" href="../index.html#projects">← Back to projects</a>
+      <details open>
+        <summary>Report contents</summary>
+        <ul>
+        <li><a href="#i-overview-of-mobile-robots"
+        id="toc-i-overview-of-mobile-robots">I. Overview of Mobile
+        Robots</a>
+        <ul>
+        <li><a
+        href="#1-summary-and-analysis-of-mobile-robot-applications"
+        id="toc-1-summary-and-analysis-of-mobile-robot-applications">1.
+        Summary and Analysis of Mobile-Robot Applications</a></li>
+        <li><a href="#2-summary-of-common-mobile-robot-technologies"
+        id="toc-2-summary-of-common-mobile-robot-technologies">2.
+        Summary of Common Mobile-Robot Technologies</a></li>
+        </ul></li>
+        <li><a href="#ii-analysis-of-mobile-robot-control-technologies"
+        id="toc-ii-analysis-of-mobile-robot-control-technologies">II.
+        Analysis of Mobile-Robot Control Technologies</a>
+        <ul>
+        <li><a href="#1-analysis-of-the-mobile-base"
+        id="toc-1-analysis-of-the-mobile-base">1. Analysis of the Mobile
+        Base</a></li>
+        <li><a href="#2-analysis-of-motor-characteristics"
+        id="toc-2-analysis-of-motor-characteristics">2. Analysis of
+        Motor Characteristics</a></li>
+        <li><a
+        href="#3-motor-control-strategy-and-analysis-of-pid-characteristics"
+        id="toc-3-motor-control-strategy-and-analysis-of-pid-characteristics">3.
+        Motor-Control Strategy and Analysis of PID
+        Characteristics</a></li>
+        <li><a
+        href="#4-summary-and-analysis-of-the-embedded-control-system"
+        id="toc-4-summary-and-analysis-of-the-embedded-control-system">4.
+        Summary and Analysis of the Embedded Control System</a></li>
+        <li><a href="#5-summary-and-analysis-of-the-sensing-system"
+        id="toc-5-summary-and-analysis-of-the-sensing-system">5. Summary
+        and Analysis of the Sensing System</a></li>
+        </ul></li>
+        <li><a href="#iii-analysis-of-the-actuator"
+        id="toc-iii-analysis-of-the-actuator">III. Analysis of the
+        Actuator</a>
+        <ul>
+        <li><a href="#1-structural-analysis-of-the-robotic-arm"
+        id="toc-1-structural-analysis-of-the-robotic-arm">1. Structural
+        Analysis of the Robotic Arm</a></li>
+        <li><a href="#2-forward-kinematics-model-of-the-robotic-arm"
+        id="toc-2-forward-kinematics-model-of-the-robotic-arm">2.
+        Forward-Kinematics Model of the Robotic Arm</a></li>
+        <li><a href="#3-inverse-kinematics-solution-for-the-robotic-arm"
+        id="toc-3-inverse-kinematics-solution-for-the-robotic-arm">3.
+        Inverse-Kinematics Solution for the Robotic Arm</a></li>
+        </ul></li>
+        <li><a href="#iv-integrated-practice-report"
+        id="toc-iv-integrated-practice-report">IV. Integrated-Practice
+        Report</a>
+        <ul>
+        <li><a href="#1-task-decomposition"
+        id="toc-1-task-decomposition">1. Task Decomposition</a></li>
+        <li><a href="#2-division-of-work" id="toc-2-division-of-work">2.
+        Division of Work</a></li>
+        <li><a href="#3-implementation-process"
+        id="toc-3-implementation-process">3. Implementation
+        Process</a></li>
+        <li><a href="#4-reflections" id="toc-4-reflections">4.
+        Reflections</a></li>
+        </ul></li>
+        </ul>
+      </details>
+      <a class="report-download-side" href="../assets/reports/robotics-course-report.pdf" target="_blank" rel="noreferrer">Download source PDF</a>
+    </aside>
+
+    <main class="project-page report-full">
+      <section class="project-resources" aria-labelledby="project-resources-title">
+        <div class="project-resource-heading"><div><p class="resource-kicker">PROJECT RESOURCES</p><h2 id="project-resources-title">Code and Demonstrations</h2></div><a class="repo-button" href="https://github.com/ranhly96-lang/robot-basic" target="_blank" rel="noreferrer">View GitHub source ↗</a></div>
+        <p class="resource-intro">The Arduino and OpenMV programs for this project are available in a public repository. The videos below show the integrated execution of the vision, mobile-base, and robotic-arm modules.</p>
+        <div class="video-grid"><figure class="project-video"><video controls preload="metadata" src="../assets/project-media/demo-short.mp4"></video><figcaption>Demo video: project practice excerpt</figcaption></figure><figure class="project-video"><video controls preload="metadata" src="../assets/project-media/demo-full.mp4"></video><figcaption>Demo video: full project process (about 5 minutes)</figcaption></figure></div>
+      </section>
+      <h2 id="i-overview-of-mobile-robots">I. Overview of Mobile
+      Robots</h2>
+      <h3 id="1-summary-and-analysis-of-mobile-robot-applications">1.
+      Summary and Analysis of Mobile-Robot Applications</h3>
+      <p>With the development of technology, mobile robots have been
+      widely applied in many fields and have become an indispensable
+      part of modern technology. Their application areas can be broadly
+      divided into the following categories.</p>
+      <p>In industry, mobile robots are mainly used for material
+      handling, automated production lines, and inventory management.
+      For example, AGVs (automated guided vehicles) in
+      warehouse-automation systems can transport goods efficiently and
+      accurately. By integrating industrial robots with automated
+      production lines, production efficiency and precision can be
+      improved while human error is reduced.</p>
+      <p>Mobile robots are also widely used in service industries such
+      as catering, hotels, and retail. For example, service robots can
+      perform table cleaning and food delivery, improving service
+      efficiency and reducing labor costs.</p>
+      <p>Mobile robots have important applications in special
+      environments, including post-disaster search and rescue and space
+      exploration. For example, unmanned robots used after earthquakes
+      can enter areas that are difficult for human rescuers to reach and
+      help search for survivors.</p>
+      <p>Agricultural applications of mobile robots include crop
+      planting, precision fertilization, and automated harvesting. With
+      high-precision sensors and automated control, robots can improve
+      agricultural productivity, reduce labor costs, and support
+      intelligent management.</p>
+      <p>In the home, mobile robots are mainly used for household
+      management, including robotic vacuum cleaners and home-security
+      robots. They can reduce the burden of housework and improve
+      quality of life.</p>
+      <h3 id="2-summary-of-common-mobile-robot-technologies">2. Summary
+      of Common Mobile-Robot Technologies</h3>
+      <p>Mobile robots have a wide range of applications and involve
+      many technical fields, but several common technologies run through
+      these applications.</p>
+      <h4 id="1-motion-control-technology">(1) Motion-Control
+      Technology</h4>
+      <p>Motion control is one of the core technologies of mobile
+      robots. Its purpose is to enable a robot to complete a prescribed
+      motion task efficiently and accurately. Common techniques include
+      trajectory planning, path optimization, and collision
+      avoidance.</p>
+      <h4 id="2-sensor-technology">(2) Sensor Technology</h4>
+      <p>Sensors provide the basis for environmental perception and
+      decision-making in mobile robots. Common sensors include LiDAR,
+      ultrasonic sensors, infrared sensors, cameras, and IMUs (inertial
+      measurement units). The data supplied by these sensors help a
+      robot obtain environmental information for navigation and
+      localization.</p>
+      <h4 id="3-embedded-system-technology">(3) Embedded-System
+      Technology</h4>
+      <p>Mobile robots usually rely on embedded control systems to
+      perform their tasks. These systems must be efficient and stable,
+      provide real-time processing capability, and handle inputs and
+      outputs from multiple sensors and actuators.</p>
+      <h2 id="ii-analysis-of-mobile-robot-control-technologies">II.
+      Analysis of Mobile-Robot Control Technologies</h2>
+      <p>This chapter covers mobile-base analysis, motor-characteristic
+      analysis, motor-control strategies and PID characteristics, a
+      summary and analysis of embedded control systems, and a summary
+      and analysis of sensing systems.</p>
+      <h3 id="1-analysis-of-the-mobile-base">1. Analysis of the Mobile
+      Base</h3>
+      <p>A mecanum-wheel base is a common omnidirectional-drive
+      configuration. Unlike conventional differential-drive or tracked
+      systems, a mecanum-wheel base enables independent movement in
+      arbitrary directions. It therefore offers greater maneuverability,
+      particularly in applications requiring high precision and
+      flexibility.</p>
+      <h4 id="1-characteristics-of-the-mecanum-wheel-base">(1)
+      Characteristics of the Mecanum-Wheel Base</h4>
+      <p>A mecanum wheel is a specially designed wheel that can move
+      independently in multiple directions without steering the wheel
+      axle. Each wheel has several inclined rollers, typically arranged
+      at 45 degrees. By controlling the rotational speed and direction
+      of four mecanum wheels, the robot can move forward, backward,
+      laterally, and rotate.</p>
+      <h4 id="2-control-method">(2) Control Method</h4>
+      <p>Motion control of a mecanum-wheel base requires accurate
+      adjustment of motor speed and direction. Four motors separately
+      drive the four mecanum wheels; controlling their speed and
+      direction allows the robot to move smoothly in any direction.
+      Common control algorithms use inverse kinematics to calculate the
+      speed of each wheel.</p>
+      <p>The following variables are defined.</p>
+      <p><strong>Table 1. Definitions of symbols used in the
+      calculation</strong></p>
+      <table>
+      <thead>
+      <tr class="header">
+      <th>Symbol</th>
+      <th>Definition</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td><span
+      class="math inline"><em>V</em><sub><em>x</em></sub></span></td>
+      <td>Linear velocity along the x-axis</td>
+      </tr>
+      <tr class="even">
+      <td><span
+      class="math inline"><em>V</em><sub><em>y</em></sub></span></td>
+      <td>Linear velocity along the y-axis</td>
+      </tr>
+      <tr class="odd">
+      <td><span class="math inline"><em>ω</em></span></td>
+      <td>Angular velocity about the robot center</td>
+      </tr>
+      <tr class="even">
+      <td><span class="math inline"><em>r</em></span></td>
+      <td>Wheel radius</td>
+      </tr>
+      <tr class="odd">
+      <td><span class="math inline"><em>L</em></span></td>
+      <td>Base length</td>
+      </tr>
+      <tr class="even">
+      <td><span class="math inline"><em>W</em></span></td>
+      <td>Base width</td>
+      </tr>
+      </tbody>
+      </table>
+      <p>Velocity mapping:</p>
+      <p>Front-left wheel:</p>
+      <p><span
+      class="math display">$$V_{FL}=\frac{1}{r}\left(V_x-V_y-\omega(L+W)\right)$$</span></p>
+      <p>Front-right wheel:</p>
+      <p><span
+      class="math display">$$V_{FR}=\frac{1}{r}\left(V_x+V_y+\omega(L+W)\right)$$</span></p>
+      <p>Rear-left wheel:</p>
+      <p><span
+      class="math display">$$V_{RL}=\frac{1}{r}\left(V_x+V_y-\omega(L+W)\right)$$</span></p>
+      <p>Rear-right wheel:</p>
+      <p><span
+      class="math display">$$V_{RR}=\frac{1}{r}\left(V_x-V_y+\omega(L+W)\right)$$</span></p>
+      <p>Mecanum-wheel motion modes and their corresponding wheel-speed
+      relationships are as follows.</p>
+      <p>Forward/backward:</p>
+      <p><span
+      class="math display"><em>V</em><sub><em>F</em><em>L</em></sub> = <em>V</em><sub><em>F</em><em>R</em></sub> = <em>V</em><sub><em>R</em><em>L</em></sub> = <em>V</em><sub><em>R</em><em>R</em></sub> = <em>V</em><sub><em>x</em></sub></span></p>
+      <p>Left/right translation:</p>
+      <p><span
+      class="math display"><em>V</em><sub><em>F</em><em>L</em></sub> =  − <em>V</em><sub><em>R</em><em>L</em></sub>,   <em>V</em><sub><em>F</em><em>R</em></sub> =  − <em>V</em><sub><em>R</em><em>R</em></sub></span></p>
+      <p>Clockwise/counterclockwise rotation:</p>
+      <p><span
+      class="math display"><em>V</em><sub><em>F</em><em>L</em></sub> =  − <em>V</em><sub><em>F</em><em>R</em></sub> =  − <em>V</em><sub><em>R</em><em>L</em></sub> = <em>V</em><sub><em>R</em><em>R</em></sub> = <em>ω</em>(<em>L</em>+<em>W</em>)</span></p>
+      <p>Diagonal translation:</p>
+      <p><span
+      class="math display"><em>V</em><sub><em>x</em></sub> = <em>V</em>cos <em>θ</em>,   <em>V</em><sub><em>y</em></sub> = <em>V</em>sin <em>θ</em></span></p>
+      <p><span class="math display">$$V_{FL}=\frac{1}{r}(V_x-V_y),\qquad
+      V_{FR}=\frac{1}{r}(V_x+V_y)$$</span></p>
+      <p><span class="math display">$$V_{RL}=\frac{1}{r}(V_x+V_y),\qquad
+      V_{RR}=\frac{1}{r}(V_x-V_y)$$</span></p>
+      <p>Combined motion (rotation + translation):</p>
+      <p><span
+      class="math display">$$V_{FL}=\frac{1}{r}\left(V_x-V_y-\omega(L+W)\right)$$</span></p>
+      <p><span
+      class="math display">$$V_{FR}=\frac{1}{r}\left(V_x+V_y+\omega(L+W)\right)$$</span></p>
+      <p><span
+      class="math display">$$V_{RL}=\frac{1}{r}\left(V_x+V_y-\omega(L+W)\right)$$</span></p>
+      <p><span
+      class="math display">$$V_{RR}=\frac{1}{r}\left(V_x-V_y+\omega(L+W)\right)$$</span></p>
+      <h3 id="2-analysis-of-motor-characteristics">2. Analysis of Motor
+      Characteristics</h3>
+      <p>The motor is the core component of a mobile robot's drive
+      system. Common motor types include DC motors, stepper motors, and
+      servo motors. Motor selection directly affects the motion
+      performance and control accuracy of the robot. DC motors have a
+      simple structure, are convenient to control, and are relatively
+      low in cost, making them the most commonly used drive motors in
+      mobile robots. Their speed is proportional to voltage, while their
+      output torque is proportional to current.</p>
+      <figure><img src="../assets/reports/motor-speed-voltage.jpg" alt="Relationship between rotational speed and voltage"><figcaption>Figure 1. Relationship between rotational speed and voltage</figcaption></figure>
+
+      <h3
+      id="3-motor-control-strategy-and-analysis-of-pid-characteristics">3.
+      Motor-Control Strategy and Analysis of PID Characteristics</h3>
+      <p>Motor control is an important component of mobile-robot control
+      technology. The principal strategy used in this project is PID
+      (proportional–integral–derivative) control. PID is a widely used
+      control strategy that optimizes system response by adjusting
+      proportional, integral, and derivative parameters. In mobile
+      robots, PID controllers are widely applied to motor speed,
+      position, and direction control and can provide smooth motion and
+      effective regulation.</p>
+      <p><strong>Table 2. Definitions of symbols used in the
+      calculation</strong></p>
+      <table>
+      <thead>
+      <tr class="header">
+      <th>Symbol</th>
+      <th>Definition</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td><span class="math inline"><em>u</em>(<em>t</em>)</span></td>
+      <td>Controller output</td>
+      </tr>
+      <tr class="even">
+      <td><span class="math inline"><em>e</em>(<em>t</em>)</span></td>
+      <td>Error</td>
+      </tr>
+      <tr class="odd">
+      <td><span
+      class="math inline"><em>K</em><sub><em>p</em></sub></span></td>
+      <td>Proportional gain</td>
+      </tr>
+      <tr class="even">
+      <td><span
+      class="math inline"><em>K</em><sub><em>i</em></sub></span></td>
+      <td>Integral gain</td>
+      </tr>
+      <tr class="odd">
+      <td><span
+      class="math inline"><em>K</em><sub><em>d</em></sub></span></td>
+      <td>Derivative gain</td>
+      </tr>
+      </tbody>
+      </table>
+      <p>The PID-controller output <span
+      class="math inline"><em>u</em>(<em>t</em>)</span> combines the
+      proportional (P), integral (I), and derivative (D) terms:</p>
+      <p><span class="math display">$$u(t)=K_p e(t)+K_i\int_0^t
+      e(\tau)\,d\tau+K_d\frac{de(t)}{dt}$$</span></p>
+      <h3 id="4-summary-and-analysis-of-the-embedded-control-system">4.
+      Summary and Analysis of the Embedded Control System</h3>
+      <p>In a mobile-robot control system, the embedded control system
+      is the core component that enables intelligence and automation.
+      With the development of embedded technology, many developers and
+      researchers have selected Arduino as the core platform for
+      embedded control. Because Arduino is open source, easy to develop,
+      and supported by a broad community, it has become a preferred
+      control platform for many entry-level and intermediate
+      projects.</p>
+      <h3 id="5-summary-and-analysis-of-the-sensing-system">5. Summary
+      and Analysis of the Sensing System</h3>
+      <p>In mobile robots, the sensing system is a core component for
+      environmental perception, navigation, and obstacle avoidance.
+      Common examples include infrared sensors, OpenMV cameras, and
+      ultrasonic sensors. Each has different functions and advantages
+      and can provide different types of perceptual information to
+      support autonomous decision-making and motion control.</p>
+      <h4 id="1-infrared-sensors">(1) Infrared Sensors</h4>
+      <p>In this project, infrared sensors are commonly used for
+      line-following tasks in mobile robots or autonomous vehicles. They
+      detect ground markings, such as black or white lines, to implement
+      path tracking.</p>
+      <p>Operating principle: an infrared sensor emits infrared light
+      and measures the reflection from the ground to determine the
+      characteristics of the surface. Because different materials have
+      different reflectivities—for example, black absorbs light while
+      white reflects it—the sensor can recognize path markers such as
+      black or white lines and adjust the direction of the robot or
+      vehicle accordingly.</p>
+      <h4 id="2-openmv-camera">(2) OpenMV Camera</h4>
+      <p>The OpenMV camera is a vision-based intelligent sensor with
+      image-processing capability, enabling relatively complex visual
+      tasks. It can run simple image-processing algorithms such as color
+      recognition, object recognition, barcode scanning, and QR-code
+      decoding. It contains a small image-processing unit, usually an
+      ARM Cortex-M7, and can directly acquire, process, and analyze
+      images. Built-in algorithms support image segmentation, edge
+      detection, and object recognition, and the results can be sent
+      through a serial or I2C interface to a microcontroller such as
+      Arduino for control.</p>
+      <h4 id="3-ultrasonic-sensors">(3) Ultrasonic Sensors</h4>
+      <p>In this project, ultrasonic sensors are mainly used for
+      distance measurement, particularly for detecting obstacles in
+      front of or around the robot.</p>
+      <p>Specific application: the sensor emits an ultrasonic signal.
+      The wave travels to the surface of an obstacle and is reflected,
+      and the receiver detects the returning echo. Given the propagation
+      speed of ultrasound (approximately 343 m/s) and the time of flight
+      <span class="math inline"><em>t</em></span>, the distance <span
+      class="math inline"><em>d</em></span> to the obstacle is
+      calculated as</p>
+      <p><span class="math display">$$d=\frac{v\,t}{2}$$</span></p>
+      <p>Arduino controls the sensor's trigger signal and measures the
+      return echo to calculate distance.</p>
+      <h2 id="iii-analysis-of-the-actuator">III. Analysis of the
+      Actuator</h2>
+      <p>Based on the robotic-arm transmission method and dimensions
+      discussed in class, this chapter covers structural analysis of the
+      arm (including a mechanism sketch), a forward-kinematics model,
+      and an inverse-kinematics solution.</p>
+      <h3 id="1-structural-analysis-of-the-robotic-arm">1. Structural
+      Analysis of the Robotic Arm</h3>
+      <p>A robotic arm is a common automated actuator widely used in
+      industrial production, medicine, and research. Its basic structure
+      generally consists of multiple links and joints, and different
+      transmission methods are used to realize motion in each degree of
+      freedom. This section analyzes the basic structure of the arm
+      based on the transmission method and dimensions discussed in
+      class.</p>
+      <h4 id="1-structural-components-of-the-robotic-arm">(1) Structural
+      Components of the Robotic Arm</h4>
+      <p>The basic components are as follows:</p>
+      <ul>
+      <li>Base: the fixed part of the arm, usually installed on a work
+      platform or on the robot body.</li>
+      <li>Joint: the movable part connecting links; rotation changes the
+      relative positions of the links.</li>
+      <li>Link: the rigid structure connecting different joints; it
+      transmits forces and determines the arm's workspace.</li>
+      <li>End effector: the gripper in this project.</li>
+      </ul>
+      <h4 id="2-robotic-arm-transmission-method">(2) Robotic-Arm
+      Transmission Method</h4>
+      <p>The robotic arm can use servos as its principal drive
+      components. Through their internal motors, gear trains, and
+      control circuits, the servos provide precise control of the arm
+      joints. Different servo-transmission configurations affect motion
+      accuracy, speed, and load capacity.</p>
+      <h4 id="3-schematic-diagram-of-the-robotic-arm-structure">(3)
+      Schematic Diagram of the Robotic-Arm Structure</h4>
+      <p>The following structural diagram describes the relationship
+      among the base, joints, links, and end effector. The degree of
+      freedom and motion of each joint can be controlled by a separate
+      servo.</p>
+      <figure><img src="../assets/reports/arm-structure-corrected.jpg" alt="Schematic diagram of the robotic-arm structure"><figcaption>Figure 2. Schematic diagram of the robotic-arm structure (corrected by rotating the original image 90° counterclockwise)</figcaption></figure>
+
+      <h3 id="2-forward-kinematics-model-of-the-robotic-arm">2.
+      Forward-Kinematics Model of the Robotic Arm</h3>
+      <p>Forward kinematics means calculating the position and
+      orientation of the end effector (the output) from specified joint
+      angles or displacements (the joint inputs). In a
+      forward-kinematics model, the position of the arm's end can be
+      calculated using the lengths of the links and the joint
+      angles.</p>
+      <h4 id="1-denavithartenberg-dh-parameter-table">(1)
+      Denavit–Hartenberg (DH) Parameter Table</h4>
+      <p>The DH-parameter method is a common method for kinematic
+      modeling of robotic arms. It describes arm motion by defining a
+      coordinate-transformation matrix for every pair of adjacent
+      joints. The transformation matrix of each joint is determined by
+      four DH parameters: link length, link twist angle <span
+      class="math inline"><em>α</em></span>, joint angle <span
+      class="math inline"><em>θ</em></span>, and joint offset.</p>
+      <p><strong>Table 3. DH parameter table</strong></p>
+      <table>
+      <thead>
+      <tr class="header">
+      <th><span class="math inline"><em>i</em></span></th>
+      <th><span
+      class="math inline"><em>α</em><sub><em>i</em> − 1</sub></span></th>
+      <th><span
+      class="math inline"><em>a</em><sub><em>i</em> − 1</sub></span></th>
+      <th><span
+      class="math inline"><em>d</em><sub><em>i</em></sub></span></th>
+      <th><span
+      class="math inline"><em>θ</em><sub><em>i</em></sub></span></th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td><span class="math inline"><em>θ</em><sub>1</sub></span></td>
+      </tr>
+      <tr class="even">
+      <td>2</td>
+      <td><span class="math inline"><em>α</em><sub>1</sub></span></td>
+      <td><span class="math inline"><em>a</em><sub>1</sub></span></td>
+      <td><span class="math inline"><em>d</em><sub>1</sub></span></td>
+      <td><span class="math inline"><em>θ</em><sub>2</sub></span></td>
+      </tr>
+      <tr class="odd">
+      <td>3</td>
+      <td><span class="math inline"><em>α</em><sub>2</sub></span></td>
+      <td><span class="math inline"><em>a</em><sub>2</sub></span></td>
+      <td><span class="math inline"><em>d</em><sub>2</sub></span></td>
+      <td><span class="math inline"><em>θ</em><sub>3</sub></span></td>
+      </tr>
+      <tr class="even">
+      <td>4</td>
+      <td><span class="math inline"><em>α</em><sub>3</sub></span></td>
+      <td><span class="math inline"><em>a</em><sub>3</sub></span></td>
+      <td><span class="math inline"><em>d</em><sub>3</sub></span></td>
+      <td><span class="math inline"><em>θ</em><sub>4</sub></span></td>
+      </tr>
+      <tr class="odd">
+      <td>5</td>
+      <td><span class="math inline"><em>α</em><sub>4</sub></span></td>
+      <td><span class="math inline"><em>a</em><sub>4</sub></span></td>
+      <td><span class="math inline"><em>d</em><sub>4</sub></span></td>
+      <td><span class="math inline"><em>θ</em><sub>5</sub></span></td>
+      </tr>
+      </tbody>
+      </table>
+      <h4 id="2-forward-kinematics-equation">(2) Forward-Kinematics
+      Equation</h4>
+      <p>Assume a four-degree-of-freedom robotic arm. Its
+      forward-kinematics equation can calculate the position and
+      orientation of the end effector by multiplying the transformation
+      matrices of the joints. For the coordinate-transformation matrix
+      <span
+      class="math inline"><em>T</em><sub><em>i</em></sub><sup><em>i</em> − 1</sup></span>
+      between every pair of adjacent joints, the forward-kinematics
+      formula is derived as follows.</p>
+      <p>Given <span class="math inline"><em>n</em></span> joints, the
+      pose of the end effector is calculated from the first to the <span
+      class="math inline"><em>n</em></span>th joint. The end-pose matrix
+      for the first joint is</p>
+      <p><span class="math display">$$
+      T_1^0=\begin{bmatrix}
+      \cos\theta_1 &amp; -\sin\theta_1\cos\alpha_0 &amp;
+      \sin\theta_1\sin\alpha_0 &amp; a_0\cos\theta_1\\
+      \sin\theta_1 &amp; \cos\theta_1\cos\alpha_0 &amp;
+      -\cos\theta_1\sin\alpha_0 &amp; a_0\sin\theta_1\\
+      0 &amp; \sin\alpha_0 &amp; \cos\alpha_0 &amp; d_1\\
+      0 &amp; 0 &amp; 0 &amp; 1
+      \end{bmatrix}
+      $$</span></p>
+      <figure class="source-formula"><img src="../assets/reports/dh-diagram.jpg" alt="First-joint transformation-matrix image embedded in the source PDF"><figcaption>Figure 3. First-joint transformation-matrix image embedded in the source PDF (the equation is reconstructed above in MathJax)</figcaption></figure>
+
+      <p>By extension, the transformation matrix of the <span
+      class="math inline"><em>i</em></span>th joint is</p>
+      <p><span class="math display">$$
+      T_i^{i-1}=\begin{bmatrix}
+      \cos\theta_i &amp; -\sin\theta_i\cos\alpha_{i-1} &amp;
+      \sin\theta_i\sin\alpha_{i-1} &amp; a_{i-1}\cos\theta_i\\
+      \sin\theta_i &amp; \cos\theta_i\cos\alpha_{i-1} &amp;
+      -\cos\theta_i\sin\alpha_{i-1} &amp; a_{i-1}\sin\theta_i\\
+      0 &amp; \sin\alpha_{i-1} &amp; \cos\alpha_{i-1} &amp; d_i\\
+      0 &amp; 0 &amp; 0 &amp; 1
+      \end{bmatrix}
+      $$</span></p>
+      <figure class="source-formula"><img src="../assets/reports/dh-transform.jpg" alt="Transformation-matrix image for joint i embedded in the source PDF"><figcaption>Figure 4. Transformation-matrix image for joint i embedded in the source PDF (the equation is reconstructed above in MathJax)</figcaption></figure>
+
+      <p>Multiplying the transformation matrices of all joints gives the
+      pose matrix of the robotic arm's end effector:</p>
+      <p><span
+      class="math display"><em>T</em><sub>0</sub><sup><em>n</em></sup> = <em>T</em><sub>0</sub><sup>1</sup><em>T</em><sub>1</sub><sup>2</sup><em>T</em><sub>2</sub><sup>3</sup>⋯<em>T</em><sub><em>n</em> − 1</sub><sup><em>n</em></sup></span></p>
+      <figure class="source-formula"><img src="../assets/reports/dh-chain.jpg" alt="Overall transformation-matrix product embedded in the source PDF"><figcaption>Figure 5. Overall transformation-matrix product embedded in the source PDF (the equation is reconstructed above in MathJax)</figcaption></figure>
+
+      <p>Each transformation matrix is calculated from the DH
+      parameters, and the final result <span
+      class="math inline"><em>T</em></span> gives the position and
+      orientation of the end effector.</p>
+      <h4 id="3-end-position-calculation">(3) End-Position
+      Calculation</h4>
+      <ul>
+      <li>Position: the <span class="math inline"><em>x</em></span>,
+      <span class="math inline"><em>y</em></span>, and <span
+      class="math inline"><em>z</em></span> coordinates of the end
+      effector can be extracted from the upper-right part of the
+      transformation matrix.</li>
+      <li>Orientation: the rotation matrix of the end effector can be
+      extracted from the upper-left part of the transformation
+      matrix.</li>
+      </ul>
+      <h3 id="3-inverse-kinematics-solution-for-the-robotic-arm">3.
+      Inverse-Kinematics Solution for the Robotic Arm</h3>
+      <p>Inverse kinematics is the process of solving the joint angles
+      or displacements from a specified target position and orientation
+      of the end effector. It is a key problem in robotic-arm control
+      because robots usually receive a target pose from task
+      requirements and must calculate the corresponding joint
+      positions.</p>
+      <p>Solution procedure: in this course, a geometric method was
+      used. The specific steps are as follows.</p>
+      <h4 id="step-1-solving-theta_2">Step 1) Solving <span
+      class="math inline"><em>θ</em><sub>2</sub></span></h4>
+      <p><span class="math display">$$\cos(\angle
+      BAC)=\frac{L_{AC}^2+L_2^2-L_3^2}{2L_{AC}L_2}$$</span></p>
+      <p><span class="math display">$$\cos(\angle
+      CAC')=\frac{L_{C'C}}{L_{AC}}$$</span></p>
+      <p>If <span class="math inline"><em>θ</em><sub>2</sub></span> is
+      in the first phase, <span
+      class="math inline"><em>θ</em><sub>2</sub> ∈ [0<sup>∘</sup>,90<sup>∘</sup>]</span>:</p>
+      <p><span
+      class="math display"><em>θ</em><sub>2</sub> = ∠<em>C</em><em>A</em><em>C</em>′ + ∠<em>B</em><em>A</em><em>C</em></span></p>
+      <p>If <span class="math inline"><em>θ</em><sub>2</sub></span> is
+      in the second phase, <span
+      class="math inline"><em>θ</em><sub>2</sub> ∈ [90<sup>∘</sup>,180<sup>∘</sup>]</span>:</p>
+      <p><span
+      class="math display"><em>θ</em><sub>2</sub> = 180<sup>∘</sup> − (∠<em>C</em><em>A</em><em>C</em>′−∠<em>B</em><em>A</em><em>C</em>)</span></p>
+      <h4 id="step-2-solving-theta_3">Step 2) Solving <span
+      class="math inline"><em>θ</em><sub>3</sub></span></h4>
+      <p><span
+      class="math display"><em>θ</em><sub>3</sub> = 180<sup>∘</sup> − ∠<em>A</em><em>B</em><em>C</em></span></p>
+      <p><span class="math display">$$\cos(\angle
+      ABC)=\frac{L_2^2+L_3^2-L_{BC}^2}{2L_2L_3}$$</span></p>
+      <p>When point C is in a different phase, the sign must be adjusted
+      according to the direction.</p>
+      <h4 id="step-3-solving-theta_4">Step 3) Solving <span
+      class="math inline"><em>θ</em><sub>4</sub></span></h4>
+      <p><span
+      class="math display"><em>θ</em><sub>4</sub> = 180<sup>∘</sup> − ∠<em>B</em><em>C</em><em>D</em></span></p>
+      <p><span
+      class="math display">$$k_{AB}=\frac{y_B-y_A}{x_B-x_A},\qquad
+      k_{BC}=\frac{y_C-y_B}{x_C-x_B}$$</span></p>
+      <p>These inverse-kinematics steps calculate the angle of each
+      joint for the specified pose.</p>
+      <h2 id="iv-integrated-practice-report">IV. Integrated-Practice
+      Report</h2>
+      <h3 id="1-task-decomposition">1. Task Decomposition</h3>
+      <h4 id="1-inspection-of-the-robotic-arm-and-base">(1) Inspection
+      of the Robotic Arm and Base</h4>
+      <p>Ensure that the base can move smoothly along the track and test
+      whether the gripper can grasp the materials accurately. Confirm
+      that the camera and sensors, including infrared and ultrasonic
+      sensors, are operating normally.</p>
+      <h4 id="2-line-following-task">(2) Line-Following Task</h4>
+      <p>Ensure that the robot can travel along the black line on the
+      ground and automatically correct its motion when it deviates from
+      the path.</p>
+      <h4 id="3-docking-after-reaching-a-material-point">(3) Docking
+      after Reaching a Material Point</h4>
+      <p>Use ultrasonic ranging to identify the material position and
+      stop alongside it.</p>
+      <h4 id="4-material-recognition-task">(4) Material-Recognition
+      Task</h4>
+      <p>Use the OpenMV camera to recognize the material colors (red,
+      blue, and green) and store the recognized colors in the task
+      queue.</p>
+      <h4 id="5-graspingplacing-materials-with-the-robotic-arm">(5)
+      Grasping/Placing Materials with the Robotic Arm</h4>
+      <p>Control the robotic arm to grasp and place materials
+      accurately.</p>
+      <h4 id="6-writing-task">(6) Writing Task</h4>
+      <p>Carry the color information of the final material (red, blue,
+      or green). Control the robotic arm's writing module to write the
+      character corresponding to that color on the writing table: “十”
+      for red, “T” for blue, and “二” for green.</p>
+      <p><strong>Table 4. Task decomposition</strong></p>
+      <table>
+      <thead>
+      <tr class="header">
+      <th>Stage</th>
+      <th>Task</th>
+      <th>Key technology</th>
+      <th>Objective</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td>Preparation</td>
+      <td>Check equipment operating status</td>
+      <td>Equipment testing and code debugging</td>
+      <td>Ensure that equipment operates normally</td>
+      </tr>
+      <tr class="even">
+      <td>Line following</td>
+      <td>Follow the line to each material point</td>
+      <td>Line recognition and deviation correction</td>
+      <td>Reach the material points accurately</td>
+      </tr>
+      <tr class="odd">
+      <td>Material recognition and grasping</td>
+      <td>Recognize the material color and grasp it</td>
+      <td>OpenMV image processing and robotic-arm control</td>
+      <td>Recognize and grasp materials accurately</td>
+      </tr>
+      <tr class="even">
+      <td>Material transport and placement</td>
+      <td>Transport materials to the corresponding platform</td>
+      <td>Path planning and robotic-arm operation</td>
+      <td>Place the materials correctly</td>
+      </tr>
+      <tr class="odd">
+      <td>Writing</td>
+      <td>Write according to the color of the final material</td>
+      <td>Writing-module control</td>
+      <td>Write the correct character for the color</td>
+      </tr>
+      </tbody>
+      </table>
+      <h3 id="2-division-of-work">2. Division of Work</h3>
+      <h4 id="1-name-he-shilu">(1) Name: He Shilu</h4>
+      <p>Main responsibilities:</p>
+      <ul>
+      <li>Coordinate the overall project and manage progress to ensure
+      that tasks are completed on schedule.</li>
+      <li>Integrate the modules and debug the system to ensure
+      coordinated operation of the complete system.</li>
+      <li>Troubleshoot faults during the task to keep the system
+      operating without failure.</li>
+      </ul>
+      <h4 id="2-name-li-zhenxing">(2) Name: Li Zhenxing</h4>
+      <p>Main responsibilities:</p>
+      <ul>
+      <li>Implement line-following motion along the track and ensure
+      that the robot moves from the starting point to each material
+      point according to the task requirements.</li>
+      <li>Tune the PID-control algorithm, optimize line following, and
+      ensure smooth motion along the track.</li>
+      <li>Control the robotic arm so that it can accurately grasp,
+      transport, and place materials.</li>
+      </ul>
+      <h4 id="3-name-lin-zhiye">(3) Name: Lin Zhiye</h4>
+      <p>Main responsibilities:</p>
+      <ul>
+      <li>Operate the writing module and ensure that, after the final
+      material has been transported, the name of its color can be
+      written accurately.</li>
+      <li>Adjust robotic-arm operations to ensure that every step is
+      accurate.</li>
+      <li>Perform preliminary recognition of material colors and
+      transmit the color information to the robotic-arm group to ensure
+      correct grasping.</li>
+      </ul>
+      <h3 id="3-implementation-process">3. Implementation Process</h3>
+      <p>This section includes the task description, technical route and
+      strategy, core-program logic, and the achieved results.</p>
+      <h4 id="1-task-description">(1) Task Description</h4>
+      <p>The main task of this project was to control a robot so that it
+      completed several tasks on a prescribed track. These included
+      moving along the track from the starting point to each material
+      point, recognizing material colors, transporting materials to
+      specified positions in the order determined by drawing lots, and
+      finally writing the color of the last material on the writing
+      table. The detailed decomposition was as follows.</p>
+      <ul>
+      <li>Path-navigation task: depart from the starting point (A) and
+      follow the track to different material points (B).</li>
+      <li>Material-recognition task: use the camera to recognize
+      material colors (red, blue, and green).</li>
+      <li>Material-transport task: transport materials to the
+      corresponding platforms (C, D, and E) in the order specified by
+      drawing lots.</li>
+      <li>Writing task: write the color information of the final
+      material and place it on the specified writing table (F).</li>
+      <li>Return task: return to the starting point after completing the
+      tasks.</li>
+      </ul>
+      <h4 id="2-technical-route-and-strategy">(2) Technical Route and
+      Strategy</h4>
+      <p>The technical implementation focused on robot-hardware control,
+      software control, and coordination among modules. It included the
+      following key points.</p>
+      <h5 id="path-planning-and-navigation">Path Planning and
+      Navigation</h5>
+      <ul>
+      <li>Sensor selection: OpenMV was used as the principal navigation
+      sensor so that the robot could recognize the track.</li>
+      <li>PID regulation: to achieve accurate line following, a
+      PID-control algorithm was used to adjust the stability of the
+      robot's motion and ensure smooth and accurate travel along the
+      track.</li>
+      </ul>
+      <h5 id="material-recognition-and-grasping">Material Recognition
+      and Grasping</h5>
+      <ul>
+      <li><p>Sensor selection: the OpenMV camera was used for real-time
+      recognition of material colors.</p></li>
+      <li><p>Color-recognition algorithm: image-processing algorithms
+      identified red, blue, and green and stored the resulting color
+      information in the task queue.</p></li>
+      <li><p>Robotic-arm control: the arm was controlled according to
+      the color information to grasp the corresponding material. After a
+      successful grasp, a feedback signal was sent to the path-planning
+      module to ensure that the materials were transported in the
+      prescribed order.</p></li>
+      </ul>
+      <h5 id="material-transport-and-placement">Material Transport and
+      Placement</h5>
+      <ul>
+      <li>Transport-path planning: path-planning algorithms ensured that
+      the robot could accurately reach the specified material platforms
+      (C, D, and E).</li>
+      <li>Accurate robotic-arm placement: after reaching the target
+      platform, the arm accurately placed the material on it, ensuring
+      that the material did not fall or shift.</li>
+      </ul>
+      <h5 id="writing-task">Writing Task</h5>
+      <ul>
+      <li>Writing-module control: at the end of the task, the robot
+      wrote the color information of the last material, ensuring that
+      “十,” “T,” or “二” was written correctly on writing table F.</li>
+      <li>Feedback and return: after completing the writing task, the
+      robot returned to the starting point and ended the task.</li>
+      </ul>
+      <h5 id="time-and-fault-optimization">Time and Fault
+      Optimization</h5>
+      <ul>
+      <li>Time optimization: execution time was reduced by optimizing
+      path selection and reducing the number of actions in each task
+      stage.</li>
+      <li>Fault recovery: when a problem occurred, such as failure to
+      recognize a color or deviation from the track, the robot executed
+      a preset emergency procedure, such as recognizing the color again
+      or correcting its path.</li>
+      </ul>
+      <h4 id="3-core-program-logic">(3) Core-Program Logic</h4>
+      <p>The core program was divided into the following modules. Each
+      module implemented a specific function, and their coordinated
+      operation completed the overall task.</p>
+      <h5 id="path-line-following-module">Path-Line-Following
+      Module</h5>
+      <p>Program logic:</p>
+      <ol type="1">
+      <li>Compute the overall center of the black line using the first
+      <code>cxy_num // 4</code> points in <code>cx_total</code> and
+      <code>cy_total</code>.</li>
+      <li>Compare the final detected black-line point,
+      <code>cx_total[cxy_num - 1]</code>, with the center of the image
+      and use PID control for correction.</li>
+      </ol>
+      <p>Partial code:</p>
+      <div class="sourceCode" id="cb1"><pre
+      class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 分块处理，寻找黑线中心点</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>block_count <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>block_height <span class="op">=</span> gray_channel.height() <span class="op">//</span> block_count</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>cx_total <span class="op">=</span> []</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>cy_total <span class="op">=</span> []</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>cxy_num <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(block_count):</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    y_start <span class="op">=</span> i <span class="op">*</span> block_height</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    block <span class="op">=</span> gray_channel.copy()</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    block.crop(roi<span class="op">=</span>(<span class="dv">0</span>, y_start, gray_channel.width(), block_height))</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    blobs <span class="op">=</span> block.find_blobs([(<span class="dv">0</span>, <span class="dv">0</span>)], area_threshold<span class="op">=</span><span class="dv">200</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> blobs:</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>        blob <span class="op">=</span> blobs[<span class="dv">0</span>]  <span class="co"># 取第一个黑线区域</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>        cx_total.append(blob.cx())</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>        cy_total.append(blob.cy() <span class="op">+</span> y_start)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>        cxy_num <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># 计算黑线的中心点</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> cxy_num:</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    cx_average <span class="op">=</span> <span class="bu">sum</span>(cx_total[:cxy_num <span class="op">//</span> <span class="dv">4</span>]) <span class="op">//</span> <span class="bu">max</span>(<span class="dv">1</span>, (cxy_num <span class="op">//</span> <span class="dv">4</span>))</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    gray_channel.draw_cross(</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        cx_average,</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        <span class="bu">sum</span>(cy_total[:cxy_num <span class="op">//</span> <span class="dv">4</span>]) <span class="op">//</span> <span class="bu">max</span>(<span class="dv">1</span>, (cxy_num <span class="op">//</span> <span class="dv">4</span>))</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div>
+      <div class="sourceCode" id="cb2"><pre
+      class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># PID 控制计算</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>turn_output <span class="op">=</span> pid_turn.compute(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    gray_channel.width() <span class="op">//</span> <span class="dv">2</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    cx_average <span class="cf">if</span> cxy_num <span class="cf">else</span> <span class="dv">0</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>x_output <span class="op">=</span> pid_x.compute(</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    gray_channel.width() <span class="op">//</span> <span class="dv">2</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    cx_total[<span class="op">-</span><span class="dv">1</span>] <span class="cf">if</span> cxy_num <span class="cf">else</span> <span class="dv">0</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 控制底盘运动</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>vx <span class="op">=</span> <span class="bu">max</span>(<span class="dv">300</span>, <span class="dv">477</span> <span class="op">-</span> <span class="bu">abs</span>(turn_output) <span class="op">*</span> <span class="fl">1.5</span>)  <span class="co"># 动态调整前进速度</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>send_to_chassis(vx, x_output, turn_output)</span></code></pre></div>
+      <h5 id="color-recognition-module">Color-Recognition Module</h5>
+      <p>Program logic:</p>
+      <ol type="1">
+      <li>Define color thresholds: set the color ranges (thresholds) for
+      red, blue, and green to filter specific color regions in the
+      image.</li>
+      <li>Detect color regions: use <code>find_blobs</code> to search
+      the image for regions satisfying the threshold conditions, and
+      filter out small regions with <code>pixels_threshold</code> and
+      <code>area_threshold</code>.</li>
+      <li>Detection results: store the identified red, blue, and green
+      regions in <code>blobs_red</code>, <code>blobs_blue</code>, and
+      <code>blobs_green</code>, respectively, for subsequent
+      processing.</li>
+      </ol>
+      <p>Partial code:</p>
+      <div class="sourceCode" id="cb3"><pre
+      class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 颜色识别参数</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>red_threshold <span class="op">=</span> [(<span class="dv">0</span>, <span class="dv">100</span>, <span class="dv">15</span>, <span class="dv">127</span>, <span class="dv">15</span>, <span class="dv">127</span>)]            <span class="co"># 红色阈值</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>blue_threshold <span class="op">=</span> [(<span class="dv">0</span>, <span class="dv">120</span>, <span class="op">-</span><span class="dv">127</span>, <span class="dv">127</span>, <span class="op">-</span><span class="dv">127</span>, <span class="op">-</span><span class="dv">15</span>)]       <span class="co"># 蓝色阈值</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>green_threshold <span class="op">=</span> [(<span class="dv">0</span>, <span class="dv">100</span>, <span class="op">-</span><span class="dv">127</span>, <span class="op">-</span><span class="dv">15</span>, <span class="op">-</span><span class="dv">127</span>, <span class="dv">127</span>)]      <span class="co"># 绿色阈值</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 彩色识别</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>blobs_red <span class="op">=</span> img_copy.find_blobs(</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    red_threshold, pixels_threshold<span class="op">=</span><span class="dv">200</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    area_threshold<span class="op">=</span><span class="dv">200</span>, merge<span class="op">=</span><span class="va">True</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+      <div class="sourceCode" id="cb4"><pre
+      class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>blobs_blue <span class="op">=</span> img_copy.find_blobs(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    blue_threshold, pixels_threshold<span class="op">=</span><span class="dv">200</span>,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    area_threshold<span class="op">=</span><span class="dv">200</span>, merge<span class="op">=</span><span class="va">True</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>blobs_green <span class="op">=</span> img_copy.find_blobs(</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    green_threshold, pixels_threshold<span class="op">=</span><span class="dv">200</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    area_threshold<span class="op">=</span><span class="dv">200</span>, merge<span class="op">=</span><span class="va">True</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+      <h5 id="robotic-arm-control-module">Robotic-Arm Control
+      Module</h5>
+      <p>Program logic:</p>
+      <ol type="1">
+      <li>Parse commands: control the robotic-arm displacement according
+      to the value of <code>data_3bit</code>, changing the target point
+      in the XYZ directions (down, up, backward, or forward).</li>
+      <li>Update the target point: update the target position
+      <code>target_xyz</code> according to the displacement.</li>
+      <li>Calculate inverse kinematics: use the <code>total_ik</code>
+      function to calculate the joint angles corresponding to the target
+      point while keeping the end effector horizontal.</li>
+      <li>Set joint angles: assign the calculated angles to the servos
+      and update the arm state to perform the corresponding grasping
+      action.</li>
+      </ol>
+      <p>Partial code—grasping a block:</p>
+      <div class="sourceCode" id="cb5"><pre
+      class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>bit_pin1 <span class="op">==</span> <span class="dv">1</span> <span class="op">&amp;&amp;</span> bit_pin2 <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 第一调节模式（抓取物块）</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">1</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 向下</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">-=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">5</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 向上</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">+=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">3</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 向后</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">-=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">4</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 向前</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">+=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 目标点更新</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">105</span> <span class="op">+</span> xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">];</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="dv">100</span> <span class="op">+</span> xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">];</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> target_j<span class="op">[</span><span class="dv">6</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">};</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    total_ik<span class="op">(</span>target_xyz<span class="op">[</span><span class="dv">0</span><span class="op">],</span> target_xyz<span class="op">[</span><span class="dv">1</span><span class="op">],</span> target_xyz<span class="op">[</span><span class="dv">2</span><span class="op">],</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>             <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">0</span><span class="op">],</span> <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">1</span><span class="op">],</span> <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">2</span><span class="op">],</span> <span class="dv">100</span><span class="op">,</span> <span class="dv">105</span><span class="op">);</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    target_j<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span>target_j<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> target_j<span class="op">[</span><span class="dv">2</span><span class="op">];</span> <span class="co">// 保持末端水平</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 更新关节角度</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// Base rotation</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// Shoulder</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// Elbow</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi <span class="op">+</span> <span class="dv">45</span><span class="op">;</span> <span class="co">// Wrist</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">100</span><span class="op">;</span> <span class="co">// 向右转</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">75</span><span class="op">;</span> <span class="co">// 保持抓手张开</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+      <p>Placing a block:</p>
+      <div class="sourceCode" id="cb6"><pre
+      class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>bit_pin1 <span class="op">==</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> bit_pin2 <span class="op">==</span> <span class="dv">1</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 第二调节模式（放置物块）</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">1</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 向下</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">-=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">5</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 向上</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">+=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">3</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 向后</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">-=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">4</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 向前</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">+=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 目标点更新</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">105</span> <span class="op">+</span> xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">];</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="dv">100</span> <span class="op">+</span> xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">];</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> target_j<span class="op">[</span><span class="dv">6</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">};</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    total_ik<span class="op">(</span>target_xyz<span class="op">[</span><span class="dv">0</span><span class="op">],</span> target_xyz<span class="op">[</span><span class="dv">1</span><span class="op">],</span> target_xyz<span class="op">[</span><span class="dv">2</span><span class="op">],</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>             <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">0</span><span class="op">],</span> <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">1</span><span class="op">],</span> <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">2</span><span class="op">],</span> <span class="dv">100</span><span class="op">,</span> <span class="dv">105</span><span class="op">);</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    target_j<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span>target_j<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> target_j<span class="op">[</span><span class="dv">2</span><span class="op">];</span> <span class="co">// 保持末端水平</span></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 更新关节角度</span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// Base rotation</span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// Shoulder</span></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// Elbow</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi <span class="op">+</span> <span class="dv">45</span><span class="op">;</span> <span class="co">// Wrist</span></span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">100</span><span class="op">;</span> <span class="co">// 向右转</span></span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">75</span><span class="op">;</span> <span class="co">// 保持抓手张开</span></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+      <h5 id="writing-module">Writing Module</h5>
+      <p>Program logic:</p>
+      <ol type="1">
+      <li><p>Initial high pose: when <code>task_count &lt; 1500</code>,
+      set the robotic-arm joint angles to a fixed high pose.</p></li>
+      <li><p>Linear interpolation: within different ranges of the task
+      count, use normalized progress <span
+      class="math inline"><em>t</em></span> (the task count normalized
+      to 0–1) to create smooth transitions of the joint angles.</p></li>
+      </ol>
+      <p>The interpolation formula is</p>
+      <p><span
+      class="math display">new_value = (1−<em>t</em>) × start_value + <em>t</em> × end_value</span></p>
+      <p>Partial code for writing the character “十”:</p>
+      <div class="sourceCode" id="cb7"><pre
+      class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 高位姿</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>task_count <span class="op">&lt;</span> <span class="dv">1500</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">150</span><span class="op">;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">115</span><span class="op">;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">61</span><span class="op">;</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="fl">145.36</span><span class="op">;</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="dv">180</span><span class="op">;</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>task_count <span class="op">&gt;=</span> <span class="dv">1500</span> <span class="op">&amp;&amp;</span> task_count <span class="op">&lt;</span> <span class="dv">3000</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 在 1500 到 3000 之间进行插值</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> t <span class="op">=</span> <span class="op">(</span>task_count <span class="op">-</span> <span class="dv">1500</span><span class="op">)</span> <span class="op">/</span> <span class="fl">1500.0</span><span class="op">;</span> <span class="co">// 归一化进度</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="dv">1</span> <span class="op">-</span> t<span class="op">)</span> <span class="op">*</span> <span class="dv">150</span> <span class="op">+</span> t <span class="op">*</span> <span class="dv">145</span><span class="op">;</span> <span class="co">// 线性插值</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">115</span><span class="op">;</span> <span class="co">// 保持不变</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">61</span><span class="op">;</span> <span class="co">// 保持不变</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="dv">1</span> <span class="op">-</span> t<span class="op">)</span> <span class="op">*</span> <span class="fl">145.36</span> <span class="op">+</span> t <span class="op">*</span> <span class="fl">146.36</span><span class="op">;</span> <span class="co">// 线性插值</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="dv">180</span><span class="op">;</span> <span class="co">// 保持不变</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="co">// 保持不变</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>task_count <span class="op">&gt;=</span> <span class="dv">3000</span> <span class="op">&amp;&amp;</span> task_count <span class="op">&lt;</span> <span class="dv">4500</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 在 3000 到 4500 之间进行插值</span></span></code></pre></div>
+      <div class="sourceCode" id="cb8"><pre
+      class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> t <span class="op">=</span> <span class="op">(</span>task_count <span class="op">-</span> <span class="dv">3000</span><span class="op">)</span> <span class="op">/</span> <span class="fl">1500.0</span><span class="op">;</span> <span class="co">// 归一化进度</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="dv">1</span> <span class="op">-</span> t<span class="op">)</span> <span class="op">*</span> <span class="dv">145</span> <span class="op">+</span> t <span class="op">*</span> <span class="dv">125</span><span class="op">;</span> <span class="co">// 线性插值</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">118</span><span class="op">;</span> <span class="co">// 保持不变</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">61</span><span class="op">;</span> <span class="co">// 保持不变</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="dv">1</span> <span class="op">-</span> t<span class="op">)</span> <span class="op">*</span> <span class="fl">146.36</span> <span class="op">+</span> t <span class="op">*</span> <span class="fl">150.36</span><span class="op">;</span> <span class="co">// 线性插值</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="dv">180</span><span class="op">;</span> <span class="co">// 保持不变</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="co">// 保持不变</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="co">// 竖直姿态</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>task_count <span class="op">&gt;=</span> <span class="dv">4500</span> <span class="op">&amp;&amp;</span> task_count <span class="op">&lt;</span> <span class="dv">5000</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">140</span><span class="op">;</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">95</span><span class="op">;</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">61</span><span class="op">;</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="fl">155.36</span><span class="op">;</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="dv">180</span><span class="op">;</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>task_count <span class="op">&gt;=</span> <span class="dv">5000</span> <span class="op">&amp;&amp;</span> task_count <span class="op">&lt;</span> <span class="dv">5500</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">135</span><span class="op">;</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">130</span><span class="op">;</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">81</span><span class="op">;</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="fl">100.36</span><span class="op">;</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="dv">180</span><span class="op">;</span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+      <h4 id="4-achieved-results">(4) Achieved Results</h4>
+      <p>After multiple rounds of debugging and optimization, the
+      project achieved the following results:</p>
+      <ul>
+      <li>Line-following navigation: the robot could accurately follow
+      the prescribed track and reach each material point.</li>
+      <li>Material recognition: using the OpenMV camera and the
+      color-recognition algorithm, the robot could accurately recognize
+      red, blue, and green and transmit the information.</li>
+      <li>Material transport: the arm could accurately grasp and place
+      materials, ensuring that each material was transported to the
+      correct target location.</li>
+      <li>Writing task: after transporting the final material, the robot
+      could correctly write “十,” “T,” or “二” on the writing
+      table.</li>
+      <li>Time optimization: by optimizing the path planning and the
+      timing of each stage, the robot reduced task-execution time as
+      much as possible and improved task efficiency.</li>
+      </ul>
+      <h3 id="4-reflections">4. Reflections</h3>
+      <p>In this integrated-practice exercise, we completed a complex
+      robotic task through teamwork and technical implementation. The
+      project tested our technical ability and also exercised our
+      cooperation and communication skills. My reflections on the
+      project are recorded below.</p>
+      <h4 id="1-importance-of-teamwork-and-division-of-work">(1)
+      Importance of Teamwork and Division of Work</h4>
+      <p>The successful completion of the project depended on close
+      cooperation among the team members. In practice, each person
+      undertook a different task, but every stage was tightly connected.
+      For example, the path-planning module was closely related to
+      robotic-arm operation and material recognition. A problem in any
+      module could affect completion of the whole task. Clear division
+      of work and effective team communication were therefore key to our
+      success.</p>
+      <h4
+      id="2-challenges-and-breakthroughs-in-the-technical-implementation">(2)
+      Challenges and Breakthroughs in the Technical Implementation</h4>
+      <p>Technically, the project involved the integration and debugging
+      of several modules, including line following, color recognition,
+      robotic-arm control, and writing. We encountered several
+      challenges during implementation, and solving each problem brought
+      new experience and progress.</p>
+      <p><strong>PID tuning and path planning:</strong> I was
+      responsible for debugging the robot's path planning and
+      PID-control algorithm. At first, the PID parameters were not well
+      tuned, and the robot became unstable when turning. By repeatedly
+      adjusting the proportional, integral, and derivative coefficients,
+      I gradually found an optimal set of parameters that allowed the
+      robot to travel smoothly along the track. This process deepened my
+      understanding of PID control and improved my ability to debug
+      control systems.</p>
+      <p><strong>Color recognition and grasping:</strong> material-color
+      recognition was another key task. Recognition was initially
+      inaccurate under different lighting conditions. By adjusting
+      camera parameters and improving the color-recognition algorithm,
+      we enabled the robot to maintain relatively high recognition
+      accuracy under different environmental conditions.</p>
+      <p><strong>Writing module:</strong> in the writing task, the robot
+      needed to write according to the color of the final material.
+      Initially, the strokes produced by the writing module were
+      unsatisfactory. After debugging the robotic arm and pen-control
+      system, we obtained clear and stable writing.</p>
+      <h4 id="3-optimization-of-time-and-efficiency">(3) Optimization of
+      Time and Efficiency</h4>
+      <p>The success of the project depended not only on technical
+      implementation but also on time management and efficiency
+      optimization. Throughout the task, we continuously searched for
+      time bottlenecks and attempted to optimize them. In particular,
+      during material grasping and placement, we reduced unnecessary
+      motions to improve the overall completion efficiency.</p>
+      <p>Through repeated experiments and optimization, we shortened the
+      path-planning time and increased the robotic-arm grasping speed.
+      The task could ultimately be completed within the prescribed time,
+      improving competitiveness in the competition.</p>
+      <h4 id="4-emergency-handling-and-fault-recovery-capability">(4)
+      Emergency Handling and Fault-Recovery Capability</h4>
+      <p>Unexpected robot faults were difficult to avoid in practice.
+      For example, in one test, the robot made an error in color
+      recognition and grasped the wrong material. Through emergency
+      debugging, we solved the problem by restarting the camera and
+      adjusting threshold parameters. This experience showed me the
+      importance of emergency-handling capability.</p>
+      <p>In real applications, the stability of a robotic system is
+      important, but the ability to locate and solve an unexpected fault
+      quickly is even more critical.</p>
+      <h4 id="5-improvement-and-reflection-on-personal-ability">(5)
+      Improvement and Reflection on Personal Ability</h4>
+      <p>Participation in this project improved my abilities in several
+      respects. First, my programming skills were strengthened. I
+      learned many new technical details, particularly through debugging
+      PID control, color-recognition algorithms, and robotic-arm
+      control. Second, I developed my team-communication skills. During
+      task execution, effective communication with teammates and
+      coordination of the progress of each module became essential
+      skills.</p>
+      <p>I also recognized weaknesses in some areas. For example, at the
+      beginning of line following, my insufficient understanding of the
+      algorithm led to poor planning efficiency. This showed me the
+      importance of understanding algorithmic principles in depth.
+      Although I could solve many problems during debugging, I still
+      need to strengthen systems thinking and improve my ability to
+      schedule and optimize an integrated project.</p>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll('.report-language a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        var file = link.getAttribute('href');
+        var lang = file.indexOf('-en') > -1 ? 'en' : file.indexOf('-ja') > -1 ? 'ja' : 'zh';
+        localStorage.setItem('site-lang', lang);
+      });
+    });
+  </script>
+</body>
+</html>

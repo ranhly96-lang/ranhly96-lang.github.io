@@ -1,0 +1,1483 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STM32 自动调光台灯 · 林芝叶</title>
+<link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/report.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style class="lamp-formula-sizing">
+.embedded-report-content img.lamp-formula-balanced {
+  display: block;
+  width: auto !important;
+  height: auto !important;
+  max-width: min(100%, var(--lamp-formula-max-width)) !important;
+  object-fit: contain;
+  margin: 1rem auto .35rem;
+}
+</style>
+</head><body>
+<header class="topbar"><a class="brand" href="../index.html">Lin Zhiye</a><nav class="nav"><a href="../index.html#about">关于我</a><a href="../index.html#projects">项目</a></nav><div class="languages"><a href="../index.html">主页</a></div><nav class="report-language" aria-label="语言"><a href="auto-dimming-lamp-en.html">EN</a><a href="auto-dimming-lamp-ja.html">日本語</a><a href="auto-dimming-lamp.html" class="active">中文</a></nav></header>
+<main class="project-page"><p class="eyebrow">SELECTED PROJECT · 2026</p><h1>STM32 自动调光台灯</h1>
+<p class="lead">基于 Buck 变换器、PI 闭环控制与 STM32 嵌入式实现的自适应智能调光控制系统。</p>
+<h2>项目概述</h2><p>课程团队项目涵盖直流 Buck 变换器的建模、稳定性分析、控制器设计和 STM32 实现，并将控制系统集成为具有自适应调光、蓝牙遥控与人体感应功能的创意台灯。</p>
+<h2>个人职责</h2><p>团队项目；原报告未提供可核验的个人分工表，具体个人职责待确认。</p>
+<h2>技术关键词</h2><p class="tags">STM32F103C8T6 · ADC · DMA · PWM · BUCK · PI/PID · PSIM · MATLAB · MWorks · HC-05 · PIR</p>
+<section class="project-resources" aria-labelledby="project-resources-title"><div class="project-resource-heading"><div><p class="resource-kicker">项目资源</p><h2 id="project-resources-title">代码与演示</h2></div><a class="repo-button" href="https://github.com/ranhly96-lang/stm32-automatic-dimming-lamp" target="_blank" rel="noreferrer">查看 GitHub 源码 ↗</a></div><p class="resource-intro">项目报告、嵌入式控制实现和完整实验演示。</p><div class="video-grid single-video"><figure class="project-video"><video controls preload="metadata" src="../assets/project-media/auto-dimming-lamp-demo.mp4"></video><figcaption>演示视频：STM32 自动调光控制系统实验过程</figcaption></figure></div></section>
+<section class="embedded-report" aria-labelledby="report-title"><p class="resource-kicker">报告正文</p><h2 id="report-title">《自动控制原理》课程报告</h2><p class="embedded-report-intro">以下为跳过封面后的报告正文，按原始章节和材料顺序保留。</p><p><a class="report-docx-link" href="../assets/reports/automatic-control-report.docx" download>下载原始 DOCX 报告</a></p><div class="embedded-report-content"><h1 class="unnumbered"
+id="课程项目概况和控制需求分析">1课程项目概况和控制需求分析</h1>
+<h2 id="自动控制原理课程简介">自动控制原理课程简介</h2>
+<p>自动控制原理是工程学科中研究自动控制共同规律的技术科学，其核心在于通过反馈机制使受控对象按预期要求运行。本课程旨在使学生掌握自动控制系统的基本概念、数学模型建立（如传递函数）以及系统分析的理论工具，包括时域分析法、根轨迹法和频域分析法。通过学习，我们不仅能掌握自动控制的一般概念、数学模型及分析方法
+，更能培养“控制”工程观，建立从现象到问题描述，再到问题解决的研究性思维。通过贯通学习典型的电源控制工程案例，我们能够从系统级角度理解被控对象与控制环节的相互作用。</p>
+<h2 id="项目概况">项目概况</h2>
+<p>本项目紧密结合自动控制理论与工程应用，通过由浅入深、由模块到系统的渐进式设计，将抽象的理论具象化为可感知的硬件成果。项目整体分为基础实验验证与综合创意设计两个阶段，能够锻炼我们在硬件电路搭建、程序编写及闭环控制算法实现方面的综合素质。</p>
+<h2 class="unnumbered"
+id="基础项目直流电源buck变换器控制分析与设计">1.2.1基础项目：直流电源（Buck变换器）控制分析与设计</h2>
+<p>作为项目的基石，基础部分侧重于直流降压变换器的原理应用与稳压控制。实验要求我们掌握由电感、电容、二极管和开关管（MOSFET）组成的拓扑结构，利用
+STM32F103C8T6 微控制器配合自制的 Buck
+电路板，实现对输出电压的闭环调节。在输入电压为 24V
+的条件下，系统需能够稳定输出 10V 或 12V 的预设电压，并要求稳态精度控制在
+±0.1V 以内，动态响应调节时间小于 1
+秒。此外，该阶段还需验证系统在电源波动（如输入降至
+18V）时的抗干扰能力，并对输出纹波进行严苛的物理记录与分析。</p>
+<p>在实验初期，我们通过开环仿真和实物焊制，理解其稳态输入输出关系 <img
+src="../assets/auto-dimming-media/image2.png" loading="lazy"
+style="width:0.80208in;height:0.29167in"
+alt="latexmath" />。随着项目的深入，实验重点转向了闭环控制，通过引入电压反馈、PI调节器及脉宽调制（PWM）技术，实现输出电压的精确稳压。此外，为了提高建模的精确度，项目还涉及了对输出滤波电容等寄生参数（如ESR）的计算与分析。</p>
+<h2 class="unnumbered"
+id="综合项目创意台灯控制系统">1.2.2综合项目：创意台灯控制系统</h2>
+<p>综合项目在 Buck
+变换器的基础上引入了环境感知与人机交互技术，旨在设计一个集成“电源+传感+控制算法”的智能调光系统。该系统利用光敏传感器实时检测环境光照强度，并由STM32F103C8T6微处理器进行信号处理与控制逻辑运算。控制指令最终通过调节Buck变换器的PWM占空比来改变LED灯源的输出亮度。项目不仅要求实现基础的开关控制，还强调根据工作面光强自动调节亮度的闭环功能，并确保调光过程具有良好的渐变视觉效果。</p>
+<p>系统采用了“光强外环”引导“电压环”的串级控制架构，通过光敏电阻实时监测环境光强变化并闭环调节
+LED 亮度。为了提升产品化体验，该设计集成了触摸式无级调光、基于 S-Curve
+算法的平滑亮度过渡，以及 10Hz 爆闪报警和 1Hz
+呼吸睡眠辅助等多种智能化拓展模式。</p>
+<h2 id="控制需求分析">控制需求分析</h2>
+<p>本项目的控制需求涵盖了稳定性、快速性与准确性三个核心维度。在稳态性能方面，系统必须确保稳态输出电压误差
+≤±0.05V，且在满载 12V 时输出电压纹波 Vpp ≤
+30mV，以确保视觉无频闪。在自动模式下，当外界光强波动时，工作面中心的照度波动率需维持在
+5% 以内。动态性能方面，系统从全灭到全亮或响应外界突发强光的调节时间 ts
+应小于 500ms。此外，安全性是设计的重中之重，软件需严格限制输出参考值在
+7.5V 至 12.5V 之间，具备软启动机制以防浪涌电流损伤
+LED，并能在输出超压时立即启动锁死逻辑以保护电路安全。</p>
+<h2 id="课程涉及控制理论基础">课程涉及控制理论基础</h2>
+<p>本项目的设计与实施深度依赖于经典控制理论的支撑。首先是数学建模基础，通过拉普拉斯变换将时域微分方程转化为复频域传递函数
+<img src="../assets/auto-dimming-media/image4.png" loading="lazy"
+style="width:0.39583in;height:0.26042in" alt="latexmath" />
+。其次是系统分析方法，我们利用时域分析法观察阶跃响应下的上升时间、超调量和稳态误差，并结合频域分析法（Bode图、Nyquist曲线）判断系统的稳定性及相位裕度。在控制器设计上，项目广泛采用了PI（比例-积分）控制算法，通过消除静差来提高稳态精度。此外，针对光回路的复杂性，还涉及了系统辨识理论，通过分析阶跃响应数据来估算光回路的总增益
+<img src="../assets/auto-dimming-media/image6.png" loading="lazy"
+style="width:0.47917in;height:0.30208in" alt="latexmath" /> 和时间常数
+<img src="../assets/auto-dimming-media/image8.png" loading="lazy"
+style="width:0.40625in;height:0.27083in" alt="latexmath" /> 。</p>
+<ol type="1">
+<li><p><span id="_Toc1146060633" class="anchor"></span>本章小结</p>
+<p>本章对自动控制原理课程的实践背景及项目目标进行了系统梳理。通过从基础的直流电源电压闭环到综合性的智能无影台灯系统设计，明确了项目的技术路线与核心性能需求。本项目的开展不仅是对自动控制理论的一次全面实践验证，更是将高精度控制、抗干扰算法及复杂功能逻辑应用于具体工程问题的典型范例，为后续章节中详细的电路设计与算法实现提供了指导大纲。</p></li>
+</ol>
+<h1 class="unnumbered" id="直流buck电源设计与调试">2
+直流Buck电源设计与调试</h1>
+<h2 class="unnumbered" id="buck变换器拓扑原理分析">2.1
+Buck变换器拓扑原理分析</h2>
+<p>Buck变换器作为一种典型的降压型DC-DC变换拓扑，其核心原理是通过功率开关管（MOSFET）的高频开关动作，将输入的直流电压调制为脉冲方波，再利用低通滤波器进行平滑处理，从而获得低于输入端的直流电压。在开关管导通期间，电感
+L 存储能量，电流线性上升，同时向电容 C
+充电并供给负载；在开关管关断期间，电感通过续流二极管 D
+释放能量，电流线性下降。从系统建模的角度看，Buck电路本质上是一个受控于占空比
+D
+的二阶低通滤波系统。根据能量守恒原则，在理想稳态条件下，其输出电压与输入电压满足Uₒ
+= D · Uᵢₙ
+的关系。这一线性比例关系为后续引入闭环控制算法、实现精确稳压提供了理论依据。</p>
+<p><img src="../assets/auto-dimming-media/image10.png" loading="lazy"
+style="width:5.76319in;height:2.07083in" /></p>
+<p>图2.1：Buck开关功率变换器基本电路</p>
+<p>如图2.1所示，Buck变换器的主电路由开关管Q，二极管D，输出滤波电感L和输出滤波电容C构成。</p>
+<ol type="1">
+<li><p>电感L与电容C实质上构成了一个二阶低通滤波器，通过滤除开关频率交流分量而仅保留其直流分量，得到平直的输出电压U0；</p></li>
+<li><p>脉冲宽度调制产生方波电压控制开关管Q的导通；</p></li>
+<li><p>二极管D为电感电流提供续流回路。</p></li>
+</ol>
+<h2 class="unnumbered" id="buck变换器元器件选型及参数选择">2.2
+Buck变换器元器件选型及参数选择</h2>
+<p>在本项目实践中，为了满足12V LED灯带的驱动需求，我们将输入电压 Vᵢₙ
+设定为24V，目标输出电压Vₒ 为12V，对应的理论占空比 D
+为0.5。为了降低输出电压纹波并保证系统的动态响应性能，我们对关键元器件进行了精确计算。电感值选定为470
+μH ，旨在抑制电流波动 Δiₗ
+，确保电路工作在连续导通模式（CCM）下。滤波电容则选用220 μF
+的电解电容，以提供足够的能量缓冲。值得注意的是，实际建模中必须考虑电容的等效串联电阻（ESR）。根据实验测量，当开关频率
+f 设为25kHz时，输出纹波ΔVₒ
+很大程度上取决于电感电流纹波在ESR上产生的压降，因此通过公式ESR = ΔVₒ · L
+· f · Vᵢₙ / [ Vₒ (Vᵢₙ − Vₒ) ]
+倒推计算寄生参数，对于完善闭环控制模型、补偿系统零极点具有重要意义。<span
+id="_Hlk139746088" class="anchor"></span></p>
+<p>.3 Buck变换器实物调试</p>
+<p><img src="../assets/auto-dimming-media/image11.png" loading="lazy"
+style="width:4.48125in;height:3.15208in" />在Buck变换主电路设计时，选择不对Buck变换器的电路部分进行拓扑，而在闭环PWM控制电路中采用平均电压模式进行控制。本项目采用的实验电路板主要包括Buck电路基本器件、开关管驱动、辅助电源以及采样电路（信号调理电路），实验时将元器件焊接至电路板上并分别调试各模块功能。</p>
+<p><img src="../assets/auto-dimming-media/image12.png" loading="lazy"
+style="width:4.49583in;height:3.17222in" /><img
+src="../assets/auto-dimming-media/image13.png" loading="lazy"
+style="width:4.49375in;height:2.94792in" /></p>
+<h2 class="unnumbered" id="主电路调试">2.3.1 主电路调试</h2>
+<p><img src="../assets/auto-dimming-media/image14.png" loading="lazy"
+style="width:5.75694in;height:2.03472in" /></p>
+<p>主电路调试的首要任务是验证硬件回路的电气连续性与极性正确性。在不加控制信号的情况下，我们首先检查了续流二极管和MOSFET的焊接方向，防止上电短路风险。在初步上电测试中，采用直流稳压电源限流输出，逐步将输入电压提升至24V。通过手动调节PWM占空比，观察输出端电压是否随
+D
+的增大而线性升高，验证了功率通路中电感储能与二极管续流功能的正常发挥。实验记录显示，在开环状态下，输出电压基本符合
+12V
+的预期，但存在一定的静态偏差，这进一步凸显了后续设计闭环反馈控制的必要性。</p>
+<h2 class="unnumbered" id="控制电路供电调试">2.3.2 控制电路供电调试</h2>
+<p><img src="../assets/auto-dimming-media/image15.png" loading="lazy"
+style="width:5.76736in;height:1.1875in" /></p>
+<p>由于系统涉及多个电压等级的协同工作，控制电路的稳定供电是调试成功的保障。我们的PCB设计包含了从24V主电压到5V、再到3.3V的逐级降压逻辑。首先利用电能变换模块将24V降至12V及5V，为驱动芯片提供能量；随后通过LDO稳压器产生高精度、低噪声的3.3V电压，专门供给STM32F103C8T6微处理器及其外设。调试过程中，我们使用万用表逐级测量各电源节点的电压值，确保STM32的VDD引脚电平稳定，避免因电压跌落导致微控制器复位或ADC采样异常。</p>
+<h2 class="unnumbered" id="驱动电路调试">2.3.3 驱动电路调试</h2>
+<p>驱动电路负责将微处理器产生的弱电PWM信号放大为足以驱动MOSFET栅极的高压脉冲。针对Buck拓扑中MOSFET处于高电位的特点，我们重点调试了浮地驱动或高边驱动环节。利用示波器观察MOSFET栅源极（G-S）间的电压波形，确认PWM频率稳定在25kHz，且波形的上升沿与下降沿陡峭，无明显的振铃现象。这保证了开关管能够快速切入饱和区或截止区，有效降低了开关损耗，防止了因驱动能力不足导致的MOSFET过热。</p>
+<h2 class="unnumbered" id="电压采样调试">2.3.4 电压采样调试</h2>
+<p><img src="../assets/auto-dimming-media/image16.png" loading="lazy"
+style="width:5.76042in;height:2.37014in" /></p>
+<p>为了实现闭环控制，系统必须实时感知输出电压。我们采用了精密分压电阻网络将12V左右的输出电压按比例降至STM32
+ADC的可测范围内（0-3.3V）。调试中，我们通过对比示波器实测值与串口打印的ADC转换值，对采样系数进行标定，消除了电阻误差带来的偏差。此外，考虑到Buck电路开关噪声的影响，在采样电路中加入了RC低通滤波，并配合软件层面的中值平均滤波算法，确保了反馈信号的平滑与准确，为PI调节器提供了可靠的误差参考。</p>
+<h2 class="unnumbered" id="本章小结">2.4 本章小结</h2>
+<p>本章完成了从理论建模到硬件实物调试的全过程。通过对Buck拓扑的深入分析与参数计算，我们建立了一套稳定可靠的硬件功率平台。在实物调试阶段，通过对主电路、供电系统、驱动逻辑及采样反馈的逐一验证，排除了潜在的硬件故障，确保了系统能够安全、准确地响应控制指令。特别是对寄生参数ESR的计算与采样电路的优化，为下一阶段开展基于经典控制理论的闭环算法设计与系统辨识奠定了坚实的数据基础。目前硬件平台各项指标均达到任务书要求，输出电压严格限制在12V安全范围内。</p>
+<h1 class="unnumbered" id="直流buck电源建模与仿真">3
+直流Buck电源建模与仿真</h1>
+<h2 id="buck变换器仿真开环闭环">Buck变换器仿真（开环+闭环）</h2>
+<p>开环：利用PSIM软件进行电路仿真，根据实际电路结构搭建仿真电路图，并将电路各元件实际参数代入：</p>
+<p><img src="../assets/auto-dimming-media/image17.png" loading="lazy"
+style="width:4.63819in;height:3.15833in" /></p>
+<p>运行仿真程序，可得到输出电压的仿真结果：</p>
+<p><img src="../assets/auto-dimming-media/image18.png" loading="lazy"
+style="width:4.62639in;height:2.87708in" /></p>
+<p>闭环：利用PSIM软件进行电路仿真，根据实际电路结构搭建仿真电路图，并将电路各元件实际参数代入：</p>
+<p><img src="../assets/auto-dimming-media/image19.png" loading="lazy"
+style="width:4.69097in;height:2.55069in" /></p>
+<p>运行仿真程序，可得到输出电压的仿真结果：</p>
+<p><img src="../assets/auto-dimming-media/image20.png" loading="lazy"
+style="width:5.76528in;height:1.84236in" /></p>
+<p>对比开环与闭环控制系统的输出电压仿真结果可以发现，尽管两个系统都能在短时间内达到稳定的输出电压，但显然闭环控制系统到达稳态的速度更快且震荡更小，稳定后的电压也更接近参考电压8V（约为7.95V）。这说明闭环控制系统具有更快的响应速度与更好的稳定性和准确性。</p>
+<h2 id="buck变换器建模">Buck变换器建模</h2>
+<p>Buck 变换器作为一种基础的降压型 DC-DC
+变换器，其建模过程需综合考虑功率转换级与控制级。</p>
+<p>功率级组成：电路包含输入直流电源 <img
+src="../assets/auto-dimming-media/image21.png" loading="lazy"
+style="width:0.30208in;height:0.29167in" alt="latexmath" />、功率开关管
+<img src="../assets/auto-dimming-media/image23.png" loading="lazy"
+style="width:0.16667in;height:0.25in" alt="latexmath" />、续流二极管
+<img src="../assets/auto-dimming-media/image25.png" loading="lazy"
+style="width:0.16667in;height:0.25in" alt="latexmath" />、储能电感 <img
+src="../assets/auto-dimming-media/image27.png" loading="lazy"
+style="width:0.13542in;height:0.25in" alt="latexmath" />、滤波电容 <img
+src="../assets/auto-dimming-media/image29.png" loading="lazy"
+style="width:0.14583in;height:0.25in" alt="latexmath" /> 以及负载电阻
+<img src="../assets/auto-dimming-media/image31.png" loading="lazy"
+style="width:0.15625in;height:0.25in" alt="latexmath" />。</p>
+<p>互补工作模式：为了提高转换效率，本设计探讨了互补工作模式（即同步 Buck
+变换器），通过另一组功率管 <img src="../assets/auto-dimming-media/image23.png" loading="lazy"
+style="width:0.16667in;height:0.25in" alt="latexmath" />
+替代传统的续流二极管 <img src="../assets/auto-dimming-media/image25.png" loading="lazy"
+style="width:0.16667in;height:0.25in"
+alt="latexmath" />，以减少续流阶段的正向压降损耗。</p>
+<p><img src="../assets/auto-dimming-media/image33.png" loading="lazy"
+style="width:4.09306in;height:2.9125in" /></p>
+<p>为了实现输出电压的精确调控，系统引入了<strong>平均电压模式控制</strong>架构。其闭环回路的工作机理如下：</p>
+<ol type="1">
+<li><p><strong>误差检测</strong>：系统实时采样输出电压 <img
+src="../assets/auto-dimming-media/image34.png" loading="lazy"
+style="width:0.22917in;height:0.27083in"
+alt="latexmath" />，并将其与目标参考电压 <img
+src="../assets/auto-dimming-media/image36.png" loading="lazy"
+style="width:0.36458in;height:0.30208in" alt="latexmath" />
+进行减法运算，得到动态误差信号。</p></li>
+<li><p><strong>PI 控制调节</strong>：误差信号输入至控制器（图中示意为
+PID，实际工程中采用 <strong>PI
+控制</strong>）。控制器基于误差的大小进行比例与积分运算，输出调节后的控制信号（调制信号）。</p></li>
+<li><p><strong>PWM
+调制实现</strong>：将控制器输出的控制信号与周期性的载波信号（通常为幅值为
+$V_M$
+的三角波）输入比较器;当控制信号高于载波信号时，比较器输出高电平；反之输出低电平。由此生成的
+PWM 信号 具有与控制量成正比的占空比。</p></li>
+<li><p><strong>能量调度</strong>：PWM 信号驱动主开关管 <img
+src="../assets/auto-dimming-media/image23.png" loading="lazy"
+style="width:0.16667in;height:0.25in" alt="latexmath" />
+的导通与截断，通过调整周期内电感的充电时间，最终使负载端的平均电压稳定在设定值。</p></li>
+</ol>
+<p><img src="../assets/auto-dimming-media/image38.png" loading="lazy"
+style="width:4.12917in;height:2.08958in" /></p>
+<h2 id="输出电压纹波计算仿真实验">输出电压纹波计算（仿真+实验）</h2>
+<p><img src="../assets/auto-dimming-media/image39.jpeg" loading="lazy"
+style="width:4.26667in;height:3.2in" /></p>
+<p><img src="../assets/auto-dimming-media/image40.jpeg" loading="lazy"
+style="width:4.18403in;height:3.13819in" /></p>
+<p>首先进行 Buck
+变换器的开环控制实验，并通过示波器观察其输出电压的纹波波形。可以看到，输出波形峰值Vₒmax
+= 88 mV ，谷值：Vₒmin = −76 mV ，则波形的震荡幅度为：ΔVₒ = Vₒmax − Vₒmin
+= 164 mV
+。随后利用PSIM软件进行电路仿真，根据实际电路结构搭建仿真电路图，并将电路各元件实际参数代入：</p>
+<p><img src="../assets/auto-dimming-media/image41.png" loading="lazy"
+style="width:5.76806in;height:2.50694in" /></p>
+<p>可得到输出电压纹波的仿真结果：</p>
+<p><img src="../assets/auto-dimming-media/image42.png" loading="lazy"
+style="width:3.95556in;height:2.23681in" /></p>
+<p>可以看到，输出电压信号的震荡波形与实际电路示波器显示的纹波形状一致且震荡幅度大致相同。</p>
+<h2 id="电容寄生电阻计算仿真实验">电容寄生电阻计算（仿真+实验）</h2>
+<p>在Buck变换器开环控制实验中，输入电压Vᵢ = 20.00 V
+或24.00，输出电压均值Vₒ = 12.08 V ：</p>
+<p><img src="../assets/auto-dimming-media/image43.png" loading="lazy"
+style="width:3.57153in;height:2.41181in" /></p>
+<p><img src="../assets/auto-dimming-media/image44.png" loading="lazy"
+style="width:3.46042in;height:2.28889in" /></p>
+<p><img src="../assets/auto-dimming-media/image45.png" loading="lazy"
+style="width:3.38819in;height:2.23125in" /></p>
+<p><img src="../assets/auto-dimming-media/image46.png" loading="lazy"
+style="width:3.53333in;height:1.95in" /></p>
+<p>除了给定的元件参数之外，为对直流Buck变换器进行精确建模，考虑到电容的寄生参数可能对系统有较大影响，故特别计算其寄生电阻阻值ESR：</p>
+<p><img src="../assets/auto-dimming-media/image47.png" loading="lazy"
+style="width:4.93333in;height:1.35417in" /></p>
+<p>结合Uₑₛᵣ = ΔIₗ · ESR
+一式，考虑到电流因流过电容的寄生电阻而产生的压降Uₑₛᵣ
+应不大于（实际一般处理为等于）波形的震荡幅度，即：Uₑₛᵣ ≤ ΔVₒ</p>
+<p>可以得到在同步 Buck 电路中（V_d = 0 ）电容寄生电阻阻值 ESR
+的计算公式：ESR ≤ ΔVₒ · f · L · Vᵢ / [ Vₒ (Vᵢ − Vₒ) ]</p>
+<p>已知参数：</p>
+<p>结合 Buck 变换器开环控制实验结果，代入参数：</p>
+<p>ΔVₒ = 164 mV , L = 100 μH ,f = 25 kHz ,Vᵢ = 15.304 V , Vₒ = 7.537 V
+可以计算得出该电路中实际的电容寄生电阻阻值：ESR ≈ 107.185 mΩ</p>
+<p>这里计算的是接入单个电容的寄生电阻阻值，在实际电路中使用了两个 330 μF
+的电容等效替代原设计电路中的660 μF
+电容。为使仿真尽可能接近实际，采取了与实际电路相同的结构，因此需要把寄生电阻同样进行等效。根据电阻并联的等效电阻计算可以得到两个330
+μF 电容的寄生电阻值均为：2ESR ≈ 214.371 mΩ</p>
+<p>利用PSIM软件进行电路仿真，根据实际电路结构搭建仿真电路图，并将计算出的寄生电阻结果代入仿真电路中：</p>
+<p><img src="../assets/auto-dimming-media/image48.png" loading="lazy"
+style="width:5.18472in;height:2.48194in" /></p>
+<p>得到的输出电压仿真结果如下图所示： <img
+src="../assets/auto-dimming-media/image49.png" loading="lazy"
+style="width:5.11875in;height:1.72431in" /><img
+src="../assets/auto-dimming-media/image50.png" loading="lazy"
+style="width:5.01181in;height:1.68889in" /></p>
+<p>可以看到，仿真结果中输出电压的均值约为12V，与实际的测量结果Vo=12.08V较为接近；同时输出电压信号的震荡波形也与实际电路示波器显示的纹波形状一致且震荡幅度大致相同。这也印证了寄生电阻的计算以及电路建模与仿真的正确性。</p>
+<h2 class="unnumbered" id="本章小结-1">3.5 本章小结</h2>
+<p>本章主要介绍了直流Buck控制器及其闭环控制系统的建模过程，通过分析Buck电路中的元件特性及闭环控制的各个环节，实现控制系统的数学建模，得到系统的开环传递函数与特征方程；同时结合Buck控制器开环控制实验的实际测量结果，关注到电容寄生电阻对于系统输出的重要影响，并通过输出电压纹波的相关特性对其进行计算，搭建PSIM电路仿真模型观察修正前后的仿真结果，发现引入寄生电阻后的仿真结果与实际实验波形输出基本一致从而说明考虑寄生电阻的必要性。除此之外，还分别搭建了Buck变换器的开环与闭环控制系统PSIM仿真电路并对比输出电压仿真结果，可以发现闭环控制系统具有更好的动态响应性能，其稳定性、快速性与准确性均优于开环控制系统。</p>
+<p><span id="_Toc265637941" class="anchor"></span>4
+直流Buck电源控制性能分析</p>
+<h2 class="unnumbered" id="直流buck变换器劳斯稳定判据分析">4.1
+直流Buck变换器劳斯稳定判据分析</h2>
+<p>基于 3.1
+节得到的开环传递函数与系统特征方程，可利用劳斯判据给出系统稳定的 PI
+控制器比例系数Kₚ 临界条件：</p>
+<p>根据系统特征方程可给出如下劳斯表：</p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 44%" />
+<col style="width: 38%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>sⁿ</th>
+<th><strong>系数项 1</strong></th>
+<th><strong>系数项 2</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>s³</td>
+<td>τ·V_M·L·C</td>
+<td>(V_in·Kₚ + V_M)·τ</td>
+</tr>
+<tr class="even">
+<td>s²</td>
+<td>τ·V_M·L / R</td>
+<td>V_in·Kₚ</td>
+</tr>
+<tr class="odd">
+<td>s¹</td>
+<td>(V_in·Kₚ + V_M)·τ − V_in·Kₚ·R·C</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>s⁰</td>
+<td>V_in·Kₚ</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>注： s¹ 项的计算过程为：</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image51.png" loading="lazy"
+style="width:3.47917in;height:0.95833in;--lamp-formula-max-width:258px" alt="latexmath" /></p>
+<p>简化后得到图中所示结果。</p>
+<p>根据劳斯判据，若要使得系统稳定，需同时满足如下条件：</p>
+<p><img src="../assets/auto-dimming-media/image53.png" loading="lazy"
+style="width:2.4375in;height:1.61458in" alt="latexmath" /></p>
+<p>这是关于 PI 控制器比例系数<strong>Kₚ</strong>
+的不等式组，可解得其边界条件为：</p>
+<p><img src="../assets/auto-dimming-media/image55.png" loading="lazy"
+style="width:1.52083in;height:0.58333in" alt="latexmath" /></p>
+<p>若选定控制回路的时间常数τ = 0.004 ，三角载波幅值<img
+src="../assets/auto-dimming-media/image57.png" loading="lazy"
+style="width:0.80208in;height:0.29167in" alt="latexmath" />
+，则可代入数值解得：比例系数 <img
+src="../assets/auto-dimming-media/image59.png" loading="lazy"
+style="width:0.25in;height:0.27083in"
+alt="latexmath" />的稳定边界为：</p>
+<p><img src="../assets/auto-dimming-media/image61.png" loading="lazy"
+style="width:1.72917in;height:0.58333in" alt="latexmath" /></p>
+<p>而在实际情况下，需要考虑电容的寄生电阻：</p>
+<p><img src="../assets/auto-dimming-media/image63.png" loading="lazy"
+style="width:1.58333in;height:0.29167in" alt="latexmath" /></p>
+<p>这意味着需要对 3.1
+节建立的数学模型进行修正。显然电路结构中除二阶滤波器外的其他环节没有发生改变，针对考虑电容寄生电阻
+<img src="../assets/auto-dimming-media/image65.png" loading="lazy"
+style="width:0.38542in;height:0.25in" alt="latexmath" />的<img
+src="../assets/auto-dimming-media/image67.png" loading="lazy"
+style="width:0.38542in;height:0.25in" alt="latexmath" />
+二阶输出滤波器，由电路图与元件特性可得各元件间电流电压关系：</p>
+<p><img src="../assets/auto-dimming-media/image69.png" loading="lazy"
+style="width:1.47917in;height:2.22917in" alt="latexmath" /></p>
+<p>从而可得该滤波器对应的微分方程，对两边同时进行拉普拉斯变换，化简整理后可得二阶滤波器的传递函数<img
+src="../assets/auto-dimming-media/image71.png" loading="lazy"
+style="width:0.55208in;height:0.30208in" alt="latexmath" /> ：</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image73.png" loading="lazy"
+style="width:4.52083in;height:0.95833in;--lamp-formula-max-width:295px" alt="latexmath" /></p>
+<p>其他环节保持不变，于是有开环传递函数：</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image75.png" loading="lazy"
+style="width:5.76319in;height:0.86667in;--lamp-formula-max-width:316px" alt="latexmath" /></p>
+<p>因此近似后系统的特征方程（忽略极小项<img
+src="../assets/auto-dimming-media/image77.png" loading="lazy"
+style="width:1.08333in;height:0.48958in" alt="latexmath" />）：</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image79.png" loading="lazy"
+style="width:3.875in;height:0.77083in;--lamp-formula-max-width:273px" alt="latexmath" /></p>
+<p>化简特征方程可得：</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image81.png" loading="lazy"
+style="width:5.76319in;height:0.87014in;--lamp-formula-max-width:298px" alt="latexmath" /></p>
+<p>接下来利用劳斯判据给出系统稳定的 PI 控制器比例系数 <img
+src="../assets/auto-dimming-media/image59.png" loading="lazy"
+style="width:0.25in;height:0.27083in" alt="latexmath" /> 临界条件：</p>
+<p>根据系统特征方程可给出如下劳斯表：</p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 53%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><img src="../assets/auto-dimming-media/image83.png" loading="lazy"
+style="width:0.20833in;height:0.27083in" alt="latexmath" /></th>
+<th><strong>第一列（系数项 1）</strong></th>
+<th><strong>第二列（系数项 2）</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><img src="../assets/auto-dimming-media/image85.png" loading="lazy"
+style="width:0.20833in;height:0.27083in" alt="latexmath" /></td>
+<td><img src="../assets/auto-dimming-media/image87.png" loading="lazy"
+style="width:0.60417in;height:0.29167in" alt="latexmath" /></td>
+<td><img src="../assets/auto-dimming-media/image89.png" loading="lazy"
+style="width:1.41875in;height:0.18125in" alt="latexmath" /></td>
+</tr>
+<tr class="even">
+<td><img src="../assets/auto-dimming-media/image91.png" loading="lazy"
+style="width:0.20833in;height:0.27083in" alt="latexmath" /></td>
+<td><img src="../assets/auto-dimming-media/image93.png" loading="lazy"
+style="width:1.91667in;height:0.48958in" alt="latexmath" /></td>
+<td><img src="../assets/auto-dimming-media/image95.png" loading="lazy"
+style="width:0.51042in;height:0.29167in" alt="latexmath" /></td>
+</tr>
+<tr class="odd">
+<td><img src="../assets/auto-dimming-media/image97.png" loading="lazy"
+style="width:0.20833in;height:0.27083in" alt="latexmath" /></td>
+<td><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image99.png" loading="lazy"
+style="width:2.79375in;height:0.52361in;--lamp-formula-max-width:191px" alt="latexmath" /></td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><img src="../assets/auto-dimming-media/image101.png" loading="lazy"
+style="width:0.20833in;height:0.27083in" alt="latexmath" /></td>
+<td><img src="../assets/auto-dimming-media/image95.png" loading="lazy"
+style="width:0.51042in;height:0.29167in" alt="latexmath" /></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>根据劳斯判据，若要使得系统稳定，需同时满足如下条件：</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image103.png" loading="lazy"
+style="width:4.58333in;height:2.08333in;--lamp-formula-max-width:297px" alt="latexmath" /></p>
+<p>这是一关于PI控制器比例系数<img
+src="../assets/auto-dimming-media/image59.png" loading="lazy"
+style="width:0.25in;height:0.27083in"
+alt="latexmath" />的不等式组，其中第 1、2、4 个不等式均指向<img
+src="../assets/auto-dimming-media/image105.png" loading="lazy"
+style="width:0.47917in;height:0.29167in" alt="latexmath" />，而针对第 3
+个不等式，代入相关电路参数计算可解得：</p>
+<p><img src="../assets/auto-dimming-media/image107.png" loading="lazy"
+style="width:2.38542in;height:0.29167in" alt="latexmath" /></p>
+<p>结合 <img src="../assets/auto-dimming-media/image105.png" loading="lazy"
+style="width:0.47917in;height:0.29167in"
+alt="latexmath" />的基本前提条件，取其交集，因此可得到<img
+src="../assets/auto-dimming-media/image59.png" loading="lazy"
+style="width:0.25in;height:0.27083in"
+alt="latexmath" />的稳定边界为：</p>
+<p><img src="../assets/auto-dimming-media/image105.png" loading="lazy"
+style="width:0.47917in;height:0.29167in" alt="latexmath" /></p>
+<p>结论： 在引入电容寄生电阻 ESR
+后，由于其提供的阻尼作用，在满足物理意义的参数范围内，<img
+src="../assets/auto-dimming-media/image59.png" loading="lazy"
+style="width:0.25in;height:0.27083in"
+alt="latexmath" />取任意正值时系统均能保持稳定。即该情况下系统始终稳定。</p>
+<h2 class="unnumbered" id="直流buck变换器根轨迹分析手绘matlab绘制">4.2
+直流Buck变换器根轨迹分析（手绘+Matlab绘制）</h2>
+<p>基于 3.1 节得到的开环传递函数，代入数值可得：</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image109.png" loading="lazy"
+style="width:5.03125in;height:0.77083in;--lamp-formula-max-width:311px" alt="latexmath" /></p>
+<p>根据该开环传递函数可知，该系统：</p>
+<p>具有 1 个零点：</p>
+<p><img src="../assets/auto-dimming-media/image111.png" loading="lazy"
+style="width:0.78125in;height:0.30208in" alt="latexmath" /></p>
+<p>（注：由<img src="../assets/auto-dimming-media/image113.png" loading="lazy"
+style="width:1.625in;height:0.29167in" alt="latexmath" />解得）</p>
+<p><strong>具有 3 个极点：</strong></p>
+<ul>
+<li><p><img src="../assets/auto-dimming-media/image115.png" loading="lazy"
+style="width:0.44792in;height:0.29167in" alt="latexmath" /></p></li>
+<li><p>由分母二次项解得其余两个极点，其和为：<img
+src="../assets/auto-dimming-media/image117.png" loading="lazy"
+style="width:2.05278in;height:0.47917in" alt="latexmath" /></p></li>
+<li><p>具体极点形式为：<img src="../assets/auto-dimming-media/image119.png" loading="lazy"
+style="width:1.52083in;height:0.48958in"
+alt="latexmath" />（属于复平面左半部的共轭极点）</p></li>
+</ul>
+<p><strong>故有 3 条根轨迹：</strong> 1 条止于开环零点，2
+条止于无穷远处。</p>
+<p>根轨迹的渐近线与实轴的夹角：</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image121.png" loading="lazy"
+style="width:3.51042in;height:0.58333in;--lamp-formula-max-width:260px" alt="latexmath" /></p>
+<p>（注：由于<img src="../assets/auto-dimming-media/image123.png" loading="lazy"
+style="width:0.64583in;height:0.29167in"
+alt="latexmath" />，渐近线对称分布）</p>
+<p>渐近线与实轴交点的坐标值：</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image125.png" loading="lazy"
+style="width:4.15625in;height:0.77083in;--lamp-formula-max-width:282px" alt="latexmath" /></p>
+<p>基于以上结果，可手绘根轨迹草图如下：</p>
+<p><img src="../assets/auto-dimming-media/image127.png" loading="lazy"
+style="width:4.07986in;height:3.73542in" /></p>
+<blockquote>
+<p>using TyControlSystems</p>
+<p>s=tf('s');</p>
+<p>G=(s+250)/(s*(6.6*10^(-8)*s*s+10^(-5)*s+1));</p>
+<p>rlocus(G);</p>
+<p>运行该段代码，得到根轨迹图如下</p>
+<p><img src="../assets/auto-dimming-media/image128.png" loading="lazy"
+style="width:3.92222in;height:3.34306in" /></p>
+</blockquote>
+<p>根轨迹本质上反映的随着比例系数<img
+src="../assets/auto-dimming-media/image59.png" loading="lazy"
+style="width:0.25in;height:0.27083in"
+alt="latexmath" />的变化，特征方程根的变化情况；当两个共轭根恰好位于虚轴上时，此时对应的比例系数<img
+src="../assets/auto-dimming-media/image59.png" loading="lazy"
+style="width:0.25in;height:0.27083in"
+alt="latexmath" />（可将此时特征根带回特征方程求出）即为其稳定的边界值（大于该值不稳定，小于该值稳定）。</p>
+<p>编写如下程序，寻找根轨迹与虚轴的交点并带回特征方程，求出比例系数<img
+src="../assets/auto-dimming-media/image59.png" loading="lazy"
+style="width:0.25in;height:0.27083in" alt="latexmath" />稳定边界值：</p>
+<blockquote>
+<p>% 找寻与虚轴交点</p>
+<p>k = linspace(0, 10, 1000); % 增加点数，1000个点</p>
+<p>[r, k]=rlocus(G,k);</p>
+<p>real_part = real(r);</p>
+<p>imag_part = imag(r);</p>
+<p>% 查找实部接近零的索引</p>
+<p>tolerance = 1e-1; % 设定阈值</p>
+<p>idx = find(abs(real_part) &lt; tolerance); % 找到所有交点的索引</p>
+<p>intersections = r(idx); % 交点的复数值</p>
+<p>% 求解临界kp</p>
+<p>s = intersections(2);</p>
+<p>% 系统参数</p>
+<p>tao = 0.004;</p>
+<p>vm = 0.5;</p>
+<p>l = 10^(-4);</p>
+<p>c = 6.6*10^(-4);</p>
+<p>vin = 15;</p>
+<p>r = 10;</p>
+<p>syms kp; % 定义符号变量</p>
+<p>eq = tao*vm*l*c*s*s*s + tao*vm*l*s*s/r + vin*kp*tao*s + vm*tao*s +
+vin*kp == 0;</p>
+<p>solutions = solve(eq, kp); % 求解</p>
+<p>real_solutions = real(solutions); % 取实部</p>
+<p>decimal_solutions = double(real_solutions); % 转换为小数</p>
+<p>disp(decimal_solutions); % 显示结果</p>
+</blockquote>
+<p>运行上述MWorks代码，得到的比例系数<img
+src="../assets/auto-dimming-media/image59.png" loading="lazy"
+style="width:0.25in;height:0.27083in"
+alt="latexmath" />稳定边界值结果为：0.0514，这与先前依据劳斯判据得到的结果大致一致。</p>
+<p>而在实际情况下，需要考虑电容的寄生电阻；基于4.1节修正后的开环传递函数，代入数值可得：</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image129.png" loading="lazy"
+style="width:5.6875in;height:0.82292in;--lamp-formula-max-width:330px" alt="latexmath" /></p>
+<p>根据该开环传递函数可知，该系统：</p>
+<p><strong>具有 2 个零点：</strong></p>
+<ul>
+<li><p><img src="../assets/auto-dimming-media/image111.png" loading="lazy"
+style="width:0.78125in;height:0.30208in" alt="latexmath" /> （由控制环节
+<img src="../assets/auto-dimming-media/image131.png" loading="lazy"
+style="width:0.44792in;height:0.29167in"
+alt="latexmath" />产生）</p></li>
+<li><p><img src="../assets/auto-dimming-media/image133.png" loading="lazy"
+style="width:1.32292in;height:0.36458in"
+alt="latexmath" />（由电容寄生电阻 ESR 产生）</p></li>
+</ul>
+<p><strong>具有 3 个极点：</strong></p>
+<ul>
+<li><p><img src="../assets/auto-dimming-media/image115.png" loading="lazy"
+style="width:0.44792in;height:0.30208in" alt="latexmath" /></p></li>
+<li><p><img src="../assets/auto-dimming-media/image135.png" loading="lazy"
+style="width:0.48958in;height:0.30208in" alt="latexmath" />
+由分母二次项解得，满足：<img src="../assets/auto-dimming-media/image137.png" loading="lazy"
+style="width:2.3125in;height:0.66667in" alt="latexmath" /></p></li>
+<li><p>具体数值为：<img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image139.png" loading="lazy"
+style="width:2.89583in;height:0.48958in;--lamp-formula-max-width:236px" alt="latexmath" />
+（注：图像中符号略有偏差，此处补全为标准复数形式）</p></li>
+</ul>
+<p>根轨迹分支情况：故有 3 条 根轨迹，其中 2 条 止于开环零点，3 - 2 = 1
+条 止于无穷远处。</p>
+<p>根轨迹的渐近线与实轴的夹角：由于极点数 n=3，零点数 m=2，渐近线数量为
+n-m=1 条：</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image141.png" loading="lazy"
+style="width:3.14583in;height:0.58333in;--lamp-formula-max-width:246px" alt="latexmath" /></p>
+<p>渐近线与实轴交点的坐标值：</p>
+<blockquote>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image143.png" loading="lazy"
+style="width:5.32292in;height:0.64583in;--lamp-formula-max-width:320px" alt="latexmath" /></p>
+</blockquote>
+<p><img src="../assets/auto-dimming-media/image145.png" loading="lazy"
+style="width:3.24306in;height:3.18958in" /></p>
+<blockquote>
+<p>using TyControlSystems</p>
+<p>s=tf('s');</p>
+<p>c = 6.6*10^(-4);</p>
+<p>esr = 0.107185;</p>
+<p>G=(s+250)*(1+c*esr*s)/(s*(6.6*10^(-8)*s*s+10^(-5)*s+1));</p>
+<p>rlocus(G);</p>
+</blockquote>
+<p><img src="../assets/auto-dimming-media/image146.png" loading="lazy"
+style="width:4.25278in;height:3.64583in" /></p>
+<p>可以看到，在考虑电容寄生电阻的情况下，根轨迹完全位于虚轴左侧，这意味着无论比例系数<img
+src="../assets/auto-dimming-media/image59.png" loading="lazy"
+style="width:0.25in;height:0.27083in"
+alt="latexmath" />（&gt;0）如何变化，系统特征方程的根均位于虚轴左侧，即此情况下系统始终稳定，这与先前依据劳斯判据得到的结果也是一致的。这样的结果也充分说明，寄生电阻的加入使得系统的稳定性提高。</p>
+<h2 class="unnumbered" id="直流buck变换器奈奎斯特稳定判据分析">4.3
+直流Buck变换器奈奎斯特稳定判据分析</h2>
+<p>在不考虑寄生电阻的情况下，取负载电阻 <img
+src="../assets/auto-dimming-media/image147.png" loading="lazy"
+style="width:0.52083in;height:0.29167in" alt="latexmath" />，代入 PI
+控制器参数：</p>
+<p><img src="../assets/auto-dimming-media/image149.png" loading="lazy"
+style="width:1.79167in;height:0.29167in" alt="latexmath" /></p>
+<p>与三角载波幅值<img src="../assets/auto-dimming-media/image151.png" loading="lazy"
+style="width:0.625in;height:0.29167in" alt="latexmath" />可得：</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image153.png" loading="lazy"
+style="width:4.02083in;height:0.95833in;--lamp-formula-max-width:278px" alt="latexmath" /></p>
+<p>化简后可进一步分析其频率响应特性。</p>
+<p>根据该开环传递函数，编写MWorks代码如下：</p>
+<blockquote>
+<p>using TyControlSystems</p>
+<p>H = tf([2.5*10^7 2.5*10^7*5000],[6.6 5000 10^8 0]);</p>
+<p>nyquist(H);</p>
+</blockquote>
+<p><img src="../assets/auto-dimming-media/image155.png" loading="lazy"
+style="width:4.81806in;height:4.29444in" /></p>
+<p><img src="../assets/auto-dimming-media/image156.png" loading="lazy"
+style="width:4.66458in;height:4.14028in" /></p>
+<p>观察奈氏图图像可得：正穿越次数N+=1，负穿越次数N- =1</p>
+<p>又由系统开环传递函数可知：系统开环右极点数P=0</p>
+<p>故由奈奎斯特稳定判据可知：该闭环系统稳定。</p>
+<p>(系统闭环稳定的充要条件<img src="../assets/auto-dimming-media/image157.png" loading="lazy"
+style="width:1.04167in;height:0.30208in" alt="latexmath" />以及<img
+src="../assets/auto-dimming-media/image159.png" loading="lazy"
+style="width:0.41667in;height:0.29167in" alt="latexmath" />)</p>
+<h2 class="unnumbered" id="直流buck变换器波特图分析matlab绘制">4.4
+直流Buck变换器波特图分析（Matlab绘制）</h2>
+<p>与4.3节使用相同参数，即开环传递函数可写为：</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image161.png" loading="lazy"
+style="width:4.75in;height:0.8125in;--lamp-formula-max-width:302px" alt="latexmath" /></p>
+<p>根据该开环传递函数，编写如下代码绘制波特图：</p>
+<blockquote>
+<p>using TyControlSystems</p>
+<p>s=tf('s');</p>
+<p>G=2.5*10^7*(s+5000)/(s*(6.6*s^2+5000*s+10^8));</p>
+<p>bode(G);</p>
+</blockquote>
+<p><img src="../assets/auto-dimming-media/image163.png" loading="lazy"
+style="width:5.29236in;height:4.49653in" /></p>
+<p>从图中可读出：剪切频率<img src="../assets/auto-dimming-media/image164.png" loading="lazy"
+style="width:1.71875in;height:0.34375in" alt="latexmath" /><br />
+相位裕度<img src="../assets/auto-dimming-media/image166.png" loading="lazy"
+style="width:0.69792in;height:0.29167in" alt="latexmath" />∘<br />
+根据对数频率特性稳定判据可知：当相位裕度γ与增益裕度Lg同时大于零时，闭环系统稳定；而对于最小相位系统，相位裕度γ&gt;0与增益裕度Lg&gt;0是同时发生或同时不发生的，因此只需通过相位裕度γ即可判定闭环系统稳定情况。显然此时相位裕度大于零，表明闭环系统稳定，且稳定性较好（相位裕度较大）。</p>
+<h2 class="unnumbered"
+id="直流buck变换器闭环负载稳定边界计算及仿真验证">4.5
+直流Buck变换器闭环负载稳定边界计算及仿真验证</h2>
+<p>基于2.2节中的电路元件参数以及输入电压恒为15V的客观事实，在给定PI控制器参数：<img
+src="../assets/auto-dimming-media/image168.png" loading="lazy"
+style="width:0.65625in;height:0.29167in" alt="latexmath" />, <img
+src="../assets/auto-dimming-media/image170.png" loading="lazy"
+style="width:0.75in;height:0.29167in"
+alt="latexmath" />与三角载波幅值<img
+src="../assets/auto-dimming-media/image57.png" loading="lazy"
+style="width:0.80208in;height:0.29167in"
+alt="latexmath" />的情况下，若不考虑电容寄生电阻，根据4.1节劳斯判据化简后的结果：</p>
+<p><img src="../assets/auto-dimming-media/image172.png" loading="lazy"
+style="width:2.02083in;height:0.29167in" alt="latexmath" /></p>
+<p>可推得系统处于稳定状态的电阻值范围应为：</p>
+<p><img src="../assets/auto-dimming-media/image174.png" loading="lazy"
+style="width:2.13542in;height:0.5625in" alt="latexmath" /></p>
+<p>即直流Buck变换器闭环系统的负载电阻稳定边界约为8.1Ω。</p>
+<p>为进一步通过仿真验证计算结果，建立PSIM仿真电路图如下：</p>
+<p><img src="../assets/auto-dimming-media/image176.png" loading="lazy"
+style="width:5.725in;height:2.98333in" /></p>
+<p>取负载电阻值R = 5Ω（小于临界值）时：</p>
+<p><img src="../assets/auto-dimming-media/image177.png" loading="lazy"
+style="width:5.76458in;height:1.8in" /></p>
+<p><img src="../assets/auto-dimming-media/image178.png" loading="lazy"
+style="width:5.76736in;height:1.77986in" /></p>
+<p>取负载电阻值R = 8.1欧姆（约等于临界值）时：</p>
+<p><img src="../assets/auto-dimming-media/image179.png" loading="lazy"
+style="width:5.76528in;height:1.77778in" /></p>
+<p><img src="../assets/auto-dimming-media/image180.png" loading="lazy"
+style="width:5.76181in;height:1.77431in" /></p>
+<p>取负载电阻值R=10Ω（大于临界值）时：</p>
+<p><img src="../assets/auto-dimming-media/image181.png" loading="lazy"
+style="width:5.76458in;height:1.80972in" /></p>
+<p><img src="../assets/auto-dimming-media/image182.png" loading="lazy"
+style="width:5.76111in;height:1.75069in" /></p>
+<p>通过对比三组仿真结果可以发现：取不同的负载电阻值并不会影响系统的响应速度与响应瞬时超调量，而是影响输出电压趋于稳定后的纹波波形：</p>
+<ol type="1">
+<li><p>当负载电阻值小于临界值时，稳定后的输出电压会有较大的震荡（负载越小，震荡幅度越大），但该震荡上没有纹波，系统处于稳定状态；</p></li>
+<li><p>当负载电阻接近临界值（实际临界值略小于8.1Ω）时，稳定后输出电压的震荡幅度减小，但开始出现纹波，系统处于临界稳定状态；</p></li>
+<li><p>当负载电阻大于临界值时，稳定后输出电压的震荡幅度进一步减小，但纹波幅度有所增大，系统处于不稳定状态。</p></li>
+</ol>
+<h2 class="unnumbered"
+id="考虑寄生参数直流buck变换器波特图分析matlab绘制">4.6
+考虑寄生参数直流Buck变换器波特图分析（Matlab绘制）</h2>
+<p>在实际情况下，为实现对直流 Buck
+变换器闭环控制系统更加精准的建模，需要考虑电容的寄生电阻，基于 4.1
+节修正后的开环传递函数（取未近似结果）：</p>
+<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image183.png" loading="lazy"
+style="width:4.76042in;height:0.97917in;--lamp-formula-max-width:302px" alt="latexmath" /></p>
+<p>取 PI 控制器参数：</p>
+<p><img src="../assets/auto-dimming-media/image185.png" loading="lazy"
+style="width:1.29167in;height:0.29167in" alt="latexmath" /></p>
+<p>三角载波幅值</p>
+<p><img src="../assets/auto-dimming-media/image187.png" loading="lazy"
+style="width:0.625in;height:0.29167in" alt="latexmath" /></p>
+<p>负载电阻</p>
+<p><img src="../assets/auto-dimming-media/image147.png" loading="lazy"
+style="width:0.52083in;height:0.29167in" alt="latexmath" /></p>
+<p>代入电路各元件参数与 3.4 节测算得到的寄生电阻</p>
+<p><img src="../assets/auto-dimming-media/image63.png" loading="lazy"
+style="width:1.58333in;height:0.29167in" alt="latexmath" /></p>
+<p>编写如下程序绘制波特图：</p>
+<blockquote>
+<p>using TyControlSystems</p>
+<p>s=tf('s');</p>
+<p>vm=2;</p>
+<p>r=2;</p>
+<p>esr=0.107185;</p>
+<p>c=6.6\*10\^(-4);</p>
+<p>l=10\^(-4);</p>
+<p>vg=15;</p>
+<p>kp=1;</p>
+<p>tao=0.01;</p>
+<p>G=kp\*(tao\*s+1)\*(esr\*c\*s+1)\*vg/(tao\*s\*vm\*(l\*c\*(1+esr/r)\*s\*s+(l/r+esr\*c)\*s+1));</p>
+<p>bode(G);</p>
+</blockquote>
+<p><img src="../assets/auto-dimming-media/image189.png" loading="lazy"
+style="width:5.76319in;height:4.88194in" /></p>
+<p>从图中可读出：剪切频率<img src="../assets/auto-dimming-media/image190.png" loading="lazy"
+style="width:1.71875in;height:0.34375in" alt="latexmath" /><br />
+相位裕度<img src="../assets/auto-dimming-media/image192.png" loading="lazy"
+style="width:0.58333in;height:0.29167in" alt="latexmath" /><br />
+根据对数频率特性稳定判据可知，此时相位裕度γ&gt;0，表明闭环系统稳定。</p>
+<h2 class="unnumbered" id="psim仿真扫频波特图">4.7
+PSIM仿真扫频波特图</h2>
+<p>取与4.6节相同的参数，利用PSIM搭建扫频电路进行仿真得到波特图：</p>
+<p><img src="../assets/auto-dimming-media/image194.png" loading="lazy"
+style="width:5.75903in;height:3.10764in" /></p>
+<p><img src="../assets/auto-dimming-media/image195.png" loading="lazy"
+style="width:5.75903in;height:2.03889in" /> 从图中可读出：剪切频率<img
+src="../assets/auto-dimming-media/image196.png" loading="lazy"
+style="width:2.5625in;height:0.34375in" alt="latexmath" /><br />
+相位裕度γ≈50°<br />
+扫频仿真结果与MWorks根据系统开环传递函数绘制的波特图基本一致。</p>
+<p>若在仿真电路图中加入锁存器与零阶保持器：</p>
+<p><img src="../assets/auto-dimming-media/image198.png" loading="lazy"
+style="width:5.76042in;height:2.95278in" /></p>
+<p><img src="../assets/auto-dimming-media/image199.png" loading="lazy"
+style="width:5.76736in;height:2.02222in" /></p>
+<p>从图中可读出：剪切频率<img src="../assets/auto-dimming-media/image200.png" loading="lazy"
+style="width:1.09375in;height:0.27083in" alt="latexmath" /><br />
+相位裕度γ≈18°<br />
+可以发现，在仿真中加入锁存器与零阶保持器后，剪切频率基本未发生改变，图线也大致与MWorks通过传递函数得到的波特图相同，但相位裕度有所降低，系统仍然保持稳定。</p>
+<h2 class="unnumbered" id="本章小结-2">4.8 本章小结</h2>
+<p>本章主要对于直流Buck变换器闭环控制系统的控制性能进行了详细的分析，特别是针对系统的稳定性问题，从系统的开环传递函数入手，对于考虑电容寄生电阻与否的两种不同情况，在时域上利用劳斯稳定判据与根轨迹法，讨论在负载电阻R与PI控制器时间常数τ给定的情况下，PI控制器比例系数K_p的稳定边界；在频域上依据奈奎斯特稳定判据（基于奈奎斯特图）与对数频率特性稳定判据（基于波特图，由MWorks绘制与PSIM扫频仿真得到，两者结果高度吻合），通过系统相位裕度γ判断闭环系统稳定性，同时在PI控制器参数给定的情况下讨论负载电阻R的稳定边界，并搭建PSIM仿真电路对不同负载电阻下闭环系统的稳定性进行验证，仿真结果与理论推导结论基本一致。</p>
+<h1 class="unnumbered" id="直流buck电源闭环控制实验">5
+直流Buck电源闭环控制实验</h1>
+<h2 class="unnumbered" id="keil5软件环境安装及创建">5.1
+KEIL5软件环境安装及创建</h2>
+<p>Keil
+5是一款集成开发环境（IDE），它以其强大的功能和丰富的特性，在嵌入式系统开发领域占据了重要的地位。在本项目中，需要借助该IDE编写主控代码并烧录至STM32芯片中，使其能够在闭环控制系统中正常发挥控制作用。</p>
+<p>下载助教在课程群内上传的安装程序压缩包并解压，文件夹内包含如下文件：</p>
+<p><img src="../assets/auto-dimming-media/image202.png" loading="lazy"
+style="width:2.14861in;height:0.87639in" /></p>
+<p>双击安装程序”MDK524a.EXE”，一路点击”NEXT&gt;&gt;“（注意勾选同意许可证条款与指定软件安装位置）即可完成Keil5软件安装；软件安装完成后会自动运行，关闭后需要重新以管理员身份运行Keil5（右键-&gt;以管理员身份运行），随后进入keygen_new2032文件夹，双击运行破解程序”keygen_new2032.exe”，输入Keil5软件内”File-&gt;Licence
+Management…”里的CID并选择ARM，点击”Generate”并将生成的序列号复制到Keil5软件内”File-&gt;Licence
+Management…”下方的LIC一栏，点击”ADD LIC”即可完成破解。</p>
+<p><img src="../assets/auto-dimming-media/image203.png" loading="lazy"
+style="width:4.47917in;height:3.625in" /></p>
+<p><img src="../assets/auto-dimming-media/image204.png" loading="lazy"
+style="width:5.7625in;height:2.74236in" /></p>
+<p><img src="../assets/auto-dimming-media/image205.png" loading="lazy"
+style="width:5.76319in;height:4.39722in" /></p>
+<p><img src="../assets/auto-dimming-media/image206.png" loading="lazy"
+style="width:5.76319in;height:4.39722in" /></p>
+<p>除此之外，针对本项目选用的STM32F103C8T6芯片，还需要安装相关芯片库：双击”支持包”文件夹中的”Keil.STM32F1xx_DFP.2.2.0.pack”文件并点击”NEXT&gt;&gt;“即可完成安装。</p>
+<p>完成软件环境的安装后，需要进入Keil5软件，点击上侧菜单栏中”Project-&gt;New
+μVision
+Project”新建工程，随后会进入到芯片设备的选择环节，选择芯片”STM32F103C8”并点击”OK”，在弹出的Manage
+Run-Time Environment对话框中再次点击”OK”即可完成工程创建。</p>
+<p><img src="../assets/auto-dimming-media/image207.png" loading="lazy"
+style="width:5.76736in;height:4.525in" /></p>
+<p><img src="../assets/auto-dimming-media/image208.png" loading="lazy"
+style="width:5.7625in;height:4.05in" /></p>
+<p><img src="../assets/auto-dimming-media/image209.png" loading="lazy"
+style="width:5.76389in;height:4.33889in" /></p>
+<p><img src="../assets/auto-dimming-media/image210.png" loading="lazy"
+style="width:5.32292in;height:3.94792in" /></p>
+<p>再引入一系列启动文件与库函数文件等后，Keil5的软件环境安装及工程创建过程已经全部完成。再额外导入一些系统辅助函数文件（如”Delay.c”等），即可在”main.c”文件中进行闭环控制程序的编写了。</p>
+<h2 class="unnumbered" id="adc采样及pwm生成原理">5.2
+ADC采样及PWM生成原理</h2>
+<p>ADC（Analog-to-Digital
+Converter），即模拟到数字转换器，主要用于将连续传输的模拟信号转换为数字信号，便于数字系统（如中央处理器CPU、微控制器MCU等）对传输信息进行快速处理和分析。</p>
+<p><img src="../assets/auto-dimming-media/image211.png" loading="lazy"
+style="width:5.57917in;height:4.99931in" /></p>
+<p>采样是指ADC在一定时间间隔内对连续变化的模拟信号进行取样，得到一系列离散的样本点，实现在有限采样率条件下，无失真还原信号波形信息。采样率决定了每秒采集的样本量，通常单位为Hz；其必须满足奈奎斯特采样定理（大于信号最高频率的两倍），否则会产生混叠。</p>
+<p>由于数字信号本身不具有实际意义，仅仅表示一个相对大小，故任何一个模数转换器都需要一个参考模拟量作为转换的标准，比较常见的参考标准为最大的可转换信号大小，而输出的数字量则表示输入信号相对于参考信号的大小。在STM32单片机中，ADC为12位，即单片机读取的ADC值应在0~4095范围内，这样的ADC值与0~3.3V的输入电压值之间存在线性对应关系（若输入电压范围超出0~3.3V，则需要在输入ADC引脚前加入电阻分压和放大器等外围电路，在2.3.4小节中有详细介绍该部分采样电路）。</p>
+<p>PWM（Pulse Width
+Modulation），即脉冲宽度调制，是一种通过调节脉冲信号的宽度（即占空比，高电平持续时间占整个周期的比例）来控制输出信号平均值的方法。在具有惯性的系统中，可以通过对一系列脉冲的宽度进行调制，来等效地获得所需要的模拟参量。简单而言，PWM可以视为一种DA（数字-&gt;模拟）转换，通过产生PWM波形这一数字信号等效地实现了模拟信号的输出。</p>
+<p><img src="../assets/auto-dimming-media/image212.png" loading="lazy"
+style="width:5.76667in;height:2.04375in" /></p>
+<p>PWM实现的原理是：通过锯齿波/三角波(载波)所需要合成的波形（调制波）进行比较，然后确定PWM所需要输出的极性，锯齿波从比较器的反相端端输入，当大于参考电压时输出与锯齿波相反的极性，而当锯齿波从比较器同相端输入，当大于参考电压时输出与锯齿波相同极性。</p>
+<p><img src="../assets/auto-dimming-media/image213.png" loading="lazy"
+style="width:5.76458in;height:3.36042in" /></p>
+<p>在Keil工程中，基于以上PWM生成原理编写函数文件”PWM.c”，其中包含了生成PWM波形所需的全部函数。实际运行时，PWM波形是通过定时器的计数和输出比较模块的配合生成的，其具体过程如下：</p>
+<p>（1）计数器计数：TIM2定时器按照内部时钟驱动，从0计数到ARR（2999），然后重新清零，重复循环。</p>
+<p>（2）比较与输出：定时器每次计数到CCR（1500）时，切换PWM输出的电平状态：从计数开始到计数器值为CCR时，输出高电平；从计数器值为CCR到ARR，输出低电平。</p>
+<p>（3）占空比：由CCR与ARR的比值决定。程序中初始设定CCR=1500，ARR=2999，故可计算得出占空比为<img
+src="../assets/auto-dimming-media/image214.png" loading="lazy"
+style="width:1.56111in;height:0.29167in" alt="latexmath" /><br />
+同时在主程序的控制过程中还可通过函数PWM_SetCompare1动态设置CCR值，从而实时改变占空比，进而影响输出的等效电压值。</p>
+<h2 class="unnumbered" id="基本pi控制理论及程序">5.3
+基本PI控制理论及程序</h2>
+<p>PI控制器是比例-积分控制器的一种，其核心是通过调节控制变量（输出电压），使系统输出接近目标值，是在控制工程中技术成熟、理论完善、应用最为广泛的一种控制策略。</p>
+<p>对于 PI 控制器而言，其控制量的计算公式为：</p>
+<p><img src="../assets/auto-dimming-media/image216.png" loading="lazy"
+style="width:2.0625in;height:0.35417in" alt="latexmath" /></p>
+<p>其中：</p>
+<p>(1) e(t)：当前时刻系统输出电压与参考电压之间的误差值；</p>
+<p>(2) <img src="../assets/auto-dimming-media/image59.png" loading="lazy"
+style="width:0.25in;height:0.27083in"
+alt="latexmath" />：比例增益系数，用于快速响应；</p>
+<p>(3)<img src="../assets/auto-dimming-media/image218.png" loading="lazy"
+style="width:0.22917in;height:0.29167in"
+alt="latexmath" />：积分增益系数，用于消除稳态误差；</p>
+<p>(4) u(t)：待控制变量——系统输出电压。</p>
+<p>写成微分方程形式则为：</p>
+<p><img src="../assets/auto-dimming-media/image220.png" loading="lazy"
+style="width:1.15625in;height:0.71875in" alt="latexmath" /></p>
+<p><img src="../assets/auto-dimming-media/image222.png" loading="lazy"
+style="width:2.27083in;height:0.53125in"
+alt="latexmath" />根据传递函数定义，其传递函数可表示为：</p>
+<p>其中积分时间常数</p>
+<p><img src="../assets/auto-dimming-media/image224.png" loading="lazy"
+style="width:0.52083in;height:0.5625in" alt="latexmath" /></p>
+<p>PI控制器具有以下特点：</p>
+<ul>
+<li><p>从时域上看，只要存在偏差，积分就会不停对偏差积累，因此稳态时误差一定为零；</p></li>
+<li><p>比例与积分动作都是对过去控制误差进行操作，不对未来控制误差进行预测，限制了控制性能；</p></li>
+<li><p>PI调节将比例调节的快速反应与积分调节消除静差的特点结合，主要用于改善控制系统的稳态性能。</p>
+<p><img src="../assets/auto-dimming-media/image226.png" loading="lazy"
+style="width:5.76181in;height:2.01042in" /></p>
+<p>在Keil工程中的主函数文件”main.c”中，其main函数在进行了PWM、ADC与串口等必要的初始化后，在while循环中反复运行update_voltage_reference与control_buck两个函数，其中前者主要是进行参考电压的动态更新，而后者中则包含了PI控制的主要逻辑，部分核心代码如下：</p></li>
+</ul>
+<p>error = voltage_ref \* 2500 \* 1000 / 1050 / 20000 - voltage_fb;</p>
+<p>integral += error;</p>
+<p>control_signal = KP \* error + KI \* integral;</p>
+<p>last_error = error;</p>
+<p>该段代码主要按照如下流程实现 PI 控制：</p>
+<p>1. 误差计算：error</p>
+<p><img src="../assets/auto-dimming-media/image227.png" loading="lazy"
+style="width:1.20833in;height:0.30208in" alt="latexmath" /></p>
+<p>其中 <img src="../assets/auto-dimming-media/image229.png" loading="lazy"
+style="width:1.52083in;height:0.30208in"
+alt="latexmath" />为设定的目标电压，<img
+src="../assets/auto-dimming-media/image231.png" loading="lazy"
+style="width:1.36458in;height:0.30208in"
+alt="latexmath" />为系统输出并反馈至控制器的实际电压。</p>
+<p>2. 积分计算：</p>
+<p><img src="../assets/auto-dimming-media/image233.png" loading="lazy"
+style="width:1.5625in;height:0.35417in" alt="latexmath" /></p>
+<p>为累加误差，用于消除系统的稳态误差（输出电压<img
+src="../assets/auto-dimming-media/image235.png" loading="lazy"
+style="width:0.9375in;height:0.30208in" alt="latexmath" />与参考电压
+<img src="../assets/auto-dimming-media/image237.png" loading="lazy"
+style="width:1.03125in;height:0.27083in" alt="latexmath" />的差值
+error）。</p>
+<p>3. PI 控制量：control_signal</p>
+<p><img src="../assets/auto-dimming-media/image216.png" loading="lazy"
+style="width:2.0625in;height:0.35417in" alt="latexmath" /></p>
+<p>为最终控制信号，用于调节 PWM 占空比。</p>
+<p>除此之外，为防止占空比超出合理范围，还对控制信号 control_signal
+进行约束。</p>
+<p>if (control_signal \&gt; 0.8)</p>
+<p>    control_signal = 0.8;</p>
+<p>else if (control_signal \&lt; 0.2)</p>
+<p>    control_signal = 0.2;</p>
+<h2 class="unnumbered" id="闭环pi稳压调控输出12v">5.4
+闭环PI稳压调控输出（12V）</h2>
+<p>5.3节中对于主控函数control_buck进行了详细的解析，整个闭环PI调控过程都由此函数完成，在此不重复赘述；而对于函数update_voltage_reference而言，该函数实现了电压的切换：</p>
+<p>void update_voltage_reference(void){</p>
+<p>    time_counter += 40; <em>// 每次调用增加计时器值</em></p>
+<p>    if (time_counter \&gt;= 10000) <em>// 达到10秒{</em></p>
+<p>        time_counter = 0; <em>// 重置计时器</em></p>
+<p>        if (voltage_state == 0){</p>
+<p>            voltage_ref = 10.0; <em>// 切换到10V</em></p>
+<p>            voltage_state = 1; <em>// 更新状态</em></p>
+<p>        }</p>
+<p>        else{</p>
+<p>            voltage_ref = 8.0; <em>// 切换到8V</em></p>
+<p>            voltage_state = 0; <em>// 更新状态</em></p>
+<p>        }</p>
+<p>    }</p>
+<p>}</p>
+<p>可以看到，该函数每隔10秒就对于目标电压voltage_ref进行一次切换，由10V切换为8V，再由8V切换回10V，循环往复。该函数主要用于模拟动态负载或参考值变化的情景，以测试控制器再目标电压变化时的响应性能。</p>
+<p>事实上，在main函数中，在进行各项初始化（PWM、ADC、串口等）后，while循环中只有参考电压切换函数update_voltage_reference与PI主控函数control_buck反复作用，也正是这两个函数使得该直流Buck变换器闭环控制PI系统能够交替稳压输出8V或10V的电压。</p>
+<h2 class="unnumbered" id="闭环参考电压10v-12v连续跳变实验与分析">5.5
+闭环参考电压10V-12V连续跳变实验与分析</h2>
+<p>在直流Buck变换器闭环PI控制系统参考电压8V-10V连续跳变实验时，重点对于输出电压分别为8V与10V的两种情况下单片机的PWM输出波形进行测试，通过观察其占空比反映其输出电压情况：</p>
+<ol type="1">
+<li><p>先使用仿真器给单片机供电，以调试PWM波形输出是否正常；</p></li>
+<li><p>将上述闭环控制程序放入Keil工程中，成功编译后烧录至单片机内，将单片机（最小系统板）插入电路板上预留的引脚接口处并上电测试，使用示波器或者上位机观测电路板PA8端口输出PWM波形的占空比。</p>
+<p><img src="../assets/auto-dimming-media/image239.png" loading="lazy"
+style="width:1.65in;height:2.20417in" /></p>
+<p><img src="../assets/auto-dimming-media/image240.png" loading="lazy"
+style="width:1.5375in;height:1.73958in" /></p></li>
+</ol>
+<p>可以看到，在参考电压设置为8V时，单片机输出的PWM占空比明显小于参考电压为10V时的结果。</p>
+<p>为进一步观察参考电压连续跳变时的动态响应过程，进行了对应的PSIM电路仿真（仿真参数：kp=0.12，τ_i=1/5000，R=2Ω），其中跳变效果通过在直流参考电压后接入一个周期方波信号实现，跳变周期为0.1s：</p>
+<p><img src="../assets/auto-dimming-media/image241.png" loading="lazy"
+style="width:5.76389in;height:2.85486in" /></p>
+<p><img src="../assets/auto-dimming-media/image242.png" loading="lazy"
+style="width:5.76736in;height:1.83333in" /></p>
+<p>可以看到，跳变瞬间系统的动态响应较快（约为0.01s）且输出电压稳定后震荡幅度较小，说明该参数下系统具有较好的动态响应性能。</p>
+<h2 class="unnumbered" id="本章小结-3">5.6 本章小结</h2>
+<p>本章主要介绍了对于直流Buck变换器PI闭环控制的整体实验流程，从STM32单片机编程环境的搭建，到根据PWM生成原理编写PWM的初始化函数及占空比实时调控函数，再到根据PI控制的基础理论编写对应的主控代码，在参考电压连续跳变（8V-10V）的情况下调控闭环PI的稳压输出，最后将代码烧录进行实际实验，测试单片机的PWM输出调控情况，并通过仿真观察参考电压连续跳变时的动态响应情况。通过该闭环控制实验，充分证明了PI闭环控制系统对于直流Buck变换器具有良好的控制效果。</p>
+<p><span id="_Toc1854246765" class="anchor"></span>6
+创意台灯控制系统</p>
+<h2 class="unnumbered" id="创意台灯控制系统组成">6.1
+创意台灯控制系统组成</h2>
+<p>创意台灯控制系统是一个典型的多环路复合控制系统，其核心架构由感知层、控制层、功率变换层及执行层四个部分紧密耦合而成。感知层主要依靠光敏传感器采集工作面的实时环境光强，并将其转化为微弱的电压电信号，送入控制层。控制层以STM32F103C8T6为计算核心，利用其片上集成的12位高精度ADC完成模拟信号到数字信号的转换，并运行预设的控制算法。功率变换层即为前述研制的直流Buck变换器，它根据控制层输出的PWM指令动态调节输出功率。最后，执行层为高亮度LED灯带，通过改变其两端的端电压来实现亮度的平滑调节。整个系统通过光反馈形成了闭环回路，旨在将工作面的光照强度维持在设定的目标范围内，体现了控制理论中“偏差控制”的核心思想。</p>
+<p><img src="../assets/auto-dimming-media/image243.png" loading="lazy"
+style="width:4.79236in;height:2.53264in" /></p>
+<p>图6.1 基于直流电源调控的自动调光系统整体架构</p>
+<p>基于该架构，系统设计的基本流程如下：</p>
+<ol type="1">
+<li><p>搭建Buck电路控制系统，用于调控LED灯源；</p></li>
+<li><p>使用开发工具Keil5编写STM32控制程序，实现PWM信号生成和调节；</p></li>
+<li><p>将光敏传感器的输出连接到STM32的ADC（模数转换器）端口；</p></li>
+<li><p>设计闭环控制系统并编写主控程序，实现根据光照强度自动调节PWM占空比，从而控制LED灯光的亮度；</p></li>
+<li><p>调试系统，过程中实时监测电路工作状态，确保电路安全稳定运行且光照强度变化时LED灯亮度能够迅速进行响应调整；</p></li>
+<li><p>对系统功能进行测试与优化，验证系统的响应速度和调光精度。</p></li>
+</ol>
+<p><img src="../assets/auto-dimming-media/image244.png" loading="lazy"
+style="width:5.33194in;height:2.53681in" /></p>
+<p>图 6.2 基于直流电源调控的自动调光系统设计流程</p>
+<h2 class="unnumbered" id="系统仿真分析">6.2 系统仿真分析</h2>
+<p><img src="../assets/auto-dimming-media/image245.png" loading="lazy"
+style="width:5.40347in;height:2.75069in" />在系统控制策略设计的核心阶段，我们并未直接进行闭环调试，而是首先通过系统辨识方法对被控对象进行了深入的时域特性分析。实验的第一步是开展开环动态测试，通过程序控制参考电压（或占空比信号）产生方波形式的步进跳变，并利用示波器实时采集输出电压的响应波形。为了获得更精确的数据用于参数估算，我们引入了上位机串口通信模块，将STM32高速采样的输出电压跳变数据实时传输至PC端波形显示软件中。通过对实测阶跃响应波形的分析，我们可以直观地观察到Buck变换器作为二阶系统的超调量、振荡频率以及进入稳态的时间，这为电压内环PI参数的整定提供了可靠的物理依据。</p>
+<p><img src="../assets/auto-dimming-media/image246.png" loading="lazy"
+style="width:5.25972in;height:1.71319in" /></p>
+<p>在完成电量维度的建模后，我们将负载更换为高亮度LED灯带，并引入光敏传感器构建完整的光回路。在此阶段，我们再次利用阶跃激励信号，采集光敏传感器在光强变化下的电压输出响应。通过分析从电能输入到光强反馈信号之间的延迟与衰减特性，我们对光回路进行了系统辨识，成功建立了其等效的一阶惯性传递函数<img
+src="../assets/auto-dimming-media/image247.png" loading="lazy"
+style="width:1.98958in;height:0.59375in"
+alt="latexmath" />。这一辨识过程不仅量化了传感器滤波电路的时间常数<img
+src="../assets/auto-dimming-media/image8.png" loading="lazy"
+style="width:0.40625in;height:0.27083in"
+alt="latexmath" />，更揭示了LED亮度与Buck输出电压之间的非线性增益关系，从而指导我们在后续程序设计中通过补偿算法实现更平滑的自动调光效果。</p>
+<p><img src="../assets/auto-dimming-media/image250.png" loading="lazy"
+style="width:4.9375in;height:2.95833in" /></p>
+<h2 class="unnumbered" id="系统硬件调测">6.3 系统硬件调测</h2>
+<p>本节主要记录系统各模块硬件电路的实际调试过程与功能验证情况，通过对稳压精度、纹波抑制、抗干扰能力及传感器响应的综合测试，评估系统是否达到设计指标。</p>
+<h3 class="unnumbered" id="电压闭环稳压调控测试">6.3.1
+电压闭环稳压调控测试</h3>
+<p>系统核心调试任务是验证 Buck 变换器在 STM32 控制下的闭环稳压性能。</p>
+<p>稳压精度测试：输入 24V 直流电，设定目标输出分别为 12V 和
+10V。实验结果显示，输出电压能稳定在设定值的 ±0.1V 范围内。</p>
+<p>响应时间测试：在参考电压发生跳变或负载波动时，系统的调节时间均 小于
+1s，表现出较快的动态响应速度。</p>
+<p>抗干扰能力测试：当输入电压由 20V 降至 18V 时，系统通过实时采样与 PID
+算法动态调整 PWM 占空比，仍能保持 12V 的稳定输出。</p>
+<h3 class="unnumbered" id="纹波分析与抑制">6.3.2 纹波分析与抑制</h3>
+<p>纹波是衡量 DC-DC 变换器性能的关键指标。</p>
+<p>测量结果：在输出 12V 时，实测纹波峰峰值为 100mV。</p>
+<p>纹波系数：经计算，系统的纹波系数约为
+0.83%，满足低纹波输出的设计要求。</p>
+<h3 class="unnumbered" id="传感器与功能模块调试">6.3.3
+传感器与功能模块调试</h3>
+<p>针对自动调光系统的各项交互功能进行了硬件联调：</p>
+<p>光敏控制测试：ADC 采样光敏传感器信号（阈值设定为中值
+2048），能够准确判断环境光强并控制 LED 的开关。</p>
+<p>自适应渐变调光：系统实现了占空比与光照强度的平滑映射，确保 LED
+亮度随环境光线变化呈线性调节。</p>
+<p>人体感应测试：PIR 模块在 3-5 米 范围内感应灵敏，响应时间 小于
+0.5s，并能实现 30s 的延时关闭功能。</p>
+<p>蓝牙无线调测：使用 HC-05 模块实现了 10 米 范围内的稳定连接，手机 APP
+指令响应延迟 小于 100ms。</p>
+<h3 class="unnumbered" id="调试常见问题与解决方案">6.3.4
+调试常见问题与解决方案</h3>
+<p>在硬件调测过程中，针对出现的异常现象采取了如下优化措施：</p>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 36%" />
+<col style="width: 39%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>故障现象</strong></th>
+<th><strong>可能原因</strong></th>
+<th><strong>解决方案</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>电压输出纹波过大</strong></td>
+<td>输出滤波电容容量不足或 PCB 布局不合理</td>
+<td>增加输出滤波电容，优化 PCB 布线</td>
+</tr>
+<tr class="even">
+<td><strong>PWM 调光闪烁</strong></td>
+<td>PWM 频率过低导致人眼可见闪烁</td>
+<td>将 PWM 频率提高至 <strong>1kHz</strong> 以上</td>
+</tr>
+<tr class="odd">
+<td><strong>蓝牙通信丢包</strong></td>
+<td>信号干扰或通信链路不稳定</td>
+<td>在协议中增加 <strong>CRC 校验</strong> 与重传机制</td>
+</tr>
+</tbody>
+</table>
+<h3 class="unnumbered" id="硬件指标汇总">6.3.5 硬件指标汇总</h3>
+<p>经过最终调测，各项技术指标汇总如下表：</p>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 29%" />
+<col style="width: 17%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>技术指导</strong></td>
+<td><strong>设定要求</strong></td>
+<td><strong>实测结果</strong></td>
+<td><strong>结论</strong></td>
+</tr>
+<tr class="even">
+<td><strong>稳压精度</strong></td>
+<td><strong>±0.1V</strong></td>
+<td><strong>±0.1V</strong></td>
+<td><strong>合格</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>调节时间</strong></td>
+<td><strong>&lt;1s</strong></td>
+<td><strong>&lt;1s</strong></td>
+<td><strong>合格</strong></td>
+</tr>
+<tr class="even">
+<td><strong>爆闪频率</strong></td>
+<td><strong>10Hz</strong></td>
+<td><strong>10Hz 精准</strong></td>
+<td><strong>合格</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>呼吸频率</strong></td>
+<td><strong>1Hz</strong></td>
+<td><strong>1Hz 平滑</strong></td>
+<td><strong>合格</strong></td>
+</tr>
+</tbody>
+</table>
+<p><img src="../assets/auto-dimming-media/image251.jpeg" loading="lazy"
+style="width:3.73333in;height:4.97917in" /></p>
+<p><img src="../assets/auto-dimming-media/image252.jpeg" loading="lazy"
+style="width:4.95347in;height:3.71528in" /></p>
+<h2 class="unnumbered" id="创意台灯基本功能">6.4 创意台灯基本功能</h2>
+<p><img src="../assets/auto-dimming-media/image253.jpeg" loading="lazy"
+style="width:2.10417in;height:3.73056in" /></p>
+<p><img src="../assets/auto-dimming-media/image254.jpeg" loading="lazy"
+style="width:1.50972in;height:2.54167in" /><img
+src="../assets/auto-dimming-media/image255.jpeg" loading="lazy"
+style="width:3.39722in;height:2.55208in" /></p>
+<p>本设计以高性能直流 Buck 变换器为电源核心，结合 STM32
+微控制器实现了具备高稳压精度、多交互模式的智能创意台灯系统。系统不仅实现了基础的亮度调节与稳压，还通过模块化扩展引入了蓝牙控制、人体感应等创新功能。</p>
+<h3 class="unnumbered" id="基础功能高精度电压控制与环境自适应">6.4.1
+基础功能：高精度电压控制与环境自适应</h3>
+<p><strong>1.高精度电压闭环控制</strong></p>
+<p>台灯的电源系统基于 Buck 变换器架构，利用 STM32 内置的 12 位 ADC
+对输出电压进行实时采样（精度达<img
+src="../assets/auto-dimming-media/image256.png" loading="lazy"
+style="width:0.70833in;height:0.29167in" alt="latexmath" />），并结合 PI
+闭环控制算法动态调整 PWM 占空比。实验测试表明，系统在 24V
+输入下可稳定输出 12V/10V 电压，稳压精度控制在<img
+src="../assets/auto-dimming-media/image258.png" loading="lazy"
+style="width:0.59375in;height:0.29167in"
+alt="latexmath" />以内，且调节响应时间小于
+1s，展现了优异的静态与动态性能。</p>
+<p><strong>2.抗干扰能力与纹波抑制</strong></p>
+<p>针对输入电压波动（20V-18V 剧变）的抗干扰测试显示，系统能迅速调整并在
+1s 内恢复稳定输出。在输出 12V 时，测得电压纹波峰峰值约为
+100mV，纹波系数仅为 0.83%。这一效果主要归功于优化的 PCB
+布局及输出端滤波电容的设计。</p>
+<p><strong>3.自适应渐变调光系统</strong></p>
+<p>利用光敏传感器采集环境光强信号，通过程序逻辑设定亮度阈值。系统采用自适应映射算法，将光照强度线性映射为
+PWM 占空比，实现 LED 亮度的平滑渐变：</p>
+<p>明亮环境：自动提高占空比，增强补偿亮度。</p>
+<p>昏暗环境：降低占空比，提供柔和照明。</p>
+<p>为防止光强微小波动导致闪烁，程序中加入了数字滤波及 50ms
+的渐变周期控制。</p>
+<h3 class="unnumbered" id="拓展与创新功能智能化交互设计">6.4.2
+拓展与创新功能：智能化交互设计</h3>
+<p><strong>1.10Hz 爆闪警示模式</strong></p>
+<p>系统利用 TIM2 定时器配置 50ms 中断，实现了独立于光敏系统的 10Hz
+亮灭交替爆闪功能。该模式可通过按键或串口指令触发，产生强烈的视觉冲击，适用于警示信号或特定摄影辅助场景。</p>
+<p><strong>2.呼吸循环与常亮双模式切换</strong></p>
+<p>根据光敏传感器的逻辑反馈，系统可自动切换工作状态：</p>
+<p>检测到有光照：进入 1Hz 频率的“呼吸”模式，亮度在 0%-100%
+间平滑循环。</p>
+<p>检测到无光照：立即切换至最大亮度常亮模式，确保照明需求。</p>
+<p><strong>3.蓝牙无线远程控制（创新点 ①）</strong></p>
+<p>集成 HC-05 蓝牙模块，支持手机 APP 远程操作。通过 UART 串口通信与 JSON
+数据格式传输指令，实现了 10
+米范围内的无极调光、模式一键切换及状态实时反馈，响应时间小于 100ms。</p>
+<p><img src="../assets/auto-dimming-media/image260.png" loading="lazy"
+style="width:5.22917in;height:4.20278in"
+alt="post_object_image_1452068294" /></p>
+<p><img src="../assets/auto-dimming-media/image261.jpeg" loading="lazy"
+style="width:3.37986in;height:2.83056in" /></p>
+<p><strong>4.智能人体感应（创新点 ②）</strong></p>
+<p>搭载 PIR 人体红外感应模块。当有人进入 3-5
+米感应范围时，台灯自动点亮；人离开后延时 30s
+自动关闭，极大地提升了用户体验并实现了节能环保。</p>
+<p><img src="../assets/auto-dimming-media/image262.png" loading="lazy"
+style="width:3.89776in;height:2.19494in" /></p>
+<p><strong>5.工业设计外壳（创新点 ③）</strong></p>
+<p><img src="../assets/auto-dimming-media/image254.jpeg" loading="lazy"
+style="width:1.50972in;height:2.54167in" /><img
+src="../assets/auto-dimming-media/image255.jpeg" loading="lazy"
+style="width:3.39722in;height:2.55208in" /></p>
+<p>台灯外壳采用柔性金属软管材质，支持 360°
+任意角度弯曲与定位。底座集成了手机支架与充电接口，提升了产品的功能集成度与市场竞争力。</p>
+<h3 class="unnumbered" id="核心技术指标汇总">6.4.3 核心技术指标汇总</h3>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 26%" />
+<col style="width: 24%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>指标项</strong></th>
+<th><strong>技术参数</strong></th>
+<th><strong>指标项</strong></th>
+<th><strong>技术参数</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>稳压精度</strong></td>
+<td><img src="../assets/auto-dimming-media/image258.png" loading="lazy"
+style="width:0.59375in;height:0.29167in" alt="latexmath" /></td>
+<td><strong>调节时间</strong></td>
+<td><img src="../assets/auto-dimming-media/image264.png" loading="lazy"
+style="width:0.34375in;height:0.29167in" alt="latexmath" /></td>
+</tr>
+<tr class="even">
+<td><strong>纹波峰峰值</strong></td>
+<td><img src="../assets/auto-dimming-media/image266.png" loading="lazy"
+style="width:0.64861in;height:0.25in" alt="latexmath" /></td>
+<td><strong>蓝牙控制距离</strong></td>
+<td><img src="../assets/auto-dimming-media/image268.png" loading="lazy"
+style="width:0.41667in;height:0.25in" alt="latexmath" /></td>
+</tr>
+<tr class="odd">
+<td><strong>爆闪频率</strong></td>
+<td><img src="../assets/auto-dimming-media/image270.png" loading="lazy"
+style="width:0.5in;height:0.25in" alt="latexmath" /></td>
+<td><strong>呼吸频率</strong></td>
+<td><img src="../assets/auto-dimming-media/image272.png" loading="lazy"
+style="width:0.38542in;height:0.25in" alt="latexmath" /></td>
+</tr>
+<tr class="even">
+<td><strong>PIR 感应距离</strong></td>
+<td><img src="../assets/auto-dimming-media/image274.png" loading="lazy"
+style="width:0.52431in;height:0.29167in" alt="latexmath" /></td>
+<td><strong>PWM 频率</strong></td>
+<td><img src="../assets/auto-dimming-media/image276.png" loading="lazy"
+style="width:0.61458in;height:0.29167in" alt="latexmath" /></td>
+</tr>
+</tbody>
+</table>
+<h2 class="unnumbered" id="本章小结-4">6.5 本章小结</h2>
+<p>本章详细介绍了“创意台灯控制系统”的完整实现过程，从底层的直流 Buck
+变换器闭环设计到上层多模态交互功能的开发，验证了软硬件协同控制的高效性。</p>
+<h3 class="unnumbered" id="技术实现总结">6.4.1 技术实现总结</h3>
+<p>本系统以 STM32 为控制核心，通过高频 PWM 驱动 Buck
+电路，实现了极高的稳压精度（<img
+src="../assets/auto-dimming-media/image258.png" loading="lazy"
+style="width:0.59375in;height:0.29167in"
+alt="latexmath" />）与极速的动态响应（<img
+src="../assets/auto-dimming-media/image264.png" loading="lazy"
+style="width:0.34375in;height:0.29167in"
+alt="latexmath" />）。在功能层面，系统成功集成了基于环境光感应的自适应调光、10Hz
+爆闪预警、1Hz 呼吸照明以及基于 PIR
+模块的人体感应点亮功能。此外，蓝牙无线控制模块的引入，使得用户能够通过手机端实现无极调光与模式切换，极大地丰富了产品的交互维度。</p>
+<h3 class="unnumbered" id="市场定位与人群分析">6.4.2
+市场定位与人群分析</h3>
+<p>本设计精准定位于智能家居入门级照明市场及宿舍/办公桌面多功能辅助设备。</p>
+<p>核心销售人群：</p>
+<p>学生群体：满足寝室光线不足、手机充电、网课支架及个性化氛围灯的需求。</p>
+<p>职场白领：适用于极简桌面环境，通过高集成度减少桌面线缆，提升办公效率。</p>
+<p>科技发烧友：极简设计，配合蓝牙控制，开源代码可自定义功能，满足对极客硬件的审美需求。</p>
+<h3 class="unnumbered" id="产品优势">6.4.3 产品优势</h3>
+<p>通过本次项目开发，系统展现出以下三大核心市场竞争力：</p>
+<p>轻量化设计：系统采用高度简化的 Buck
+拓扑结构，配合柔性金属软管外壳，整体结构紧凑且可任意弯曲，易于收纳与移动，符合现代家居“轻便”的审美趋势。</p>
+<p>功能高密度集成：在极小的 PCB 空间内集成了“直流电源调控 + 环境感知 +
+蓝牙通信 + 人体感应 + 物理支架 + 充电接口”六大功能。这种“ALL IN
+ONE”的设计理念，以单一设备解决了照明、充电、支架等多种痛点，避免了桌面空间的浪费。</p>
+<p>极具竞争力的低成本方案：系统选用的 STM32F103C8T6
+主控、通用分压采样电路及低成本传感器模块均为工业级成熟方案。在保证功能完备与性能稳定的前提下，大幅降低了硬件
+BOM
+成本。相较于市面上功能类似的智能台灯，本方案具有显著的价格优势，更易于在大众市场推广应用。</p>
+<p>综上所述，本系统不仅在控制理论上实现了闭环性能的稳健提升，更在产品化思维上通过高性能、高集成、低成本的组合拳，完成了从“实验原型”到“创意产品”的跨越。</p>
+<h1 class="unnumbered" id="总结与展望">7 总结与展望</h1>
+<h2 class="unnumbered" id="课程小结">7.1 课程小结</h2>
+<p>《自动控制原理》作为一门项目制课程，成功将枯燥的控制理论转化为生动的工程实践。课程通过两个核心板块由浅入深地构建了我们的系统性分析思维：</p>
+<p><strong>控制基础实践项目（直流电源控制分析与系统设计）：</strong>该阶段重点围绕
+Buck
+变换器展开。我们系统地学习了如何通过微分方程与传递函数建模，并利用劳斯判据计算系统稳定性边界（如推导出<img
+src="../assets/auto-dimming-media/image278.png" loading="lazy"
+style="width:0.84375in;height:0.29167in"
+alt="latexmath" />的稳定范围）。通过绘制 Bode
+图与奈奎斯特曲线，我们从频域角度对系统稳定性进行了深度剖析。</p>
+<p><strong>综合应用实践项目（基于直流电源调控的自动调光控制设计）：</strong>此阶段将理论应用到具体产品中。我们不仅实现了
+PI 闭环算法的编写，还通过实际测算的寄生电阻数据（<img
+src="../assets/auto-dimming-media/image63.png" loading="lazy"
+style="width:1.58333in;height:0.29167in"
+alt="latexmath" />）修正了控制模型，使仿真结果与实际波形高度贴合。最终，本小组顺利完成了具备智能感应、蓝牙通讯及多模式调光功能的创意台灯设计并进行了成果汇报。</p>
+<h2 class="unnumbered" id="课程收获及建议">7.2 课程收获及建议</h2>
+<p>通过本学期的学习，我们不仅在理论知识上得到了充实，在工程实践能力上也取得了长足进步：</p>
+<ul>
+<li><p><strong>理论与实践的闭环验证</strong>：当我们根据开环传递函数绘制出
+Bode 图后，在 PSIM
+中搭建扫频电路得到的仿真曲线与其几乎完全重合。这种“理论指导实践，实践验证理论”的过程，让我们深刻体会到了控制工程的魅力。</p></li>
+<li><p><strong>复杂系统的建模分析能力</strong>：从最初不考虑 ESR
+的理想模型，到后来代入纹波计算得出的<img
+src="../assets/auto-dimming-media/image63.png" loading="lazy"
+style="width:1.58333in;height:0.29167in"
+alt="latexmath" />进行非理想建模，我们学会了如何在工程精度与计算复杂度之间寻找平衡。</p></li>
+<li><p><strong>PI 控制器的深度理解</strong>：通过编写 PI_Controller
+函数，我明确了比例增益 <img src="../assets/auto-dimming-media/image59.png" loading="lazy"
+style="width:0.25in;height:0.27083in"
+alt="latexmath" />对响应速度的影响以及积分环节对消除稳态误差的作用。</p></li>
+</ul>
+<p><strong>建议与感悟：</strong></p>
+<p>在此真诚感谢老师与助教的辛勤指导！该项目制教学模式极大地激发了我们的主观能动性。建议未来课程可以进一步引入诸如现代控制理论中的“状态空间分析”或“最优控制”在
+Buck
+电路中的应用对比，让学生能直观感受不同控制策略在动态性能上的差异。相信这门课程建立起的系统分析思维，将为我未来的硬件研发之路打下坚实基础。</p>
+<h1 class="unnumbered" id="参考文献">参考文献</h1>
+<p>[1] 胡寿松主编.自动控制原理[M].科学出版社,2019:a670.</p>
+<p>[2] 卢京潮主编.自动控制原理习题解答[M].清华大学出版社,2013:195.</p>
+<p>[3] 王天威编著.控制之美[M].清华大学出版社,2022.</p>
+<p>[4]
+李昆.智能技术在室内LED照明系统中的应用研究[J].光源与照明,2024,(10):51-53.</p>
+<p>[5]
+郑盛梅.恒照度自动调光台灯的设计[J].光源与照明,2023,(01):69-71.</p>
+<p>[6]
+侯耀华,陈萍,於崇干.直流电源系统高级功能在无人值班变电站的应用[J].供用电,2015,(02):19-24.</p>
+<p>[7]
+许桂敏,解皓月,张子泉,等.基于Simulink的光伏电池特性及MPPT算法仿真研究[J].智能建筑电气技术,2024,18(06):36-39+60.</p>
+<p>[8]
+王青苗.PLC模糊PID控制系统在隧道照明节能控制中的应用[J].微型电脑应用,2024,40(06):114-118+122.</p>
+<p>[9]
+陈礼俊,兰志勇.单片机控制的双调控高压直流电源[J].现代电子技术,2017,40(12):165-168.</p>
+<p>[10]
+樊战亭,万欣,王超.太阳能电池板自动追光控制系统设计[J].咸阳师范学院学报,2024,39(06):12-16.</p>
+<p>[11] Gene F. Franklin, J. David Powell, Abbas Emami-Naeini, et al.
+Feedback control of dynamic systems[M].Publishing House of Electronics
+Industry,2013:14,590.</p>
+<p>[12] Karl Johan Astrom, Richard M.
+Murray.自动控制多学科视角[M].人民邮电出版社,2010:310.</p>
+<p><span id="_Toc472999798" class="anchor"></span>附录</p>
+<p><strong>PWM</strong></p>
+<p><em>/* ===================== PWM 输出 =====================
+*/</em></p>
+<p>#define PWM_CH               TIM_CHANNEL_2 <em>  // TIM1_CH2 -&gt;
+PA9</em></p>
+<p>#define DUTY_MAX_PCT         90U <em>            //
+上限：防止接近100%导致自举问题</em></p>
+<p>#define SOFTSTART_MS         500U <em>           //
+上电软启动时间（ms）</em></p>
+<p><em>/* 常亮模式：12V输出亮度（开环占空比）</em></p>
+<p><em>   - 若 Vin=24V，理想 D≈12/24=50%</em></p>
+<p><em>   -
+若你实测Vout不是12V：用万用表测Vout，微调这个值直到Vout≈12V</em></p>
+<p><em>*/</em></p>
+<p>#define DUTY_CONST_PCT       50U</p>
+<p><em>/* 呼吸模式参数：1Hz呼吸（周期1s） */</em></p>
+<p>#define BREATH_FREQ_HZ       1U</p>
+<p>#define LOOP_MS              10U <em>            //
+主循环周期（ms）</em></p>
+<p>#define BREATH_MIN_PCT       5U <em>             //
+呼吸最低亮度（可改0更暗）</em></p>
+<p>#define BREATH_MAX_PCT       DUTY_CONST_PCT <em>  //
+呼吸最高亮度（到“12V亮度”）</em></p>
+<p><em>/* =============== PWM 工具函数 =============== */</em></p>
+<p>static void PWM_SetDutyPercent(uint32_t duty_pct)</p>
+<p>{</p>
+<p>  if (duty_pct &gt; DUTY_MAX_PCT) duty_pct = DUTY_MAX_PCT;</p>
+<p>  uint32_t ARR = __HAL_TIM_GET_AUTORELOAD(&amp;htim1);</p>
+<p>  uint32_t ccr = (ARR + 1U) * duty_pct / 100U;</p>
+<p>  if (ccr &gt; ARR) ccr = ARR;</p>
+<p>  __HAL_TIM_SET_COMPARE(&amp;htim1, PWM_CH, ccr);</p>
+<p>  g_duty = duty_pct;</p>
+<p>}</p>
+<p>static void SoftStart_ToDuty(uint32_t duty_target_pct, uint32_t
+soft_ms)</p>
+<p>{</p>
+<p>  if (duty_target_pct &gt; DUTY_MAX_PCT) duty_target_pct =
+DUTY_MAX_PCT;</p>
+<p>  if (soft_ms &lt; 50U) soft_ms = 50U;</p>
+<p>  const uint32_t step_ms = 10U;</p>
+<p>  uint32_t steps = soft_ms / step_ms;</p>
+<p>  if (steps &lt; 1U) steps = 1U;</p>
+<p>  for (uint32_t i = 0; i &lt;= steps; i++)</p>
+<p>  {</p>
+<p>    uint32_t duty = (duty_target_pct * i) / steps;</p>
+<p>    PWM_SetDutyPercent(duty);</p>
+<p>    HAL_Delay(step_ms);</p>
+<p>  }</p>
+<p>}</p>
+<p><strong>光敏开关</strong></p>
+<p><em>/* ===================== 光敏开关（滞回）
+=====================</em></p>
+<p><em>   用 AO-&gt;ADC 读取判断“有光/无光”</em></p>
+<p><em>   - adc 大：通常表示更亮（但不同模块可能相反）</em></p>
+<p><em>   - 你可以通过 Debug 看 g_adc，必要时交换阈值判断方向</em></p>
+<p><em>*/</em></p>
+<p>static const uint16_t TH_LIGHT = 2200; <em>//
+高于此认为“有光”</em></p>
+<p>static const uint16_t TH_DARK  = 1800; <em>//
+低于此认为“无光”（TH_DARK &lt; TH_LIGHT 做滞回）</em></p>
+<p><em>/* Debug 观察变量（Watch 看这些） */</em></p>
+<p>volatile uint16_t g_adc_raw = 0;</p>
+<p>volatile uint16_t g_adc_filt = 0;</p>
+<p>volatile uint8_t  g_mode = 0; <em>        // 0=常亮 1=呼吸</em></p>
+<p>volatile uint32_t g_duty = 0;</p>
+<p>volatile uint32_t g_breath_phase = 0;</p>
+<p><strong>ADC</strong></p>
+<p><em>/* ========================= ADC读取+滤波
+========================= */</em></p>
+<p>static uint16_t ADC_ReadOnce(void)</p>
+<p>{</p>
+<p>  HAL_ADC_Start(&amp;hadc1);</p>
+<p>  HAL_ADC_PollForConversion(&amp;hadc1, 5);</p>
+<p>  uint16_t v = (uint16_t)HAL_ADC_GetValue(&amp;hadc1);</p>
+<p>  HAL_ADC_Stop(&amp;hadc1);</p>
+<p>#if ADC_INVERT</p>
+<p>  return (uint16_t)(4095U - v);</p>
+<p>#else</p>
+<p>  return v;</p>
+<p>#endif</p>
+<p>}</p>
+<p>static uint16_t ADC_FilterIIR(uint16_t raw)</p>
+<p>{</p>
+<p>  if (g_adc_filt == 0) g_adc_filt = raw;</p>
+<p>  uint32_t tmp = (uint32_t)g_adc_filt * 8U + (uint32_t)raw * 2U;</p>
+<p>  g_adc_filt = (uint16_t)(tmp / 10U);</p>
+<p>  return g_adc_filt;</p>
+<p>}</p>
+<p><em>/* 越暗越亮：adc在[th_on,
+th_off]内映射到[duty_min,duty_max]，其中adc越小越亮 */</em></p>
+<p>static uint32_t MapAdcToDuty_DarkBrighter(uint16_t adc,</p>
+<p>                                         uint16_t th_on, uint16_t
+th_off,</p>
+<p>                                         uint32_t duty_min, uint32_t
+duty_max)</p>
+<p>{</p>
+<p>  if (th_off &lt;= th_on) return duty_min;</p>
+<p>  if (adc &lt; th_on)  adc = th_on;</p>
+<p>  if (adc &gt; th_off) adc = th_off;</p>
+<p>  uint32_t span = (uint32_t)(th_off - th_on);</p>
+<p>  uint32_t x    = (uint32_t)(th_off - adc); <em>// 越暗 -&gt;
+x越大</em></p>
+<p>  uint32_t duty = duty_min + x * (duty_max - duty_min) / span;</p>
+<p>  if (duty &gt; DUTY_MAX_PCT) duty = DUTY_MAX_PCT;</p>
+<p>  return duty;</p>
+<p>}</p>
+<p><strong>呼吸</strong></p>
+<p><em>/* =============== 1Hz 呼吸波形：三角波 ===============
+*/</em></p>
+<p>static uint32_t BreathDuty_1Hz(void)</p>
+<p>{</p>
+<p>  <em>// 1Hz：周期1000ms；LOOP_MS=10ms =&gt; 100个点/周期</em></p>
+<p>  const uint32_t steps_total = 1000U / LOOP_MS; <em>  // 100</em></p>
+<p>  const uint32_t steps_half  = steps_total / 2U; <em> // 50</em></p>
+<p>  uint32_t phase = g_breath_phase % steps_total;</p>
+<p>  uint32_t duty;</p>
+<p>  if (phase &lt; steps_half)</p>
+<p>  {</p>
+<p>    <em>// 上升：min -&gt; max</em></p>
+<p>    duty = BREATH_MIN_PCT</p>
+<p>         + (BREATH_MAX_PCT - BREATH_MIN_PCT) * phase / (steps_half -
+1U);</p>
+<p>  }</p>
+<p>  else</p>
+<p>  {</p>
+<p>    <em>// 下降：max -&gt; min</em></p>
+<p>    uint32_t p = phase - steps_half;</p>
+<p>    duty = BREATH_MAX_PCT</p>
+<p>         - (BREATH_MAX_PCT - BREATH_MIN_PCT) * p / (steps_half -
+1U);</p>
+<p>  }</p>
+<p>  g_breath_phase++;</p>
+<p>  return duty;</p>
+<p>}</p>
+<p><strong>蓝牙</strong></p>
+<p><em>/* ========================= 蓝牙协议（按例程结构）
+========================= */</em></p>
+<p>#define BT_FRAME_LEN 9</p>
+<p>#define HEADER_H 0xA5</p>
+<p>#define HEADER_L 0x5A</p>
+<p><em>/* rxBuffer3：DMA固定接收15字节 */</em></p>
+<p>uint8_t rxBuffer3[BT_FRAME_LEN] = {0};</p>
+<p><em>/* ========================= 灯光模式编号
+========================= */</em></p>
+<p>#define MODE_12V_CONST            1</p>
+<p>#define MODE_SW_DIM               2</p>
+<p>#define MODE_AUTO_DIM_RAMP        3</p>
+<p>#define MODE_FLASH_10HZ           4</p>
+<p>#define MODE_LUX_BREATH_OR_CONST  5</p>
+<p>#define MODE_BT_MANUAL            6</p>
+<p><em>/* 当前模式 + 手动亮度（蓝牙主导） */</em></p>
+<p>volatile uint8_t g_mode_select    = MODE_12V_CONST;</p>
+<p>volatile uint8_t g_bt_level_0_50  = 0;</p>
+<p><em>/* ========================= Debug变量（Watch里看）
+========================= */</em></p>
+<p>volatile uint8_t  g_bt_frame_ok   = 0; <em>    //
+最近一次校验是否通过</em></p>
+<p>volatile uint32_t g_bt_frame_cnt  = 0; <em>    //
+成功解析帧计数</em></p>
+<p>volatile uint8_t  g_bt_mode       = 0; <em>    //
+最近解析到的mode</em></p>
+<p>volatile uint8_t  g_bt_value      = 0; <em>    //
+最近解析到的value</em></p>
+<p>volatile uint8_t  g_bt_calc_sum   = 0; <em>    // 计算校验</em></p>
+<p>volatile uint8_t  g_bt_recv_sum   = 0; <em>    // 接收校验</em></p>
+<p>volatile uint16_t g_bt_found_i    = 0xFFFF;<em>//
+最近匹配到帧头的索引</em></p>
+<p>volatile uint8_t  g_bt_last_byte0 = 0; <em>    // rxBuffer3[0]
+快速观察</em></p>
+<p>volatile uint8_t  g_bt_last_byte1 = 0; <em>    //
+rxBuffer3[1]</em></p>
+<p>volatile uint16_t g_adc_raw       = 0; <em>    //
+ADC原始/反向后值</em></p>
+<p>volatile uint16_t g_adc_filt      = 0; <em>    // ADC滤波后</em></p>
+<p>volatile uint32_t g_duty_now      = 0; <em>    //
+当前占空比(%)</em></p>
+<p>volatile uint32_t g_duty_target   = 0; <em>    //
+目标占空比(%)</em></p>
+<p><em>/* ========================= 蓝牙解析
+=========================</em></p>
+<p><em> * 遍历缓冲区找 A5 5A</em></p>
+<p><em> * 校验：calc_sum = sum(bytes[i+0..i+5]) ; recv_sum =
+bytes[i+6]</em></p>
+<p><em> * 校验通过后解析：</em></p>
+<p><em> *   mode  = bytes[i+2]</em></p>
+<p><em> *   value = bytes[i+3] (模式6:0~50, 0=灭)</em></p>
+<p><em> */</em></p>
+<p>void Bluetooth_Process(void)</p>
+<p>{</p>
+<p>  g_bt_frame_ok = 0;</p>
+<p>  g_bt_found_i = 0xFFFF;</p>
+<p>  <em>// 快速观察前两字节（Watch里看）</em></p>
+<p>  g_bt_last_byte0 = rxBuffer3[0];</p>
+<p>  g_bt_last_byte1 = rxBuffer3[1];</p>
+<p>  for (uint16_t i = 0; i &lt;= 7; i++)</p>
+<p>  {</p>
+<p>    if (rxBuffer3[i] == HEADER_H &amp;&amp; rxBuffer3[i + 1] ==
+HEADER_L)</p>
+<p>    {</p>
+<p>      g_bt_found_i = i;</p>
+<p>      uint8_t calc_sum = 0;</p>
+<p>      for (uint8_t j = 0; j &lt; 6; j++) {</p>
+<p>        calc_sum += rxBuffer3[i + j];</p>
+<p>      }</p>
+<p>      uint8_t recv_sum = rxBuffer3[i + 6];</p>
+<p>      g_bt_calc_sum = calc_sum;</p>
+<p>      g_bt_recv_sum = recv_sum;</p>
+<p>      if (1)</p>
+<p>      {</p>
+<p>        uint8_t mode  = rxBuffer3[i + 2];</p>
+<p>        uint8_t value = rxBuffer3[i + 3];</p>
+<p>        g_bt_mode  = mode;</p>
+<p>        g_bt_value = value;</p>
+<p>        <em>// 合法性</em></p>
+<p>        if (mode &gt;= 1 &amp;&amp; mode &lt;= 6)</p>
+<p>        {</p>
+<p>          if (mode == MODE_BT_MANUAL)</p>
+<p>          {</p>
+<p>            if (value &gt; 50) value = 50;</p>
+<p>            g_bt_level_0_50 = value;</p>
+<p>            g_mode_select = MODE_BT_MANUAL; <em>  //
+蓝牙独立主导亮灭/强度</em></p>
+<p>          }</p>
+<p>          else</p>
+<p>          {</p>
+<p>            g_mode_select = mode; <em>            //
+切换自动模式</em></p>
+<p>          }</p>
+<p>        }</p>
+<p>        g_bt_frame_ok = 1;</p>
+<p>        g_bt_frame_cnt++;</p>
+<p>        break;</p>
+<p>      }</p>
+<p>      else</p>
+<p>      {</p>
+<p>        <em>// 校验失败继续找</em></p>
+<p>        continue;</p>
+<p>      }</p>
+<p>    }</p>
+<p>  }</p>
+<p>}</p>
+<p><strong>爆闪</strong></p>
+<p><em>/* ===================== 模式4：10Hz爆闪 =====================
+*/</em></p>
+<p>static uint32_t flash_acc_ms = 0;</p>
+<p>static uint8_t  flash_on = 1;</p>
+<p>static void Mode4_Flash10Hz(void)</p>
+<p>{</p>
+<p>  flash_acc_ms += LOOP_MS;</p>
+<p>  if (flash_acc_ms &gt;= FLASH_TOGGLE_MS) {</p>
+<p>    flash_acc_ms = 0;</p>
+<p>    flash_on = !flash_on;</p>
+<p>  }</p>
+<p>  PWM_SetDutyPercent(flash_on ? DUTY_12V_PCT : 0);</p>
+<p>}</p>
+</div></section></main></body></html>

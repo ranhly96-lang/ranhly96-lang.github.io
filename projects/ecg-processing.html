@@ -1,0 +1,1818 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="心电信号采集与数字处理系统"><title>心电信号采集与数字处理系统 · 林芝叶</title><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/report.css"><style>.ecg-report-wrap{margin-top:2.8rem;padding-top:1.7rem;border-top:2px solid #dce7e8}.ecg-report-wrap .report-note{color:#506267}.ecg-report-pages{overflow-x:auto;background:#f1f3f4;padding:18px 0}.ecg-source-page{position:relative;width:918px;height:1188px;margin:0 auto 22px;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.12)}.ecg-source-page>div{position:relative!important;width:918px!important;height:1188px!important}.ecg-source-page>div>img{display:block;position:absolute;inset:0;width:918px;height:1188px}.ecg-source-page p{position:absolute;margin:0;white-space:nowrap}.ecg-source-page a{color:inherit;text-decoration:none}.ecg-report-video{display:block;max-width:100%;width:720px;margin:18px 0}.ecg-report-download{color:var(--link);font-weight:700}.ecg-lang-note{border-left:4px solid var(--link);padding:10px 14px;background:#f7fbfb;color:#506267;margin:15px 0}@media(max-width:950px){.ecg-report-pages{overflow-x:auto}.ecg-source-page{margin-left:0;margin-right:0}}</style><link rel="stylesheet" href="../assets/ecg-report-translation.css"><script defer src="https://cdn.jsdelivr.net/npm/mathjax/es5/tex-mml-chtml.js"></script><script defer src="../assets/ecg-report-translation.js"></script></head><body><header class="topbar report-topbar"><a class="brand" href="../index.html">林芝叶</a><nav class="nav"><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a></nav><nav class="report-language" aria-label="Language"><a href="ecg-processing-en.html" >EN</a><a href="ecg-processing-ja.html" >日本語</a><a href="ecg-processing.html" class="active">中文</a></nav></header><div class="report-shell"><aside class="report-sidebar" aria-label="Report contents"><p class="report-kicker">ECG REPORT · SOURCE PAGES 2–42</p><a class="report-home-link" href="../index.html#projects">← 返回项目列表</a><details open><summary>报告目录</summary><ul><li class="toc-depth-0"><a href="#ecg-page-3">摘要</a></li><li class="toc-depth-0"><a href="#ecg-page-4">1 心电信号分析与处理</a></li><li class="toc-depth-1"><a href="#ecg-page-4">1.1 需求分析</a></li><li class="toc-depth-2"><a href="#ecg-page-4">1.1.1 项目背景与意义</a></li><li class="toc-depth-2"><a href="#ecg-page-4">1.1.2 主要任务与技术指标</a></li><li class="toc-depth-1"><a href="#ecg-page-5">1.2 总体方案设计</a></li><li class="toc-depth-1"><a href="#ecg-page-6">1.3 模块设计与验证</a></li><li class="toc-depth-2"><a href="#ecg-page-6">1.3.1 原始心电信号频谱分析</a></li><li class="toc-depth-2"><a href="#ecg-page-8">1.3.2 数字直流陷波器设计与实现</a></li><li class="toc-depth-2"><a href="#ecg-page-12">1.3.3 FIR 数字低通滤波器设计与实现</a></li><li class="toc-depth-2"><a href="#ecg-page-14">1.3.4 滤波信号动态范围调整</a></li><li class="toc-depth-2"><a href="#ecg-page-15">1.3.5 心率估算</a></li><li class="toc-depth-1"><a href="#ecg-page-16">1.4 联合调试与总体测试</a></li><li class="toc-depth-2"><a href="#ecg-page-16">1.4.1 各滤波阶段效果与频谱比较</a></li><li class="toc-depth-2"><a href="#ecg-page-19">1.4.2 系统总体性能评估</a></li><li class="toc-depth-0"><a href="#ecg-page-22">2 基于 ADS1292 与单片机的心电信号采集与处理系统实现</a></li><li class="toc-depth-1"><a href="#ecg-page-22">2.1 需求分析</a></li><li class="toc-depth-2"><a href="#ecg-page-22">2.1.1 功能需求</a></li><li class="toc-depth-2"><a href="#ecg-page-22">2.1.2 技术指标与性能需求</a></li><li class="toc-depth-1"><a href="#ecg-page-23">2.2 总体方案设计</a></li><li class="toc-depth-2"><a href="#ecg-page-23">2.2.1 硬件系统构成</a></li><li class="toc-depth-2"><a href="#ecg-page-24">2.2.2 软件系统架构</a></li><li class="toc-depth-2"><a href="#ecg-page-25">2.2.3 系统数据流</a></li><li class="toc-depth-1"><a href="#ecg-page-25">2.3 模块设计与验证</a></li><li class="toc-depth-2"><a href="#ecg-page-25">2.3.1 ADS1292 心电信号采集与 PC 传输模块</a></li><li class="toc-depth-2"><a href="#ecg-page-26">2.3.2 PC 端信号分析模块</a></li><li class="toc-depth-2"><a href="#ecg-page-28">2.3.3 PC 端信号降噪与心率提取模块</a></li><li class="toc-depth-2"><a href="#ecg-page-29">2.3.4 单片机端信号降噪与心率提取模块</a></li><li class="toc-depth-2"><a href="#ecg-page-28">2.3.5 TFT 屏幕显示模块</a></li><li class="toc-depth-2"><a href="#ecg-page-30">2.3.6 其他功能探索模块</a></li><li class="toc-depth-0"><a href="#ecg-page-31">3 成果展示</a></li><li class="toc-depth-1"><a href="#ecg-page-30">3.1 模拟仪输出的心电信号</a></li><li class="toc-depth-1"><a href="#ecg-page-32">3.2 人体心电信号检测</a></li><li class="toc-depth-1"><a href="#ecg-page-33">3.3 总结与心得</a></li><li class="toc-depth-0"><a href="#ecg-page-35">附录</a></li></ul></details><a class="report-download-side" href="../assets/reports/ecg-signal-processing-report.pdf" target="_blank" rel="noreferrer">下载原始 PDF</a></aside><main class="project-page report-full"><p class="eyebrow">SELECTED PROJECT · 2026</p><h1>心电信号采集与数字处理系统</h1><p class="lead">从模拟前端到数据采集、频域分析、数字滤波和特征分析的完整信号链实践。</p><h2>项目概述</h2><p>系统围绕 ADS1292 与 STM32 展开，涉及 SPI/DRDY 数据读取、心电波形显示、MATLAB 频域分析、FIR/IIR 滤波设计以及 R 峰与心率相关分析。</p><h2>项目资源</h2><p><a class="repo-button" href="https://github.com/ranhly96-lang/stm32-ecg-signal-processing" target="_blank" rel="noreferrer">查看 GitHub 源代码 ↗</a></p><p>项目演示视频与原始报告如下。</p><video class="ecg-report-video" controls preload="metadata" src="../assets/project-media/ecg-signal-processing-demo.mp4"></video><p class="note">演示视频：心电信号采集与处理系统实验过程。</p><p><a class="ecg-report-download" href="../assets/reports/ecg-signal-processing-report.pdf" target="_blank" rel="noreferrer">下载原始 PDF</a></p><section class="ecg-report-wrap"><h2>报告正文</h2><p class="ecg-lang-note">以下内容按原 PDF 第 2–42 页顺序保留，第一页封面未转换。图像使用原 PDF 页面渲染结果，以保留原始公式、表格、代码和图题。</p><div class="ecg-report-pages"><section class="ecg-source-page" aria-label="Source PDF page 2" id="ecg-page-2">
+<div id="page2-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg002.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:455px;white-space:nowrap" class="ft01">1</p>
+<p style="position:absolute;top:130px;left:108px;white-space:nowrap" class="ft02">目录</p>
+<p style="position:absolute;top:166px;left:108px;white-space:nowrap" class="ft03">摘要</p>
+<p style="position:absolute;top:163px;left:143px;white-space:nowrap" class="ft04">................................................................................................................................................. 2</p>
+<p style="position:absolute;top:191px;left:108px;white-space:nowrap" class="ft05">1</p>
+<p style="position:absolute;top:191px;left:125px;white-space:nowrap" class="ft03">心电信号分析与处理</p>
+<p style="position:absolute;top:188px;left:275px;white-space:nowrap" class="ft04">.................................................................................................................... 3</p>
+<p style="position:absolute;top:217px;left:141px;white-space:nowrap" class="ft05">1.1</p>
+<p style="position:absolute;top:217px;left:174px;white-space:nowrap" class="ft03">需求分析</p>
+<p style="position:absolute;top:214px;left:242px;white-space:nowrap" class="ft04">........................................................................................................................... 3</p>
+<p style="position:absolute;top:242px;left:174px;white-space:nowrap" class="ft05">1.1.1</p>
+<p style="position:absolute;top:242px;left:224px;white-space:nowrap" class="ft03">项目背景与意义</p>
+<p style="position:absolute;top:239px;left:342px;white-space:nowrap" class="ft04">..................................................................................................... 3</p>
+<p style="position:absolute;top:268px;left:174px;white-space:nowrap" class="ft05">1.1.2</p>
+<p style="position:absolute;top:268px;left:224px;white-space:nowrap" class="ft03">主要任务与技术指标</p>
+<p style="position:absolute;top:265px;left:374px;white-space:nowrap" class="ft04">.............................................................................................. 3</p>
+<p style="position:absolute;top:290px;left:141px;white-space:nowrap" class="ft04">1.2</p>
+<p style="position:absolute;top:293px;left:168px;white-space:nowrap" class="ft03">总体方案设计</p>
+<p style="position:absolute;top:290px;left:270px;white-space:nowrap" class="ft04">..................................................................................................................... 3</p>
+<p style="position:absolute;top:316px;left:141px;white-space:nowrap" class="ft04">1.3</p>
+<p style="position:absolute;top:319px;left:168px;white-space:nowrap" class="ft03">模块设计与验证</p>
+<p style="position:absolute;top:316px;left:286px;white-space:nowrap" class="ft04">..................................................................................................................4</p>
+<p style="position:absolute;top:341px;left:174px;white-space:nowrap" class="ft04">1.3.1</p>
+<p style="position:absolute;top:344px;left:215px;white-space:nowrap" class="ft03">原始心电信号频谱分析</p>
+<p style="position:absolute;top:341px;left:383px;white-space:nowrap" class="ft04">............................................................................................ 5</p>
+<p style="position:absolute;top:367px;left:174px;white-space:nowrap" class="ft04">1.3.2</p>
+<p style="position:absolute;top:370px;left:215px;white-space:nowrap" class="ft03">数字直流陷波器设计与实现</p>
+<p style="position:absolute;top:367px;left:415px;white-space:nowrap" class="ft04">.....................................................................................6</p>
+<p style="position:absolute;top:392px;left:174px;white-space:nowrap" class="ft04">1.3.3 FIR</p>
+<p style="position:absolute;top:395px;left:246px;white-space:nowrap" class="ft03">数字低通滤波器设计与实现</p>
+<p style="position:absolute;top:392px;left:446px;white-space:nowrap" class="ft04">............................................................................ 10</p>
+<p style="position:absolute;top:418px;left:174px;white-space:nowrap" class="ft04">1.3.4</p>
+<p style="position:absolute;top:421px;left:215px;white-space:nowrap" class="ft03">滤波信号动态范围调整</p>
+<p style="position:absolute;top:418px;left:383px;white-space:nowrap" class="ft04">.......................................................................................... 12</p>
+<p style="position:absolute;top:443px;left:174px;white-space:nowrap" class="ft04">1.3.5</p>
+<p style="position:absolute;top:446px;left:215px;white-space:nowrap" class="ft03">心率估算</p>
+<p style="position:absolute;top:443px;left:284px;white-space:nowrap" class="ft04">................................................................................................................ 13</p>
+<p style="position:absolute;top:469px;left:141px;white-space:nowrap" class="ft04">1.4</p>
+<p style="position:absolute;top:472px;left:168px;white-space:nowrap" class="ft03">联合调试与总体测试</p>
+<p style="position:absolute;top:469px;left:319px;white-space:nowrap" class="ft04">........................................................................................................ 15</p>
+<p style="position:absolute;top:494px;left:174px;white-space:nowrap" class="ft04">1.4.1</p>
+<p style="position:absolute;top:497px;left:215px;white-space:nowrap" class="ft03">各滤波阶段效果与频谱比较</p>
+<p style="position:absolute;top:494px;left:415px;white-space:nowrap" class="ft04">...................................................................................15</p>
+<p style="position:absolute;top:520px;left:174px;white-space:nowrap" class="ft04">1.4.2</p>
+<p style="position:absolute;top:523px;left:215px;white-space:nowrap" class="ft03">系统总体性能评估</p>
+<p style="position:absolute;top:520px;left:350px;white-space:nowrap" class="ft04">..................................................................................................18</p>
+<p style="position:absolute;top:545px;left:108px;white-space:nowrap" class="ft04">2</p>
+<p style="position:absolute;top:548px;left:122px;white-space:nowrap" class="ft03">基于</p>
+<p style="position:absolute;top:545px;left:159px;white-space:nowrap" class="ft04">ADS1292</p>
+<p style="position:absolute;top:548px;left:233px;white-space:nowrap" class="ft03">与单片机的心电信号采集与处理系统实现</p>
+<p style="position:absolute;top:545px;left:532px;white-space:nowrap" class="ft04">.........................................................20</p>
+<p style="position:absolute;top:571px;left:141px;white-space:nowrap" class="ft04">2.1</p>
+<p style="position:absolute;top:574px;left:168px;white-space:nowrap" class="ft03">需求分析</p>
+<p style="position:absolute;top:571px;left:237px;white-space:nowrap" class="ft04">...........................................................................................................................20</p>
+<p style="position:absolute;top:596px;left:174px;white-space:nowrap" class="ft04">2.1.1</p>
+<p style="position:absolute;top:599px;left:215px;white-space:nowrap" class="ft03">功能需求</p>
+<p style="position:absolute;top:596px;left:284px;white-space:nowrap" class="ft04">................................................................................................................ 21</p>
+<p style="position:absolute;top:622px;left:174px;white-space:nowrap" class="ft04">2.1.2</p>
+<p style="position:absolute;top:625px;left:215px;white-space:nowrap" class="ft03">技术指标与性能需求</p>
+<p style="position:absolute;top:622px;left:366px;white-space:nowrap" class="ft04">..............................................................................................21</p>
+<p style="position:absolute;top:647px;left:141px;white-space:nowrap" class="ft04">2.2</p>
+<p style="position:absolute;top:650px;left:168px;white-space:nowrap" class="ft03">总体方案设计</p>
+<p style="position:absolute;top:647px;left:270px;white-space:nowrap" class="ft04">................................................................................................................... 21</p>
+<p style="position:absolute;top:673px;left:174px;white-space:nowrap" class="ft04">2.2.1</p>
+<p style="position:absolute;top:676px;left:215px;white-space:nowrap" class="ft03">硬件系统构成</p>
+<p style="position:absolute;top:673px;left:316px;white-space:nowrap" class="ft04">.........................................................................................................21</p>
+<p style="position:absolute;top:698px;left:174px;white-space:nowrap" class="ft04">2.2.2</p>
+<p style="position:absolute;top:701px;left:215px;white-space:nowrap" class="ft03">软件系统架构</p>
+<p style="position:absolute;top:698px;left:316px;white-space:nowrap" class="ft04">.........................................................................................................22</p>
+<p style="position:absolute;top:724px;left:174px;white-space:nowrap" class="ft04">2.2.3</p>
+<p style="position:absolute;top:727px;left:215px;white-space:nowrap" class="ft03">系统数据流</p>
+<p style="position:absolute;top:724px;left:300px;white-space:nowrap" class="ft04">.............................................................................................................23</p>
+<p style="position:absolute;top:749px;left:141px;white-space:nowrap" class="ft04">2.3</p>
+<p style="position:absolute;top:752px;left:168px;white-space:nowrap" class="ft03">模块设计与验证</p>
+<p style="position:absolute;top:749px;left:286px;white-space:nowrap" class="ft04">................................................................................................................23</p>
+<p style="position:absolute;top:775px;left:174px;white-space:nowrap" class="ft04">2.3.1 ADS1292</p>
+<p style="position:absolute;top:778px;left:289px;white-space:nowrap" class="ft03">心电信号采集与</p>
+<p style="position:absolute;top:775px;left:409px;white-space:nowrap" class="ft04">PC</p>
+<p style="position:absolute;top:778px;left:436px;white-space:nowrap" class="ft03">传输模块</p>
+<p style="position:absolute;top:775px;left:504px;white-space:nowrap" class="ft04">............................................................... 23</p>
+<p style="position:absolute;top:800px;left:174px;white-space:nowrap" class="ft04">2.3.2 PC</p>
+<p style="position:absolute;top:803px;left:242px;white-space:nowrap" class="ft03">端信号分析模块</p>
+<p style="position:absolute;top:800px;left:359px;white-space:nowrap" class="ft04">............................................................................................... 25</p>
+<p style="position:absolute;top:826px;left:174px;white-space:nowrap" class="ft04">2.3.3 PC</p>
+<p style="position:absolute;top:829px;left:242px;white-space:nowrap" class="ft03">端信号降噪与心率提取模块</p>
+<p style="position:absolute;top:826px;left:442px;white-space:nowrap" class="ft04">.............................................................................25</p>
+<p style="position:absolute;top:851px;left:174px;white-space:nowrap" class="ft04">2.3.4</p>
+<p style="position:absolute;top:854px;left:215px;white-space:nowrap" class="ft03">单片机端信号降噪与心率提取模块</p>
+<p style="position:absolute;top:851px;left:465px;white-space:nowrap" class="ft04">........................................................................26</p>
+<p style="position:absolute;top:877px;left:174px;white-space:nowrap" class="ft04">2.3.5 TFT</p>
+<p style="position:absolute;top:880px;left:249px;white-space:nowrap" class="ft03">屏幕显示模块</p>
+<p style="position:absolute;top:877px;left:350px;white-space:nowrap" class="ft04">................................................................................................. 26</p>
+<p style="position:absolute;top:902px;left:174px;white-space:nowrap" class="ft04">2.3.6</p>
+<p style="position:absolute;top:905px;left:215px;white-space:nowrap" class="ft03">其他功能探索模块</p>
+<p style="position:absolute;top:902px;left:350px;white-space:nowrap" class="ft04">..................................................................................................27</p>
+<p style="position:absolute;top:928px;left:108px;white-space:nowrap" class="ft04">3</p>
+<p style="position:absolute;top:931px;left:122px;white-space:nowrap" class="ft03">成果展示</p>
+<p style="position:absolute;top:928px;left:190px;white-space:nowrap" class="ft04">..................................................................................................................................... 29</p>
+<p style="position:absolute;top:953px;left:141px;white-space:nowrap" class="ft04">3.1</p>
+<p style="position:absolute;top:956px;left:168px;white-space:nowrap" class="ft03">模拟仪输出的心电信号</p>
+<p style="position:absolute;top:953px;left:336px;white-space:nowrap" class="ft04">.....................................................................................................29</p>
+<p style="position:absolute;top:979px;left:141px;white-space:nowrap" class="ft04">3.2</p>
+<p style="position:absolute;top:982px;left:168px;white-space:nowrap" class="ft03">人体心电信号检测</p>
+<p style="position:absolute;top:979px;left:302px;white-space:nowrap" class="ft04">............................................................................................................ 31</p>
+<p style="position:absolute;top:1004px;left:141px;white-space:nowrap" class="ft04">3.3</p>
+<p style="position:absolute;top:1007px;left:168px;white-space:nowrap" class="ft03">总结与心得</p>
+<p style="position:absolute;top:1004px;left:252px;white-space:nowrap" class="ft04">....................................................................................................................... 32</p>
+<p style="position:absolute;top:1033px;left:108px;white-space:nowrap" class="ft03">附录</p>
+<p style="position:absolute;top:1030px;left:143px;white-space:nowrap" class="ft04">............................................................................................................................................... 34</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 3" id="ecg-page-3">
+<div id="page3-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg003.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:455px;white-space:nowrap" class="ft01">2</p>
+<p style="position:absolute;top:141px;left:438px;white-space:nowrap" class="ft02">摘要</p>
+<p style="position:absolute;top:183px;left:144px;white-space:nowrap" class="ft03">本课程设计旨在实现一个集成心电信号采集、处理、分析与显示的完整系统，涵盖从</p>
+<p style="position:absolute;top:213px;left:108px;white-space:nowrap" class="ft03">算法设计到嵌入式实现的全流程。在软件层面，首先利用 MATLAB 对原始心电（ECG）数</p>
+<p style="position:absolute;top:243px;left:108px;white-space:nowrap" class="ft03">据进行频谱分析，识别出主要干扰源，包括基线漂移、直流分量、工频干扰及高频肌电</p>
+<p style="position:absolute;top:273px;left:108px;white-space:nowrap" class="ft03">噪声。针对这些问题，设计并实现了一阶 IIR 数字直流陷波器与基于 Parks-McClellan</p>
+<p style="position:absolute;top:303px;left:108px;white-space:nowrap" class="ft03">算法的 FIR 低通滤波器，分别用于抑制 0Hz 附近的直流干扰和 50Hz 以上高频噪声，满足</p>
+<p style="position:absolute;top:333px;left:108px;white-space:nowrap" class="ft03">30dB 和 40dB 以上的衰减要求。经滤波后，对信号进行动态范围压缩处理，以适应 TFT 屏</p>
+<p style="position:absolute;top:363px;left:108px;white-space:nowrap" class="ft03">幕显示。基于滤波后的信号，采用改进的 Pan-Tompkins 算法实现了 R 波检测和心率估算</p>
+<p style="position:absolute;top:393px;left:108px;white-space:nowrap" class="ft03">功能，能够在 30–160 BPM 范围内准确响应。软件算法设计兼顾频域性能与时域波形保真，</p>
+<p style="position:absolute;top:423px;left:108px;white-space:nowrap" class="ft03">确保后续心率计算的稳定性与准确性。频谱对比实验和峰值检测结果验证了各算法模块的</p>
+<p style="position:absolute;top:453px;left:108px;white-space:nowrap" class="ft03">有效性。</p>
+<p style="position:absolute;top:483px;left:144px;white-space:nowrap" class="ft03">在嵌入式系统实现方面，选用 ADS1292 作为心电模拟前端，通过 SPI 接口与 STM32 微</p>
+<p style="position:absolute;top:513px;left:108px;white-space:nowrap" class="ft03">控制器实现高速数据传输。MCU 端移植了经优化的陷波器与 FIR 滤波算法，采用定点计算</p>
+<p style="position:absolute;top:543px;left:108px;white-space:nowrap" class="ft03">以适应资源限制，并实现了低延迟的 R 峰检测及心率计算。系统可将处理后的波形和实时</p>
+<p style="position:absolute;top:573px;left:108px;white-space:nowrap" class="ft03">心率数值显示于 320×240 分辨率的 TFT 液晶屏上，同时支持与 PC 上位机的串口通信，便</p>
+<p style="position:absolute;top:603px;left:108px;white-space:nowrap" class="ft03">于调试与分析。为了提升系统在不同生理状态下的适应能力，嵌入式 R 波检测算法引入了</p>
+<p style="position:absolute;top:633px;left:108px;white-space:nowrap" class="ft03">自适应阈值更新与动态不应期机制，有效提升了高低心率下的检测准确率。整体系统在</p>
+<p style="position:absolute;top:663px;left:108px;white-space:nowrap" class="ft03">信号采集、算法处理和界面交互等方面表现出良好的集成度和实用性。本设计不仅深化了</p>
+<p style="position:absolute;top:693px;left:108px;white-space:nowrap" class="ft03">数字信号处理与嵌入式系统开发的理解，也为面向可穿戴健康监测设备的工程应用提供了</p>
+<p style="position:absolute;top:723px;left:108px;white-space:nowrap" class="ft03">理论与实践基础。</p>
+<p style="position:absolute;top:780px;left:108px;white-space:nowrap" class="ft03">关键词：心电信号处理 数字滤波 频谱分析</p>
+<p style="position:absolute;top:780px;left:469px;white-space:nowrap" class="ft03">ADS1292 + STM32 嵌入式系统</p>
+<p style="position:absolute;top:780px;left:723px;white-space:nowrap" class="ft03">SPI 通信</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 4" id="ecg-page-4">
+<div id="page4-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg004.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:455px;white-space:nowrap" class="ft01">3</p>
+<p style="position:absolute;top:111px;left:108px;white-space:nowrap" class="ft02">1 心电信号分析与处理</p>
+<p style="position:absolute;top:156px;left:108px;white-space:nowrap" class="ft03">1.1 需求分析</p>
+<p style="position:absolute;top:197px;left:108px;white-space:nowrap" class="ft03">1.1.1 项目背景与意义</p>
+<p style="position:absolute;top:245px;left:144px;white-space:nowrap" class="ft04">心电信号是心脏在每个心动周期中产生的生物电活动在人体体表的综合反映，是临床</p>
+<p style="position:absolute;top:274px;left:108px;white-space:nowrap" class="ft04">诊断心脏疾病最常用、最直接、最经济的手段之一，波形中包含了心脏状态的大量生理与</p>
+<p style="position:absolute;top:304px;left:108px;white-space:nowrap" class="ft04">病理信息，对其进行准确分析对于心脏疾病的早期发现、诊断和监护具有至关重要的意义。</p>
+<p style="position:absolute;top:335px;left:144px;white-space:nowrap" class="ft04">然而，在信号的采集过程中，不可避免地会受到各种内源性和外源性噪声的干扰。常</p>
+<p style="position:absolute;top:364px;left:108px;white-space:nowrap" class="ft04">见的噪声包括：工频干扰、肌电噪声、基线漂移（由呼吸运动、电极晃动等引起的 0-</p>
+<p style="position:absolute;top:394px;left:108px;white-space:nowrap" class="ft04">0.7Hz 的低频干扰）以及采样过程引入的直流分量。这些噪声会严重影响波形的清晰度和</p>
+<p style="position:absolute;top:425px;left:108px;white-space:nowrap" class="ft04">准确性，给后续的特征提取和临床诊断带来困难。</p>
+<p style="position:absolute;top:454px;left:144px;white-space:nowrap" class="ft04">因此，本课题旨在研究并设计一套有效的心电信号分析与处理算法，以消除原始数据</p>
+<p style="position:absolute;top:484px;left:108px;white-space:nowrap" class="ft04">中存在的各种干扰，提取清晰的心电波形，并在此基础上估算心率等重要生理参数，为临</p>
+<p style="position:absolute;top:515px;left:108px;white-space:nowrap" class="ft04">床应用提供可靠的技术支持。</p>
+<p style="position:absolute;top:574px;left:108px;white-space:nowrap" class="ft05">1.1.2 主要任务与技术指标</p>
+<p style="position:absolute;top:614px;left:144px;white-space:nowrap" class="ft06">本项目基于人体采集到的心电信号，需要设计处理算法，消除干扰并进行分析。具体</p>
+<p style="position:absolute;top:643px;left:108px;white-space:nowrap" class="ft06">要求如下 ：</p>
+<p style="position:absolute;top:681px;left:117px;white-space:nowrap" class="ft07">1.</p>
+<p style="position:absolute;top:682px;left:144px;white-space:nowrap" class="ft06">原始数据频谱分析： 分析该原始数据的频谱特性。</p>
+<p style="position:absolute;top:711px;left:117px;white-space:nowrap" class="ft07">2.</p>
+<p style="position:absolute;top:713px;left:144px;white-space:nowrap" class="ft06">数字直流陷波器设计： 设计一个数字直流陷波器，消除呼吸基线漂移和采样引入的</p>
+<p style="position:absolute;top:742px;left:144px;white-space:nowrap" class="ft06">直流分量，要求 0Hz 频率处的衰减不低于 30db。</p>
+<p style="position:absolute;top:771px;left:117px;white-space:nowrap" class="ft07">3.</p>
+<p style="position:absolute;top:772px;left:144px;white-space:nowrap" class="ft06">FIR 数字低通滤波器设计： 设计一个 FIR 数字低通滤波器，消除工频和各种高频干</p>
+<p style="position:absolute;top:803px;left:144px;white-space:nowrap" class="ft06">扰，保留频率 35Hz 以内的心电信号，要求阻带衰减不低于 40dB，过渡带不超过 10Hz。</p>
+<p style="position:absolute;top:831px;left:117px;white-space:nowrap" class="ft07">4.</p>
+<p style="position:absolute;top:832px;left:144px;white-space:nowrap" class="ft06">动态范围调整： 将经过步骤 2 和 3 滤波后的时域心电信号波形数据动态范围限制在</p>
+<p style="position:absolute;top:862px;left:144px;white-space:nowrap" class="ft06">120 左右，以适应 320x240 像素屏幕的显示需求。</p>
+<p style="position:absolute;top:891px;left:117px;white-space:nowrap" class="ft07">5.</p>
+<p style="position:absolute;top:893px;left:144px;white-space:nowrap" class="ft06">滤波前后频谱比较： 分析并比较每次滤波前后数据的频谱，要求频谱图的横坐标以</p>
+<p style="position:absolute;top:922px;left:144px;white-space:nowrap" class="ft06">赫兹（Hz）为单位。</p>
+<p style="position:absolute;top:951px;left:117px;white-space:nowrap" class="ft07">6.</p>
+<p style="position:absolute;top:952px;left:144px;white-space:nowrap" class="ft06">心率估算： 估算心电信号的心率。</p>
+<p style="position:absolute;top:1029px;left:108px;white-space:nowrap" class="ft08"><b>1.2</b></p>
+<p style="position:absolute;top:1032px;left:138px;white-space:nowrap" class="ft03">总体方案设计</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 5" id="ecg-page-5">
+<div id="page5-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg005.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:455px;white-space:nowrap" class="ft01">4</p>
+<p style="position:absolute;top:117px;left:162px;white-space:nowrap" class="ft02">为实现上述需求分析中提出的各项任务和技术指标，本课题的心电信号分析与处理</p>
+<p style="position:absolute;top:147px;left:108px;white-space:nowrap" class="ft02">系统总体方案设计如下：</p>
+<p style="position:absolute;top:184px;left:117px;white-space:nowrap" class="ft03">1.</p>
+<p style="position:absolute;top:186px;left:144px;white-space:nowrap" class="ft02">数据读取与格式转换： 首先，通过 SPI 通信读取由心电模拟仪输出的 ECG 信号。</p>
+<p style="position:absolute;top:214px;left:117px;white-space:nowrap" class="ft03">2.</p>
+<p style="position:absolute;top:216px;left:144px;white-space:nowrap" class="ft02">原始信号分析： 对读取的原始 ECG 信号进行初步的时域波形观察和频域频谱分析</p>
+<p style="position:absolute;top:246px;left:144px;white-space:nowrap" class="ft02">（采用 FFT 算法），以了解信号的基本形态、主要频率成分以及存在的噪声类型及其</p>
+<p style="position:absolute;top:276px;left:144px;white-space:nowrap" class="ft02">分布特性。</p>
+<p style="position:absolute;top:304px;left:117px;white-space:nowrap" class="ft03">3.</p>
+<p style="position:absolute;top:306px;left:144px;white-space:nowrap" class="ft02">直流分量与基线漂移滤除： 针对 0-0.7Hz 范围内的基线漂移和直流分量，设计并应</p>
+<p style="position:absolute;top:336px;left:144px;white-space:nowrap" class="ft02">用一个 IIR 数字直流陷波器。该陷波器通过在 z 平面单位圆上的 z=1 处配置零点，并</p>
+<p style="position:absolute;top:366px;left:144px;white-space:nowrap" class="ft02">在其附近配置极点 a（接近 1 的正实数），以实现对 0Hz 频率的有效衰减（不低于</p>
+<p style="position:absolute;top:396px;left:144px;white-space:nowrap" class="ft02">30dB）。</p>
+<p style="position:absolute;top:424px;left:117px;white-space:nowrap" class="ft03">4.</p>
+<p style="position:absolute;top:426px;left:144px;white-space:nowrap" class="ft02">工频干扰与高频噪声滤除： 针对 50Hz 工频干扰及 100Hz 以上的高频肌电噪声，设</p>
+<p style="position:absolute;top:456px;left:144px;white-space:nowrap" class="ft02">计并应用一个 FIR 数字低通滤波器。该滤波器采用 Parks-McClellan 等最优算法设计，</p>
+<p style="position:absolute;top:486px;left:144px;white-space:nowrap" class="ft02">确保通带截止频率为 35Hz，阻带衰减不低于 40dB，过渡带宽度不超过 10Hz，同时利</p>
+<p style="position:absolute;top:516px;left:144px;white-space:nowrap" class="ft02">用 FIR 滤波器的线性相位特性保证 ECG 波形不失真。</p>
+<p style="position:absolute;top:544px;left:117px;white-space:nowrap" class="ft03">5.</p>
+<p style="position:absolute;top:546px;left:144px;white-space:nowrap" class="ft02">滤波效果验证（频谱对比）： 在直流陷波和低通滤波的每个关键步骤之后，都对处</p>
+<p style="position:absolute;top:576px;left:144px;white-space:nowrap" class="ft02">理后的信号进行频谱分析，并与原始信号及前一阶段信号的频谱进行对比。所有频谱</p>
+<p style="position:absolute;top:606px;left:144px;white-space:nowrap" class="ft02">图的横坐标均转换为实际频率（Hz），以直观、定量地评估各滤波模块的性能和对特</p>
+<p style="position:absolute;top:636px;left:144px;white-space:nowrap" class="ft02">定噪声的抑制效果。</p>
+<p style="position:absolute;top:664px;left:117px;white-space:nowrap" class="ft03">6.</p>
+<p style="position:absolute;top:666px;left:144px;white-space:nowrap" class="ft02">显示适配（动态范围调整）： 对经过完整滤波处理后的 ECG 信号，进行线性缩放处</p>
+<p style="position:absolute;top:696px;left:144px;white-space:nowrap" class="ft02">理，将其时域波形数据的动态范围（最大值与最小值之差）调整至 120 左右，以满足</p>
+<p style="position:absolute;top:726px;left:144px;white-space:nowrap" class="ft02">在 320x240 像素屏幕上的清晰显示要求。</p>
+<p style="position:absolute;top:754px;left:117px;white-space:nowrap" class="ft03">7.</p>
+<p style="position:absolute;top:756px;left:144px;white-space:nowrap" class="ft02">心率估算： 在清晰、低噪的 ECG 信号基础上，采用基于 R 峰检测的算法（如借鉴</p>
+<p style="position:absolute;top:786px;left:144px;white-space:nowrap" class="ft02">Pan-Tompkins 算法思想</p>
+<p style="position:absolute;top:784px;left:338px;white-space:nowrap" class="ft04">18</p>
+<p style="position:absolute;top:786px;left:347px;white-space:nowrap" class="ft02">）来识别 QRS 波群中的 R 波。通过计算连续 R 波峰之间的</p>
+<p style="position:absolute;top:816px;left:144px;white-space:nowrap" class="ft02">时间间隔（RR 间期），进而估算出平均心率。</p>
+<p style="position:absolute;top:864px;left:144px;white-space:nowrap" class="ft02">整个处理流程遵循从原始数据到目标参数提取的逻辑顺序，每个模块的设计都紧密围</p>
+<p style="position:absolute;top:894px;left:108px;white-space:nowrap" class="ft02">绕项目要求的技术指标进行，并通过频谱分析等手段对处理效果进行验证。</p>
+<p style="position:absolute;top:980px;left:108px;white-space:nowrap" class="ft05"><b>1.3</b></p>
+<p style="position:absolute;top:984px;left:138px;white-space:nowrap" class="ft06">模块设计与验证</p>
+<p style="position:absolute;top:1030px;left:126px;white-space:nowrap" class="ft07">读取原始数据后，首先进行时域波形的可视化，以便对信号的整体形态和可能存在的干</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 6" id="ecg-page-6">
+<div id="page6-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg006.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:455px;white-space:nowrap" class="ft01">5</p>
+<p style="position:absolute;top:117px;left:108px;white-space:nowrap" class="ft02">扰有一个初步的感性认识。</p>
+<p style="position:absolute;top:528px;left:355px;white-space:nowrap" class="ft00">图 1 原始 ECG 信号时域波形图</p>
+<p style="position:absolute;top:586px;left:108px;white-space:nowrap" class="ft03">1.3.1</p>
+<p style="position:absolute;top:589px;left:153px;white-space:nowrap" class="ft04">原始心电信号频谱分析</p>
+<p style="position:absolute;top:637px;left:144px;white-space:nowrap" class="ft02">对原始心电信号进行频谱分析是理解其频率构成、识别噪声成分并指导后续滤波器设</p>
+<p style="position:absolute;top:667px;left:108px;white-space:nowrap" class="ft02">计的首要步骤 。</p>
+<p style="position:absolute;top:697px;left:144px;white-space:nowrap" class="ft02">频谱分析的核心是将时域信号转换到频域。离散傅里叶变换（Discrete Fourier</p>
+<p style="position:absolute;top:727px;left:108px;white-space:nowrap" class="ft02">Transform, DFT）是实现这一转换的数学工具。由于 FFT 处理的是有限长度的信号段，直</p>
+<p style="position:absolute;top:757px;left:108px;white-space:nowrap" class="ft02">接对其进行变换会导致频谱泄漏（Spectral Leakage）现象，即一个频率分量的能量扩散</p>
+<p style="position:absolute;top:787px;left:108px;white-space:nowrap" class="ft02">到其相邻频率，影响频谱的准确性。为了减小频谱泄漏，通常在进行 FFT 之前对信号段施</p>
+<p style="position:absolute;top:817px;left:108px;white-space:nowrap" class="ft02">加窗函数。常用的窗函数有矩形窗、汉宁窗（Hanning）、海明窗（Hamming）、布莱克曼</p>
+<p style="position:absolute;top:847px;left:108px;white-space:nowrap" class="ft02">窗（Blackman）等。海明窗在主瓣宽度和旁瓣衰减方面具有较好的折衷，是一种常用的选</p>
+<p style="position:absolute;top:877px;left:108px;white-space:nowrap" class="ft02">择。进行 FFT 变换后，得到的是复数序列，其幅值谱表示了信号在各个频率分量上的强度。</p>
+<p style="position:absolute;top:907px;left:108px;white-space:nowrap" class="ft02">为了便于观察和比较，幅值谱通常以分贝（dB）为单位显示。</p>
+<p style="position:absolute;top:937px;left:144px;white-space:nowrap" class="ft02">频域的横坐标需要从 FFT 的点数（bin）转换为实际的频率值（Hz）。转换公式为：</p>
+<p style="position:absolute;top:967px;left:108px;white-space:nowrap" class="ft02">f=k</p>
+<p style="position:absolute;top:967px;left:135px;white-space:nowrap" class="ft05">⋅</p>
+<p style="position:absolute;top:967px;left:153px;white-space:nowrap" class="ft02">Fs</p>
+<p style="position:absolute;top:963px;left:171px;white-space:nowrap" class="ft03">​</p>
+<p style="position:absolute;top:967px;left:189px;white-space:nowrap" class="ft02">/N，其中，k 是频率点的索引（从 0 到 N/2-1），Fs 是采样频率，N 是 FFT 的</p>
+<p style="position:absolute;top:997px;left:108px;white-space:nowrap" class="ft02">点数 。</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 7" id="ecg-page-7">
+<div id="page7-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg007.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:455px;white-space:nowrap" class="ft01">6</p>
+<p style="position:absolute;top:495px;left:378px;white-space:nowrap" class="ft00">图 2 原始信号频谱分析</p>
+<p style="position:absolute;top:542px;left:144px;white-space:nowrap" class="ft02">通过对原始 4096 点 ECG 数据进行频谱分析，预期能够观察到以下特征：</p>
+<p style="position:absolute;top:570px;left:117px;white-space:nowrap" class="ft03">1.</p>
+<p style="position:absolute;top:572px;left:144px;white-space:nowrap" class="ft04">在 0Hz 附近存在一个显著的峰值，对应于基线漂移和直流分量。</p>
+<p style="position:absolute;top:600px;left:117px;white-space:nowrap" class="ft03">2.</p>
+<p style="position:absolute;top:602px;left:144px;white-space:nowrap" class="ft04">在 50Hz 处（及可能的谐波频率）出现尖峰，对应于工频干扰。</p>
+<p style="position:absolute;top:630px;left:117px;white-space:nowrap" class="ft03">3.</p>
+<p style="position:absolute;top:632px;left:144px;white-space:nowrap" class="ft04">在 0-35Hz 的低频区域，能量相对集中，这部分主要包含了有效的心电信号成分。</p>
+<p style="position:absolute;top:660px;left:117px;white-space:nowrap" class="ft03">4.</p>
+<p style="position:absolute;top:662px;left:144px;white-space:nowrap" class="ft04">在高于 100Hz 的区域，可能存在由肌电噪声等引起的高频干扰成分。 这种频谱的初</p>
+<p style="position:absolute;top:692px;left:144px;white-space:nowrap" class="ft04">步观察不仅验证了第 2.2 节中描述的噪声类型的存在，也为后续滤波器（如直流陷波</p>
+<p style="position:absolute;top:722px;left:144px;white-space:nowrap" class="ft04">器和低通滤波器）的设计参数（如截止频率、陷波频率）提供了直接依据。</p>
+<p style="position:absolute;top:800px;left:108px;white-space:nowrap" class="ft05">1.3.2</p>
+<p style="position:absolute;top:803px;left:153px;white-space:nowrap" class="ft06">数字直流陷波器设计与实现</p>
+<p style="position:absolute;top:850px;left:162px;white-space:nowrap" class="ft04">为了消除原始 ECG 信号中的基线漂移和采样引入的直流分量，需要设计一个数字直</p>
+<p style="position:absolute;top:880px;left:108px;white-space:nowrap" class="ft04">流陷波器 。</p>
+<p style="position:absolute;top:929px;left:108px;white-space:nowrap" class="ft07">（1）设计原理与要求</p>
+<p style="position:absolute;top:967px;left:144px;white-space:nowrap" class="ft02">该陷波器的主要目标是大幅衰减 0Hz（直流）处的信号分量，同时对邻近的有用低频</p>
+<p style="position:absolute;top:997px;left:108px;white-space:nowrap" class="ft02">ECG 信号影响尽可能小。项目要求该陷波器在 0Hz 处的衰减不低于 30dB 。</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 8" id="ecg-page-8">
+<div id="page8-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg008.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:455px;white-space:nowrap" class="ft01">7</p>
+<p style="position:absolute;top:122px;left:389px;white-space:nowrap" class="ft02">� � =</p>
+<p style="position:absolute;top:108px;left:460px;white-space:nowrap" class="ft02">1 − �</p>
+<p style="position:absolute;top:107px;left:501px;white-space:nowrap" class="ft03">−1</p>
+<p style="position:absolute;top:135px;left:449px;white-space:nowrap" class="ft02">1 − � ⋅ �</p>
+<p style="position:absolute;top:133px;left:512px;white-space:nowrap" class="ft03">−1</p>
+<p style="position:absolute;top:161px;left:144px;white-space:nowrap" class="ft04">其中，a 是一个接近 1 的正实数 。</p>
+<p style="position:absolute;top:191px;left:108px;white-space:nowrap" class="ft05">（2）极点分析与参数的选择</p>
+<p style="position:absolute;top:230px;left:144px;white-space:nowrap" class="ft05">该滤波器的传递函数</p>
+<p style="position:absolute;top:228px;left:306px;white-space:nowrap" class="ft06">� � =</p>
+<p style="position:absolute;top:223px;left:375px;white-space:nowrap" class="ft09">�−1<br/></br>�−�</p>
+<p style="position:absolute;top:217px;left:406px;white-space:nowrap" class="ft07">∘</p>
+<p style="position:absolute;top:230px;left:413px;white-space:nowrap" class="ft05">。</p>
+<p style="position:absolute;top:269px;left:143px;white-space:nowrap" class="ft05">零点： 分子 z</p>
+<p style="position:absolute;top:266px;left:260px;white-space:nowrap" class="ft08">−</p>
+<p style="position:absolute;top:269px;left:271px;white-space:nowrap" class="ft05">1=0 给出零点</p>
+<p style="position:absolute;top:267px;left:379px;white-space:nowrap" class="ft06">�</p>
+<p style="position:absolute;top:276px;left:387px;white-space:nowrap" class="ft07">0</p>
+<p style="position:absolute;top:267px;left:400px;white-space:nowrap" class="ft06">= 1</p>
+<p style="position:absolute;top:269px;left:428px;white-space:nowrap" class="ft05">。</p>
+<p style="position:absolute;top:299px;left:143px;white-space:nowrap" class="ft05">极点： 分母 z</p>
+<p style="position:absolute;top:296px;left:260px;white-space:nowrap" class="ft08">−</p>
+<p style="position:absolute;top:299px;left:271px;white-space:nowrap" class="ft05">a=0 给出极点</p>
+<p style="position:absolute;top:297px;left:379px;white-space:nowrap" class="ft06">�</p>
+<p style="position:absolute;top:306px;left:387px;white-space:nowrap" class="ft07">�</p>
+<p style="position:absolute;top:297px;left:400px;white-space:nowrap" class="ft06">= �</p>
+<p style="position:absolute;top:299px;left:428px;white-space:nowrap" class="ft05">。。</p>
+<p style="position:absolute;top:347px;left:108px;white-space:nowrap" class="ft04">① 直流陷波机制：</p>
+<p style="position:absolute;top:377px;left:144px;white-space:nowrap" class="ft04">数字频率ω与 z 域的关系是</p>
+<p style="position:absolute;top:375px;left:360px;white-space:nowrap" class="ft02">� = �</p>
+<p style="position:absolute;top:374px;left:401px;white-space:nowrap" class="ft03">��</p>
+<p style="position:absolute;top:377px;left:416px;white-space:nowrap" class="ft04">。直流分量对应于数字频率 ω=0，此时:</p>
+<p style="position:absolute;top:405px;left:416px;white-space:nowrap" class="ft02">� = �</p>
+<p style="position:absolute;top:404px;left:457px;white-space:nowrap" class="ft03">�0</p>
+<p style="position:absolute;top:405px;left:474px;white-space:nowrap" class="ft02">= 1</p>
+<p style="position:absolute;top:437px;left:144px;white-space:nowrap" class="ft04">该滤波器在 z=1 处有一个零点。根据数字滤波器理论，当频率响应在某个频率点对</p>
+<p style="position:absolute;top:467px;left:108px;white-space:nowrap" class="ft04">应的 z 平面单位圆上的值为零时，系统对该频率分量的增益为零。因此，将零点精确地放</p>
+<p style="position:absolute;top:497px;left:108px;white-space:nowrap" class="ft04">置在 z=1 处，可以有效地消除直流分量。</p>
+<p style="position:absolute;top:527px;left:144px;white-space:nowrap" class="ft04">极点 z=a 被放置在实轴上，且非常接近零点 z=1。为了保证滤波器的稳定性，极点</p>
+<p style="position:absolute;top:557px;left:108px;white-space:nowrap" class="ft04">必须位于单位圆内部，即 ∣a∣<1。极点的位置决定了陷波的带宽和滤波器的瞬态响应特</p>
+<p style="position:absolute;top:587px;left:108px;white-space:nowrap" class="ft04">性。极点越靠近零点（即 a 值越接近 1），陷波的频带就越窄，对 0Hz 附近频率的选择</p>
+<p style="position:absolute;top:617px;left:108px;white-space:nowrap" class="ft04">性越好，但滤波器的瞬态响应时间可能会变长，即信号通过滤波器后达到稳态的时间更</p>
+<p style="position:absolute;top:647px;left:108px;white-space:nowrap" class="ft04">长 。</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 9" id="ecg-page-9">
+<div id="page9-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg009.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:455px;white-space:nowrap" class="ft01">8</p>
+<p style="position:absolute;top:533px;left:370px;white-space:nowrap" class="ft02">图 3 直流陷波器零极点图</p>
+<p style="position:absolute;top:578px;left:108px;white-space:nowrap" class="ft03">② 参数 a 的选择：</p>
+<p style="position:absolute;top:608px;left:108px;white-space:nowrap" class="ft03">参数 a 的取值对陷波器的性能有显著影响:</p>
+<p style="position:absolute;top:638px;left:143px;white-space:nowrap" class="ft04">当 a 值较大（更接近 1）时，陷波器的过渡带变窄，但 0Hz 处的衰减程度会减小</p>
+<p style="position:absolute;top:668px;left:108px;white-space:nowrap" class="ft04">（如果零点不完全在 1 上或者考虑实际实现的精度）。</p>
+<p style="position:absolute;top:698px;left:143px;white-space:nowrap" class="ft04">当 a 值较小（离 1 较远）时，0Hz 处的衰减程度会增大，但过渡带会变宽，可能会</p>
+<p style="position:absolute;top:728px;left:108px;white-space:nowrap" class="ft04">影响到 ECG 信号的有效低频成分。 项目要求在 0Hz 处的衰减不低于 30dB。由于理论上零</p>
+<p style="position:absolute;top:758px;left:108px;white-space:nowrap" class="ft04">点在 z=1 处可以实现无限衰减，这个 30dB 的要求是完全可以满足的。参数 a 的选择更</p>
+<p style="position:absolute;top:788px;left:108px;white-space:nowrap" class="ft04">多地是在陷波带宽和对有用信号的最小失真之间进行权衡。通常，a 的取值在 0.9 到</p>
+<p style="position:absolute;top:818px;left:108px;white-space:nowrap" class="ft04">0.999 之间。</p>
+<p style="position:absolute;top:867px;left:143px;white-space:nowrap" class="ft04">对于幅频响应</p>
+<p style="position:absolute;top:865px;left:257px;white-space:nowrap" class="ft05">� �</p>
+<p style="position:absolute;top:863px;left:286px;white-space:nowrap" class="ft06">�ω</p>
+<p style="position:absolute;top:865px;left:319px;white-space:nowrap" class="ft05">=</p>
+<p style="position:absolute;top:859px;left:347px;white-space:nowrap" class="ft06">1−�</p>
+<p style="position:absolute;top:857px;left:370px;white-space:nowrap" class="ft07">−�ω</p>
+<p style="position:absolute;top:879px;left:343px;white-space:nowrap" class="ft06">1−��</p>
+<p style="position:absolute;top:876px;left:373px;white-space:nowrap" class="ft07">−�ω</p>
+<p style="position:absolute;top:867px;left:399px;white-space:nowrap" class="ft04">，在 ω=0 时，理论值为 0。这意味着衰减为无穷大</p>
+<p style="position:absolute;top:894px;left:108px;white-space:nowrap" class="ft04">dB。因此，选择 a 的主要依据是获得合适的陷波宽度和瞬态响应。</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 10" id="ecg-page-10">
+<div id="page10-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg010.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:455px;white-space:nowrap" class="ft01">9</p>
+<p style="position:absolute;top:511px;left:363px;white-space:nowrap" class="ft02">图 4 直流陷波器幅频响应图</p>
+<p style="position:absolute;top:556px;left:108px;white-space:nowrap" class="ft03">（3）滤波器实现</p>
+<p style="position:absolute;top:596px;left:144px;white-space:nowrap" class="ft04">该 IIR 滤波器的差分方程可以从其系统函数</p>
+<p style="position:absolute;top:594px;left:486px;white-space:nowrap" class="ft05">� � =</p>
+<p style="position:absolute;top:589px;left:546px;white-space:nowrap" class="ft09">� �<br/></br>� �</p>
+<p style="position:absolute;top:594px;left:576px;white-space:nowrap" class="ft05">=</p>
+<p style="position:absolute;top:588px;left:598px;white-space:nowrap" class="ft06">1−�</p>
+<p style="position:absolute;top:586px;left:621px;white-space:nowrap" class="ft07">−1</p>
+<p style="position:absolute;top:608px;left:594px;white-space:nowrap" class="ft06">1−��</p>
+<p style="position:absolute;top:606px;left:624px;white-space:nowrap" class="ft07">−1</p>
+<p style="position:absolute;top:625px;left:108px;white-space:nowrap" class="ft04">导出：</p>
+<p style="position:absolute;top:653px;left:335px;white-space:nowrap" class="ft05">� � 1 − ��</p>
+<p style="position:absolute;top:651px;left:427px;white-space:nowrap" class="ft06">−1</p>
+<p style="position:absolute;top:653px;left:457px;white-space:nowrap" class="ft05">= � � 1 − �</p>
+<p style="position:absolute;top:651px;left:558px;white-space:nowrap" class="ft06">−1</p>
+<p style="position:absolute;top:683px;left:325px;white-space:nowrap" class="ft05">� � − �� � �</p>
+<p style="position:absolute;top:681px;left:434px;white-space:nowrap" class="ft06">−1</p>
+<p style="position:absolute;top:683px;left:456px;white-space:nowrap" class="ft05">= � � − � � �</p>
+<p style="position:absolute;top:681px;left:576px;white-space:nowrap" class="ft06">−1</p>
+<p style="position:absolute;top:715px;left:108px;white-space:nowrap" class="ft04">进行反 Z 变换，得到时域差分方程：</p>
+<p style="position:absolute;top:743px;left:324px;white-space:nowrap" class="ft05">� � − �� � − 1 = � � − � � − 1</p>
+<p style="position:absolute;top:775px;left:108px;white-space:nowrap" class="ft04">即：</p>
+<p style="position:absolute;top:803px;left:324px;white-space:nowrap" class="ft05">� � = � � − � � − 1 + �� � − 1</p>
+<p style="position:absolute;top:835px;left:144px;white-space:nowrap" class="ft04">其中，x[n] 是当前输入采样值，y[n] 是当前输出采样值，x[n</p>
+<p style="position:absolute;top:831px;left:639px;white-space:nowrap" class="ft08">−</p>
+<p style="position:absolute;top:835px;left:649px;white-space:nowrap" class="ft04">1] 和 y[n</p>
+<p style="position:absolute;top:831px;left:730px;white-space:nowrap" class="ft08">−</p>
+<p style="position:absolute;top:835px;left:741px;white-space:nowrap" class="ft04">1] 分别</p>
+<p style="position:absolute;top:865px;left:108px;white-space:nowrap" class="ft04">是前一个时刻的输入和输出采样值。这是一个递归结构，体现了 IIR 滤波器的特性。</p>
+<p style="position:absolute;top:918px;left:331px;white-space:nowrap" class="ft02">表 3.1 直流陷波器设计参数与性能表</p>
+<p style="position:absolute;top:976px;left:126px;white-space:nowrap" class="ft03">参数</p>
+<p style="position:absolute;top:976px;left:342px;white-space:nowrap" class="ft03">设计目标</p>
+<p style="position:absolute;top:976px;left:576px;white-space:nowrap" class="ft03">实际值/设计选择 (示例)</p>
+<p style="position:absolute;top:1037px;left:126px;white-space:nowrap" class="ft03">陷波频率</p>
+<p style="position:absolute;top:1037px;left:342px;white-space:nowrap" class="ft03">0 Hz (DC)</p>
+<p style="position:absolute;top:1037px;left:576px;white-space:nowrap" class="ft03">0 Hz</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 11" id="ecg-page-11">
+<div id="page11-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg011.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">10</p>
+<p style="position:absolute;top:130px;left:126px;white-space:nowrap" class="ft02">0Hz 处衰减</p>
+<p style="position:absolute;top:130px;left:342px;white-space:nowrap" class="ft02">≥30 dB</p>
+<p style="position:absolute;top:130px;left:576px;white-space:nowrap" class="ft02">> 60 dB (理论上无限)</p>
+<p style="position:absolute;top:190px;left:126px;white-space:nowrap" class="ft02">零点位置</p>
+<p style="position:absolute;top:190px;left:342px;white-space:nowrap" class="ft02">z=1</p>
+<p style="position:absolute;top:190px;left:576px;white-space:nowrap" class="ft02">z=1</p>
+<p style="position:absolute;top:251px;left:126px;white-space:nowrap" class="ft02">极点位置</p>
+<p style="position:absolute;top:251px;left:342px;white-space:nowrap" class="ft02">z=a ($a \approx 1, \$</p>
+<p style="position:absolute;top:251px;left:576px;white-space:nowrap" class="ft02">a\</p>
+<p style="position:absolute;top:311px;left:126px;white-space:nowrap" class="ft02">参数 a</p>
+<p style="position:absolute;top:311px;left:342px;white-space:nowrap" class="ft02">接近 1 的正实数</p>
+<p style="position:absolute;top:311px;left:576px;white-space:nowrap" class="ft02">0.992</p>
+<p style="position:absolute;top:401px;left:108px;white-space:nowrap" class="ft03">1.3.3 FIR</p>
+<p style="position:absolute;top:405px;left:186px;white-space:nowrap" class="ft04">数字低通滤波器设计与实现</p>
+<p style="position:absolute;top:452px;left:144px;white-space:nowrap" class="ft02">经过直流陷波处理后，信号中仍可能存在 50Hz 工频干扰及其他高频噪声。为此，需</p>
+<p style="position:absolute;top:482px;left:108px;white-space:nowrap" class="ft02">要设计一个 FIR 数字低通滤波器 。</p>
+<p style="position:absolute;top:530px;left:108px;white-space:nowrap" class="ft02">（1）设计原理与要求</p>
+<p style="position:absolute;top:569px;left:108px;white-space:nowrap" class="ft02">该低通滤波器的目标是：</p>
+<p style="position:absolute;top:606px;left:117px;white-space:nowrap" class="ft05">1.</p>
+<p style="position:absolute;top:608px;left:144px;white-space:nowrap" class="ft02">有效滤除 50Hz 工频干扰及其谐波。</p>
+<p style="position:absolute;top:636px;left:117px;white-space:nowrap" class="ft05">2.</p>
+<p style="position:absolute;top:638px;left:144px;white-space:nowrap" class="ft02">滤除 100Hz 以上的肌电噪声等高频干扰。</p>
+<p style="position:absolute;top:666px;left:117px;white-space:nowrap" class="ft05">3.</p>
+<p style="position:absolute;top:668px;left:144px;white-space:nowrap" class="ft02">保留 35Hz 以内的有效心电信号成分。 具体设计指标如下 ：</p>
+<p style="position:absolute;top:698px;left:143px;white-space:nowrap" class="ft02">通带截止频率 (Fp): 35 Hz</p>
+<p style="position:absolute;top:728px;left:143px;white-space:nowrap" class="ft02">采样频率 (Fsamp): 500 Hz</p>
+<p style="position:absolute;top:758px;left:143px;white-space:nowrap" class="ft02">阻带衰减 (As): 不低于 40 dB</p>
+<p style="position:absolute;top:806px;left:108px;white-space:nowrap" class="ft02">（2）设计方法与参数确定</p>
+<p style="position:absolute;top:845px;left:144px;white-space:nowrap" class="ft06">FIR 滤波器因其具有精确的线性相位特性和固有稳定性，在生物医学信号处理中得到</p>
+<p style="position:absolute;top:875px;left:108px;white-space:nowrap" class="ft06">广泛应用 9。线性相位意味着滤波器对通带内所有频率分量产生相同的时延，从而保持信</p>
+<p style="position:absolute;top:905px;left:108px;white-space:nowrap" class="ft06">号波形不失真，这对于形态学分析非常重要的 ECG 信号尤为关键。常用的 FIR 滤波器设计</p>
+<p style="position:absolute;top:935px;left:108px;white-space:nowrap" class="ft06">方法包括窗函数法和最优化方法。</p>
+<p style="position:absolute;top:965px;left:143px;white-space:nowrap" class="ft02">窗函数法： 通过对理想滤波器冲激响应进行加窗截断得到 FIR 滤波器系数。不同窗</p>
+<p style="position:absolute;top:995px;left:143px;white-space:nowrap" class="ft02">函数具有不同的主瓣宽度和旁瓣衰减特性</p>
+<p style="position:absolute;top:994px;left:476px;white-space:nowrap" class="ft07">11</p>
+<p style="position:absolute;top:995px;left:485px;white-space:nowrap" class="ft02">。Kaiser 窗允许根据过渡带宽度和阻带</p>
+<p style="position:absolute;top:1025px;left:143px;white-space:nowrap" class="ft02">衰减要求来调整参数。</p>
+<p style="position:absolute;top:1055px;left:143px;white-space:nowrap" class="ft02">Parks-McClellan 算法（等波纹法）： 该算法在给定滤波器阶数的情况下，能够设</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 12" id="ecg-page-12">
+<div id="page12-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg012.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">11</p>
+<p style="position:absolute;top:117px;left:143px;white-space:nowrap" class="ft02">计出在通带和阻带内具有最小最大加权误差的 FIR 滤波器，即通带和阻带波纹是等幅</p>
+<p style="position:absolute;top:147px;left:143px;white-space:nowrap" class="ft02">的</p>
+<p style="position:absolute;top:145px;left:170px;white-space:nowrap" class="ft03">13</p>
+<p style="position:absolute;top:147px;left:179px;white-space:nowrap" class="ft02">。对于有严格指标要求的滤波器设计，此方法通常能获得最优结果。 考虑到本</p>
+<p style="position:absolute;top:177px;left:143px;white-space:nowrap" class="ft02">项目对阻带衰减和过渡带有明确且较为严格的要求，选择 Parks-McClellan 算法进</p>
+<p style="position:absolute;top:207px;left:143px;white-space:nowrap" class="ft02">行 FIR 低通滤波器设计。</p>
+<p style="position:absolute;top:255px;left:108px;white-space:nowrap" class="ft04">滤波器阶数 (N) 的确定：</p>
+<p style="position:absolute;top:285px;left:144px;white-space:nowrap" class="ft04">滤波器阶数 N 是影响 FIR 滤波器性能的关键参数。阶数越高，滤波器的频率响应越能</p>
+<p style="position:absolute;top:315px;left:108px;white-space:nowrap" class="ft04">逼近理想特性（如更窄的过渡带、更大的阻带衰减），但计算量和延迟（对于线性相位</p>
+<p style="position:absolute;top:345px;left:108px;white-space:nowrap" class="ft04">FIR，群延迟为 N/2）也随之增加。</p>
+<p style="position:absolute;top:375px;left:144px;white-space:nowrap" class="ft04">对于 Parks-McClellan 算法，可以使用一些经验公式估算所需阶数，这里使用的是</p>
+<p style="position:absolute;top:405px;left:108px;white-space:nowrap" class="ft04">Kaiser 的阶数估计公式或 Fred Harris 提出的经验法则：</p>
+<p style="position:absolute;top:460px;left:393px;white-space:nowrap" class="ft05">� ≈</p>
+<p style="position:absolute;top:447px;left:453px;white-space:nowrap" class="ft05">�</p>
+<p style="position:absolute;top:455px;left:464px;white-space:nowrap" class="ft06">�</p>
+<p style="position:absolute;top:447px;left:474px;white-space:nowrap" class="ft05">− 8</p>
+<p style="position:absolute;top:476px;left:429px;white-space:nowrap" class="ft05">2.285 ⋅</p>
+<p style="position:absolute;top:478px;left:486px;white-space:nowrap" class="ft04">Δ</p>
+<p style="position:absolute;top:476px;left:504px;white-space:nowrap" class="ft05">ω</p>
+<p style="position:absolute;top:485px;left:517px;white-space:nowrap" class="ft06">�</p>
+<p style="position:absolute;top:537px;left:144px;white-space:nowrap" class="ft04">根据本项目指标：</p>
+<p style="position:absolute;top:537px;left:297px;white-space:nowrap" class="ft07">�</p>
+<p style="position:absolute;top:544px;left:307px;white-space:nowrap" class="ft08">����</p>
+<p style="position:absolute;top:537px;left:337px;white-space:nowrap" class="ft04">=500 Hz，Δ</p>
+<p style="position:absolute;top:536px;left:436px;white-space:nowrap" class="ft05">F = 45Hz − 35 Hz = 10 Hz</p>
+<p style="position:absolute;top:537px;left:643px;white-space:nowrap" class="ft04">，</p>
+<p style="position:absolute;top:536px;left:661px;white-space:nowrap" class="ft05">A</p>
+<p style="position:absolute;top:544px;left:672px;white-space:nowrap" class="ft06">s</p>
+<p style="position:absolute;top:534px;left:679px;white-space:nowrap" class="ft09">​</p>
+<p style="position:absolute;top:536px;left:701px;white-space:nowrap" class="ft05">= 40 dB</p>
+<p style="position:absolute;top:537px;left:765px;white-space:nowrap" class="ft04">。</p>
+<p style="position:absolute;top:567px;left:108px;white-space:nowrap" class="ft04">使用 Fred Harris 法则估算：N≈90.9。</p>
+<p style="position:absolute;top:597px;left:144px;white-space:nowrap" class="ft04">通常选择一个稍大于估算值的整数，并倾向于奇数阶。此处可初选 N=91（长度 92）</p>
+<p style="position:absolute;top:627px;left:108px;white-space:nowrap" class="ft04">或 N=90（长度 91）。实际设计时，我们通过 MATLAB 的 firpmord 和 firpm 函数，精确</p>
+<p style="position:absolute;top:657px;left:108px;white-space:nowrap" class="ft04">确定满足所有指标的最小阶数。</p>
+<p style="position:absolute;top:687px;left:108px;white-space:nowrap" class="ft04">滤波器系数的计算：</p>
+<p style="position:absolute;top:717px;left:144px;white-space:nowrap" class="ft04">首先输入归一化的频带边缘、各频带的期望幅值以及各频带的权重。</p>
+<p style="position:absolute;top:747px;left:108px;white-space:nowrap" class="ft04">归一化频率（相对于 Nyquist 频率 Fsamp</p>
+<p style="position:absolute;top:744px;left:432px;white-space:nowrap" class="ft010">​</p>
+<p style="position:absolute;top:747px;left:450px;white-space:nowrap" class="ft04">/2）：</p>
+<p style="position:absolute;top:776px;left:143px;white-space:nowrap" class="ft02">通带边缘：</p>
+<p style="position:absolute;top:774px;left:233px;white-space:nowrap" class="ft011">�</p>
+<p style="position:absolute;top:783px;left:243px;white-space:nowrap" class="ft012">�</p>
+<p style="position:absolute;top:774px;left:255px;white-space:nowrap" class="ft011">=</p>
+<p style="position:absolute;top:768px;left:296px;white-space:nowrap" class="ft012">�</p>
+<p style="position:absolute;top:772px;left:304px;white-space:nowrap" class="ft013">�</p>
+<p style="position:absolute;top:788px;left:280px;white-space:nowrap" class="ft012">�</p>
+<p style="position:absolute;top:793px;left:287px;white-space:nowrap" class="ft013">����</p>
+<p style="position:absolute;top:788px;left:313px;white-space:nowrap" class="ft012">/2</p>
+<p style="position:absolute;top:774px;left:337px;white-space:nowrap" class="ft011">=</p>
+<p style="position:absolute;top:769px;left:371px;white-space:nowrap" class="ft012">35</p>
+<p style="position:absolute;top:788px;left:361px;white-space:nowrap" class="ft012">500/2</p>
+<p style="position:absolute;top:774px;left:406px;white-space:nowrap" class="ft011">=</p>
+<p style="position:absolute;top:769px;left:428px;white-space:nowrap" class="ft012">35</p>
+<p style="position:absolute;top:788px;left:424px;white-space:nowrap" class="ft012">250</p>
+<p style="position:absolute;top:774px;left:450px;white-space:nowrap" class="ft011">= 0.14</p>
+<p style="position:absolute;top:813px;left:143px;white-space:nowrap" class="ft02">阻带边缘：</p>
+<p style="position:absolute;top:811px;left:233px;white-space:nowrap" class="ft011">�</p>
+<p style="position:absolute;top:820px;left:243px;white-space:nowrap" class="ft012">�</p>
+<p style="position:absolute;top:811px;left:254px;white-space:nowrap" class="ft011">=</p>
+<p style="position:absolute;top:804px;left:283px;white-space:nowrap" class="ft012">�</p>
+<p style="position:absolute;top:809px;left:291px;white-space:nowrap" class="ft013">�,����</p>
+<p style="position:absolute;top:825px;left:278px;white-space:nowrap" class="ft012">�</p>
+<p style="position:absolute;top:830px;left:286px;white-space:nowrap" class="ft013">����</p>
+<p style="position:absolute;top:825px;left:312px;white-space:nowrap" class="ft012">/2</p>
+<p style="position:absolute;top:811px;left:336px;white-space:nowrap" class="ft011">=</p>
+<p style="position:absolute;top:806px;left:370px;white-space:nowrap" class="ft012">45</p>
+<p style="position:absolute;top:825px;left:360px;white-space:nowrap" class="ft012">500/2</p>
+<p style="position:absolute;top:811px;left:404px;white-space:nowrap" class="ft011">=</p>
+<p style="position:absolute;top:806px;left:426px;white-space:nowrap" class="ft012">45</p>
+<p style="position:absolute;top:825px;left:423px;white-space:nowrap" class="ft012">250</p>
+<p style="position:absolute;top:811px;left:449px;white-space:nowrap" class="ft011">= 0.18</p>
+<p style="position:absolute;top:854px;left:143px;white-space:nowrap" class="ft02">频带向量：freq_edges = [0, fp, fs, 1]</p>
+<p style="position:absolute;top:901px;left:108px;white-space:nowrap" class="ft02">（3） 滤波器实现</p>
+<p style="position:absolute;top:940px;left:144px;white-space:nowrap" class="ft04">FIR 滤波器的输出 y[n] 是输入信号 x[n] 与滤波器冲激响应 h[k]（即滤波器系数）</p>
+<p style="position:absolute;top:970px;left:108px;white-space:nowrap" class="ft04">的线性卷积：</p>
+<p style="position:absolute;top:1012px;left:363px;white-space:nowrap" class="ft05">� � =</p>
+<p style="position:absolute;top:1041px;left:419px;white-space:nowrap" class="ft06">�=0</p>
+<p style="position:absolute;top:990px;left:426px;white-space:nowrap" class="ft06">�</p>
+<p style="position:absolute;top:1012px;left:446px;white-space:nowrap" class="ft05">ℎ � ⋅ � � − �</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 13" id="ecg-page-13">
+<div id="page13-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg013.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">12</p>
+<p style="position:absolute;top:152px;left:108px;white-space:nowrap" class="ft02">其中 N 为滤波器的阶数。</p>
+<p style="position:absolute;top:209px;left:317px;white-space:nowrap" class="ft03">表 3.2 FIR 低通滤波器设计参数与性能表</p>
+<p style="position:absolute;top:267px;left:108px;white-space:nowrap" class="ft04">参数</p>
+<p style="position:absolute;top:267px;left:342px;white-space:nowrap" class="ft04">设计目标</p>
+<p style="position:absolute;top:267px;left:576px;white-space:nowrap" class="ft04">实际值/设计选择</p>
+<p style="position:absolute;top:328px;left:108px;white-space:nowrap" class="ft04">通带截止频率 (Fp</p>
+<p style="position:absolute;top:324px;left:252px;white-space:nowrap" class="ft05">​</p>
+<p style="position:absolute;top:328px;left:270px;white-space:nowrap" class="ft04">)</p>
+<p style="position:absolute;top:328px;left:342px;white-space:nowrap" class="ft04">≤35 Hz</p>
+<p style="position:absolute;top:328px;left:576px;white-space:nowrap" class="ft04">35 Hz</p>
+<p style="position:absolute;top:388px;left:108px;white-space:nowrap" class="ft04">阻带起始频率 (Fs,edge</p>
+<p style="position:absolute;top:408px;left:108px;white-space:nowrap" class="ft05">​</p>
+<p style="position:absolute;top:411px;left:126px;white-space:nowrap" class="ft04">)</p>
+<p style="position:absolute;top:388px;left:342px;white-space:nowrap" class="ft04">Fp</p>
+<p style="position:absolute;top:385px;left:360px;white-space:nowrap" class="ft05">​</p>
+<p style="position:absolute;top:388px;left:378px;white-space:nowrap" class="ft04">+≤10 Hz</p>
+<p style="position:absolute;top:388px;left:576px;white-space:nowrap" class="ft04">45 Hz</p>
+<p style="position:absolute;top:472px;left:108px;white-space:nowrap" class="ft04">过渡带宽度</p>
+<p style="position:absolute;top:472px;left:342px;white-space:nowrap" class="ft04">≤10 Hz</p>
+<p style="position:absolute;top:472px;left:576px;white-space:nowrap" class="ft04">10 Hz</p>
+<p style="position:absolute;top:532px;left:108px;white-space:nowrap" class="ft04">阻带衰减 (As</p>
+<p style="position:absolute;top:529px;left:216px;white-space:nowrap" class="ft05">​</p>
+<p style="position:absolute;top:532px;left:234px;white-space:nowrap" class="ft04">)</p>
+<p style="position:absolute;top:532px;left:342px;white-space:nowrap" class="ft04">≥40 dB</p>
+<p style="position:absolute;top:532px;left:576px;white-space:nowrap" class="ft04">42 dB</p>
+<p style="position:absolute;top:593px;left:108px;white-space:nowrap" class="ft04">通带波纹 (Ap</p>
+<p style="position:absolute;top:590px;left:216px;white-space:nowrap" class="ft05">​</p>
+<p style="position:absolute;top:593px;left:234px;white-space:nowrap" class="ft04">)</p>
+<p style="position:absolute;top:593px;left:342px;white-space:nowrap" class="ft04">< 1 dB</p>
+<p style="position:absolute;top:593px;left:576px;white-space:nowrap" class="ft04">0.5 dB</p>
+<p style="position:absolute;top:653px;left:108px;white-space:nowrap" class="ft04">滤波器阶数 (N)</p>
+<p style="position:absolute;top:653px;left:360px;white-space:nowrap" class="ft04">≈90</p>
+<p style="position:absolute;top:653px;left:576px;white-space:nowrap" class="ft04">90</p>
+<p style="position:absolute;top:714px;left:108px;white-space:nowrap" class="ft04">设计方法</p>
+<p style="position:absolute;top:714px;left:342px;white-space:nowrap" class="ft04">Parks-McClellan</p>
+<p style="position:absolute;top:714px;left:576px;white-space:nowrap" class="ft04">Parks-McClellan</p>
+<p style="position:absolute;top:774px;left:108px;white-space:nowrap" class="ft04">采样频率</p>
+<p style="position:absolute;top:774px;left:342px;white-space:nowrap" class="ft04">500 Hz</p>
+<p style="position:absolute;top:774px;left:576px;white-space:nowrap" class="ft04">500 Hz</p>
+<p style="position:absolute;top:870px;left:108px;white-space:nowrap" class="ft06">1.3.4</p>
+<p style="position:absolute;top:873px;left:153px;white-space:nowrap" class="ft07">滤波信号动态范围调整</p>
+<p style="position:absolute;top:921px;left:144px;white-space:nowrap" class="ft04">经过直流陷波和低通滤波后，ECG 信号的噪声已得到有效抑制。为了在 320x240 像素</p>
+<p style="position:absolute;top:951px;left:108px;white-space:nowrap" class="ft04">的屏幕上清晰显示处理后的时域波形，需要将其动态范围（即信号最大值与最小值之差）</p>
+<p style="position:absolute;top:981px;left:108px;white-space:nowrap" class="ft04">限制在 120 左右 。</p>
+<p style="position:absolute;top:1029px;left:108px;white-space:nowrap" class="ft02">（1）方法论：线性缩放</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 14" id="ecg-page-14">
+<div id="page14-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg014.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">13</p>
+<p style="position:absolute;top:117px;left:144px;white-space:nowrap" class="ft02">线性缩放(Min-Max Normalization)是一种常用的数据归一化方法，可以将数据按比</p>
+<p style="position:absolute;top:147px;left:108px;white-space:nowrap" class="ft02">例映射到一个新的指定区间，同时保持数据点之间的相对关系。</p>
+<p style="position:absolute;top:177px;left:144px;white-space:nowrap" class="ft02">假设滤波后的 ECG 数据段为 ecg[i]，其在该段内的最小值为 min_val，最大值为</p>
+<p style="position:absolute;top:207px;left:108px;white-space:nowrap" class="ft02">max_val。</p>
+<p style="position:absolute;top:239px;left:149px;white-space:nowrap" class="ft03">1</p>
+<p style="position:absolute;top:237px;left:180px;white-space:nowrap" class="ft04">计算原始动态范围：current_range=max_val</p>
+<p style="position:absolute;top:235px;left:531px;white-space:nowrap" class="ft05">−</p>
+<p style="position:absolute;top:237px;left:545px;white-space:nowrap" class="ft04">min_val。</p>
+<p style="position:absolute;top:266px;left:144px;white-space:nowrap" class="ft06">②</p>
+<p style="position:absolute;top:267px;left:175px;white-space:nowrap" class="ft04">目标动态范围：target_range=120。</p>
+<p style="position:absolute;top:297px;left:144px;white-space:nowrap" class="ft04">③ 计算缩放后的值</p>
+<p style="position:absolute;top:335px;left:189px;white-space:nowrap" class="ft07">������</p>
+<p style="position:absolute;top:343px;left:236px;white-space:nowrap" class="ft08">�</p>
+<p style="position:absolute;top:335px;left:242px;white-space:nowrap" class="ft07">�� �</p>
+<p style="position:absolute;top:336px;left:277px;white-space:nowrap" class="ft09">：</p>
+<p style="position:absolute;top:335px;left:293px;white-space:nowrap" class="ft07">������</p>
+<p style="position:absolute;top:343px;left:341px;white-space:nowrap" class="ft08">�</p>
+<p style="position:absolute;top:335px;left:347px;white-space:nowrap" class="ft07">�� � = ���</p>
+<p style="position:absolute;top:343px;left:435px;white-space:nowrap" class="ft08">�</p>
+<p style="position:absolute;top:335px;left:442px;white-space:nowrap" class="ft07">�� − ���</p>
+<p style="position:absolute;top:343px;left:504px;white-space:nowrap" class="ft08">�</p>
+<p style="position:absolute;top:335px;left:512px;white-space:nowrap" class="ft07">����� � − ���</p>
+<p style="position:absolute;top:343px;left:617px;white-space:nowrap" class="ft08">�</p>
+<p style="position:absolute;top:335px;left:624px;white-space:nowrap" class="ft07">��</p>
+<p style="position:absolute;top:334px;left:638px;white-space:nowrap" class="ft07">​ × ������</p>
+<p style="position:absolute;top:343px;left:722px;white-space:nowrap" class="ft08">�</p>
+<p style="position:absolute;top:335px;left:728px;white-space:nowrap" class="ft07">����</p>
+<p style="position:absolute;top:375px;left:180px;white-space:nowrap" class="ft04">此公式将原始数据线性地映射到 [0,target_range] 区间，信号的峰峰值即为</p>
+<p style="position:absolute;top:405px;left:144px;white-space:nowrap" class="ft04">120。</p>
+<p style="position:absolute;top:786px;left:349px;white-space:nowrap" class="ft00">图 5 经过直流滤波器之后的 ECG 信号</p>
+<p style="position:absolute;top:831px;left:144px;white-space:nowrap" class="ft04">重要的是，这种动态范围调整主要是为了满足显示要求，并不改变信号本身的形态特</p>
+<p style="position:absolute;top:861px;left:108px;white-space:nowrap" class="ft04">征。后续有基于绝对幅值的分析，应使用缩放前的数据，或者相应地调整分析参数。不过，</p>
+<p style="position:absolute;top:891px;left:108px;white-space:nowrap" class="ft04">本项目中，心率估算通常基于相对峰值和时间间隔，受此缩放影响较小。</p>
+<p style="position:absolute;top:977px;left:108px;white-space:nowrap" class="ft010">1.3.5</p>
+<p style="position:absolute;top:981px;left:153px;white-space:nowrap" class="ft011">心率估算</p>
+<p style="position:absolute;top:1028px;left:144px;white-space:nowrap" class="ft04">心率是反映心脏功能的重要生理参数。从 ECG 信号中估算心率的核心在于准确检测</p>
+<p style="position:absolute;top:1058px;left:108px;white-space:nowrap" class="ft04">QRS 波群，特别是其中最显著的 R 波尖峰 。</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 15" id="ecg-page-15">
+<div id="page15-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg015.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">14</p>
+<p style="position:absolute;top:117px;left:108px;white-space:nowrap" class="ft02">方法论：基于 R 峰检测的 RR 间期计算：</p>
+<p style="position:absolute;top:156px;left:143px;white-space:nowrap" class="ft02">RS 波群检测： QRS 波群是 ECG 信号中能量最集中、幅度最高的成分，其 R 峰易于识</p>
+<p style="position:absolute;top:186px;left:143px;white-space:nowrap" class="ft02">别，是心率计算的基准点</p>
+<p style="position:absolute;top:184px;left:350px;white-space:nowrap" class="ft03">17</p>
+<p style="position:absolute;top:186px;left:359px;white-space:nowrap" class="ft02">。</p>
+<p style="position:absolute;top:216px;left:143px;white-space:nowrap" class="ft02">Pan-Tompkins 算法： 这是一个经典且广泛应用的 QRS 检测算法，以其鲁棒性和实时</p>
+<p style="position:absolute;top:246px;left:143px;white-space:nowrap" class="ft02">性著称</p>
+<p style="position:absolute;top:244px;left:206px;white-space:nowrap" class="ft03">18</p>
+<p style="position:absolute;top:246px;left:215px;white-space:nowrap" class="ft02">。该算法主要包括以下步骤：</p>
+<p style="position:absolute;top:274px;left:147px;white-space:nowrap" class="ft04">1.</p>
+<p style="position:absolute;top:276px;left:174px;white-space:nowrap" class="ft02">带通滤波 (Bandpass Filtering)： 原始 Pan-Tompkins 算法建议使用 5-15Hz 的</p>
+<p style="position:absolute;top:306px;left:174px;white-space:nowrap" class="ft02">带通滤波器以最大化 QRS 能量并抑制肌电噪声、基线漂移、工频干扰及 P 波/T 波。</p>
+<p style="position:absolute;top:336px;left:174px;white-space:nowrap" class="ft02">本项目中，经过之前的直流陷波和 35Hz 低通滤波后，信号已具备较好的预处理</p>
+<p style="position:absolute;top:366px;left:174px;white-space:nowrap" class="ft02">基础，可以直接输入后续步骤，或者根据需要再施加一个针对 QRS 优化的窄带通</p>
+<p style="position:absolute;top:396px;left:174px;white-space:nowrap" class="ft02">滤波器。</p>
+<p style="position:absolute;top:424px;left:147px;white-space:nowrap" class="ft04">2.</p>
+<p style="position:absolute;top:426px;left:174px;white-space:nowrap" class="ft02">微分 (Differentiation)： 对滤波后的信号进行微分，以增强 QRS 波群的快速</p>
+<p style="position:absolute;top:456px;left:174px;white-space:nowrap" class="ft02">斜率部分，突出高频特性。</p>
+<p style="position:absolute;top:484px;left:147px;white-space:nowrap" class="ft04">3.</p>
+<p style="position:absolute;top:486px;left:174px;white-space:nowrap" class="ft02">平方 (Squaring)： 将微分后的信号逐点平方。此操作使所有数据点变为正值，</p>
+<p style="position:absolute;top:516px;left:174px;white-space:nowrap" class="ft02">并进一步放大了 QRS 波群的能量，同时抑制了低幅度的噪声。</p>
+<p style="position:absolute;top:544px;left:147px;white-space:nowrap" class="ft04">4.</p>
+<p style="position:absolute;top:546px;left:174px;white-space:nowrap" class="ft02">移动窗口积分 (Moving Window Integration, MWI)： 对平方后的信号进行移动</p>
+<p style="position:absolute;top:576px;left:174px;white-space:nowrap" class="ft02">窗口积分。积分窗口的宽度通常选择略大于典型 QRS 波群的持续时间，采用</p>
+<p style="position:absolute;top:606px;left:174px;white-space:nowrap" class="ft02">150ms。积分操作能平滑信号，形成一个峰值对应 QRS 波群位置的特征信号。</p>
+<p style="position:absolute;top:634px;left:147px;white-space:nowrap" class="ft04">5.</p>
+<p style="position:absolute;top:636px;left:174px;white-space:nowrap" class="ft02">自适应阈值判决： 对积分后得到的特征信号进行峰值检测。为了适应 ECG 信号</p>
+<p style="position:absolute;top:666px;left:174px;white-space:nowrap" class="ft02">幅度和噪声水平的可能变化，Pan-Tompkins 算法采用自适应阈值技术。通常维护</p>
+<p style="position:absolute;top:696px;left:174px;white-space:nowrap" class="ft02">两个阈值：信号阈值和噪声阈值。这两个阈值根据最近检测到的信号峰值和噪声</p>
+<p style="position:absolute;top:726px;left:174px;white-space:nowrap" class="ft02">峰值动态更新。当检测到的特征信号峰值超过信号阈值时，初步判断为 QRS 候选。</p>
+<p style="position:absolute;top:756px;left:174px;white-space:nowrap" class="ft02">算法还包括一些额外的判决规则，以及用于 T 波识别和丢失 QRS 波群回溯搜索的</p>
+<p style="position:absolute;top:786px;left:174px;white-space:nowrap" class="ft02">逻辑，以提高检测的准确性和鲁棒性。</p>
+<p style="position:absolute;top:816px;left:143px;white-space:nowrap" class="ft02">R 峰定位 (R-Peak Localization)： 在通过阈值判决确定 QRS 波群的大致位置后，</p>
+<p style="position:absolute;top:846px;left:143px;white-space:nowrap" class="ft02">需要在该时间窗口内精确找到 R 峰的顶点。</p>
+<p style="position:absolute;top:876px;left:143px;white-space:nowrap" class="ft02">RR 间期计算 (RR Interval Calculation)： RR 间期是连续两个 R 峰之间的时间间</p>
+<p style="position:absolute;top:906px;left:143px;white-space:nowrap" class="ft02">隔。</p>
+<p style="position:absolute;top:954px;left:144px;white-space:nowrap" class="ft02">心率估算的准确性高度依赖于前面滤波步骤的效果。有效的噪声去除是保证 R 峰被准</p>
+<p style="position:absolute;top:984px;left:108px;white-space:nowrap" class="ft02">确、可靠检测的前提。同时，Pan-Tompkins 算法中的自适应阈值机制对于处理 ECG 信号</p>
+<p style="position:absolute;top:1014px;left:108px;white-space:nowrap" class="ft02">本身幅度和噪声水平的波动至关重要，使其能够应对单个记录内部或不同记录之间的信号</p>
+<p style="position:absolute;top:1044px;left:108px;white-space:nowrap" class="ft02">变异性</p>
+<p style="position:absolute;top:1042px;left:171px;white-space:nowrap" class="ft03">18</p>
+<p style="position:absolute;top:1044px;left:180px;white-space:nowrap" class="ft02">。</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 16" id="ecg-page-16">
+<div id="page16-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg016.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">15</p>
+<p style="position:absolute;top:154px;left:108px;white-space:nowrap" class="ft02"><b>1.4</b></p>
+<p style="position:absolute;top:158px;left:138px;white-space:nowrap" class="ft03">联合调试与总体测试</p>
+<p style="position:absolute;top:204px;left:144px;white-space:nowrap" class="ft04">本节将展示按照第三章设计的算法对原始 ECG 数据进行处理后的各项结果，并对结果</p>
+<p style="position:absolute;top:234px;left:108px;white-space:nowrap" class="ft04">进行分析与讨论，重点在于各滤波阶段的效果对比以及系统总体性能的评估 。</p>
+<p style="position:absolute;top:272px;left:108px;white-space:nowrap" class="ft05">1.4.1</p>
+<p style="position:absolute;top:276px;left:153px;white-space:nowrap" class="ft03">各滤波阶段效果与频谱比较</p>
+<p style="position:absolute;top:323px;left:144px;white-space:nowrap" class="ft04">为了直观评估各滤波模块的性能，将分别展示信号在处理流程中不同阶段的时域波形</p>
+<p style="position:absolute;top:353px;left:108px;white-space:nowrap" class="ft04">和频域谱图。</p>
+<p style="position:absolute;top:401px;left:108px;white-space:nowrap" class="ft04">（1）时域波形：</p>
+<p style="position:absolute;top:434px;left:143px;white-space:nowrap" class="ft04">原始 ECG 信号：</p>
+<p style="position:absolute;top:810px;left:411px;white-space:nowrap" class="ft06">图 6 原始波形展示</p>
+<p style="position:absolute;top:831px;left:143px;white-space:nowrap" class="ft04">直流陷波后 ECG 信号：</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 17" id="ecg-page-17">
+<div id="page17-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg017.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">16</p>
+<p style="position:absolute;top:486px;left:356px;white-space:nowrap" class="ft02">图 7 直流陷波后 ECG 信号时域波形</p>
+<p style="position:absolute;top:507px;left:143px;white-space:nowrap" class="ft03">低通滤波后 ECG 信号：</p>
+<p style="position:absolute;top:909px;left:348px;white-space:nowrap" class="ft02">图 8 低通滤波后 ECG 信号时域波形图</p>
+<p style="position:absolute;top:938px;left:144px;white-space:nowrap" class="ft03">经过低通滤波器后，信号波形变得更加平滑，高频噪声和 50Hz 工频干扰得到显著抑</p>
+<p style="position:absolute;top:971px;left:108px;white-space:nowrap" class="ft03">制，P 波、QRS 波群和 T 波的轮廓更加清晰。</p>
+<p style="position:absolute;top:1004px;left:143px;white-space:nowrap" class="ft03">动态范围调整后 ECG 信号：</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 18" id="ecg-page-18">
+<div id="page18-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg018.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">17</p>
+<p style="position:absolute;top:500px;left:333px;white-space:nowrap" class="ft02">图 9 动态范围调整后 ECG 信号时域波形图</p>
+<p style="position:absolute;top:526px;left:144px;white-space:nowrap" class="ft03">此波形是低通滤波后信号经过线性缩放的结果，其峰峰值被调整到 120 左右，适合在</p>
+<p style="position:absolute;top:556px;left:108px;white-space:nowrap" class="ft03">指定屏幕上显示，波形形态与缩放前保持一致。</p>
+<p style="position:absolute;top:604px;left:108px;white-space:nowrap" class="ft04">（2）频域谱图</p>
+<p style="position:absolute;top:634px;left:144px;white-space:nowrap" class="ft04">为了定量分析各滤波器的效果，将对比原始信号、直流陷波后信号以及低通滤波后信</p>
+<p style="position:absolute;top:664px;left:108px;white-space:nowrap" class="ft04">号的功率谱密度图或幅值谱图。所有频谱图的横坐标均以赫兹（Hz）为单位，纵坐标以分</p>
+<p style="position:absolute;top:694px;left:108px;white-space:nowrap" class="ft04">贝（dB）为单位，以便清晰观察衰减特性 。</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 19" id="ecg-page-19">
+<div id="page19-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg019.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">18</p>
+<p style="position:absolute;top:493px;left:408px;white-space:nowrap" class="ft02">图 10 频谱对比分析</p>
+<p style="position:absolute;top:520px;left:108px;white-space:nowrap" class="ft03">频谱分析：</p>
+<p style="position:absolute;top:557px;left:117px;white-space:nowrap" class="ft04">1.</p>
+<p style="position:absolute;top:559px;left:144px;white-space:nowrap" class="ft03">原始信号频谱： （参考 1.3.1 节的频谱图）清晰显示 0Hz 附近的直流/基线漂移成</p>
+<p style="position:absolute;top:589px;left:144px;white-space:nowrap" class="ft03">分、35Hz 以内的主要 ECG 能量区、50Hz 处的工频干扰峰，以及更高频率的噪声。</p>
+<p style="position:absolute;top:617px;left:117px;white-space:nowrap" class="ft04">2.</p>
+<p style="position:absolute;top:619px;left:144px;white-space:nowrap" class="ft03">直流陷波后信号频谱： 与原始频谱相比，最显著的变化是 0Hz 及其附近极低频区域</p>
+<p style="position:absolute;top:649px;left:144px;white-space:nowrap" class="ft03">的能量大幅衰减，验证了直流陷波器对基线漂移和直流分量的有效抑制。50Hz 工频</p>
+<p style="position:absolute;top:679px;left:144px;white-space:nowrap" class="ft03">干扰和高频噪声成分依然存在。</p>
+<p style="position:absolute;top:707px;left:117px;white-space:nowrap" class="ft04">3.</p>
+<p style="position:absolute;top:709px;left:144px;white-space:nowrap" class="ft03">低通滤波后信号频谱： 此阶段的频谱显示，在通带（0-35Hz）内的 ECG 信号主要频</p>
+<p style="position:absolute;top:739px;left:144px;white-space:nowrap" class="ft03">率成分得到了保留。而在阻带起始频率（45Hz）之后，特别是 50Hz 工频干扰处以及</p>
+<p style="position:absolute;top:769px;left:144px;white-space:nowrap" class="ft03">更高频率的噪声区域，信号能量均有显著的衰减。过渡带（35-45Hz）则表现为能量</p>
+<p style="position:absolute;top:799px;left:144px;white-space:nowrap" class="ft03">的快速下降。 通过这些频谱的对比，可以直观且定量地评估所设计的滤波器是否达</p>
+<p style="position:absolute;top:829px;left:144px;white-space:nowrap" class="ft03">到了预期的频率选择特性，即有效滤除目标噪声同时最大限度地保留有用信号成分。</p>
+<p style="position:absolute;top:907px;left:108px;white-space:nowrap" class="ft05">1.4.2</p>
+<p style="position:absolute;top:910px;left:153px;white-space:nowrap" class="ft06">系统总体性能评估</p>
+<p style="position:absolute;top:957px;left:108px;white-space:nowrap" class="ft03">根据项目提出的要求，对本设计的整体性能进行评估 ：</p>
+<p style="position:absolute;top:994px;left:117px;white-space:nowrap" class="ft04">1.</p>
+<p style="position:absolute;top:996px;left:144px;white-space:nowrap" class="ft03">原始数据频谱分析： 已在 1.3.1 节完成。频谱分析结果清晰地揭示了原始信号中包</p>
+<p style="position:absolute;top:1026px;left:144px;white-space:nowrap" class="ft03">含的直流分量、基线漂移、工频干扰和高频噪声，与理论预期相符，为后续滤波处理</p>
+<p style="position:absolute;top:1056px;left:144px;white-space:nowrap" class="ft03">提供了依据。</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 20" id="ecg-page-20">
+<div id="page20-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg020.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">19</p>
+<p style="position:absolute;top:115px;left:117px;white-space:nowrap" class="ft02">2.</p>
+<p style="position:absolute;top:117px;left:144px;white-space:nowrap" class="ft03">数字直流陷波器： 设计的 IIR 直流陷波器理论上能在 0Hz 处实现极大衰减（远超</p>
+<p style="position:absolute;top:147px;left:144px;white-space:nowrap" class="ft03">30dB 要求）。通过参数 a 的选择，平衡了陷波深度和带宽。</p>
+<p style="position:absolute;top:175px;left:117px;white-space:nowrap" class="ft02">3.</p>
+<p style="position:absolute;top:177px;left:144px;white-space:nowrap" class="ft03">FIR 数字低通滤波器： 采用 Parks-McClellan 算法设计的 FIR 低通滤波器，其通带</p>
+<p style="position:absolute;top:207px;left:144px;white-space:nowrap" class="ft03">截止频率为 35Hz，阻带起始频率为 45Hz，过渡带宽度为 10Hz。通过选择合适的阶数，</p>
+<p style="position:absolute;top:237px;left:144px;white-space:nowrap" class="ft03">实现了阻带衰减不小于 40dB 的设计目标，同时保持了通带内信号的完整性。滤波器</p>
+<p style="position:absolute;top:267px;left:144px;white-space:nowrap" class="ft03">的线性相位特性保证了 ECG 波形不失真。</p>
+<p style="position:absolute;top:295px;left:117px;white-space:nowrap" class="ft02">4.</p>
+<p style="position:absolute;top:297px;left:144px;white-space:nowrap" class="ft03">动态范围调整： 采用线性缩放方法，已成功将滤波后的 ECG 信号时域数据动态范围</p>
+<p style="position:absolute;top:327px;left:144px;white-space:nowrap" class="ft03">限制在 120 左右，满足了 320x240 屏幕显示的要求。</p>
+<p style="position:absolute;top:355px;left:117px;white-space:nowrap" class="ft02">5.</p>
+<p style="position:absolute;top:357px;left:144px;white-space:nowrap" class="ft03">滤波前后频谱比较： 1.4.1 节通过时域波形和频域谱图的对比，清晰展示了各滤波</p>
+<p style="position:absolute;top:387px;left:144px;white-space:nowrap" class="ft03">阶段对信号的影响，验证了滤波器的有效性。</p>
+<p style="position:absolute;top:415px;left:117px;white-space:nowrap" class="ft02">6.</p>
+<p style="position:absolute;top:417px;left:144px;white-space:nowrap" class="ft03">心率估算： 采用基于 Pan-Tompkins 算法的 R 峰检测策略，从滤波后的 ECG 信号中</p>
+<p style="position:absolute;top:447px;left:144px;white-space:nowrap" class="ft03">提取 RR 间期，并计算出心率。</p>
+<p style="position:absolute;top:518px;left:378px;white-space:nowrap" class="ft04">表 4.1 心率估算结果表</p>
+<p style="position:absolute;top:576px;left:252px;white-space:nowrap" class="ft03">参数</p>
+<p style="position:absolute;top:576px;left:612px;white-space:nowrap" class="ft03">值</p>
+<p style="position:absolute;top:637px;left:176px;white-space:nowrap" class="ft03">平均 R-R 间期 (样本数)</p>
+<p style="position:absolute;top:637px;left:599px;white-space:nowrap" class="ft03">497.5</p>
+<p style="position:absolute;top:697px;left:194px;white-space:nowrap" class="ft03">平均 R-R 间期 (秒)</p>
+<p style="position:absolute;top:697px;left:587px;white-space:nowrap" class="ft03">0.995 秒</p>
+<p style="position:absolute;top:758px;left:189px;white-space:nowrap" class="ft03">估算平均心率 (bpm)</p>
+<p style="position:absolute;top:758px;left:590px;white-space:nowrap" class="ft03">60.3bpm</p>
+<p style="position:absolute;top:841px;left:331px;white-space:nowrap" class="ft04">表 4.2 滤波前后信号关键指标对比表</p>
+<p style="position:absolute;top:899px;left:117px;white-space:nowrap" class="ft03">指标 (dB 或相对</p>
+<p style="position:absolute;top:922px;left:160px;white-space:nowrap" class="ft03">幅值)</p>
+<p style="position:absolute;top:899px;left:322px;white-space:nowrap" class="ft03">原始信号</p>
+<p style="position:absolute;top:899px;left:488px;white-space:nowrap" class="ft03">直流陷波后</p>
+<p style="position:absolute;top:899px;left:663px;white-space:nowrap" class="ft03">低通滤波后</p>
+<p style="position:absolute;top:983px;left:108px;white-space:nowrap" class="ft03">0Hz 附近幅值 (dB)</p>
+<p style="position:absolute;top:983px;left:331px;white-space:nowrap" class="ft03">-10 dB</p>
+<p style="position:absolute;top:983px;left:497px;white-space:nowrap" class="ft03">< -50 dB</p>
+<p style="position:absolute;top:983px;left:673px;white-space:nowrap" class="ft03">< -50 dB</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 21" id="ecg-page-21">
+<div id="page21-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg021.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">20</p>
+<p style="position:absolute;top:130px;left:113px;white-space:nowrap" class="ft02">50Hz 处幅值 (dB)</p>
+<p style="position:absolute;top:130px;left:331px;white-space:nowrap" class="ft02">-20 dB</p>
+<p style="position:absolute;top:130px;left:506px;white-space:nowrap" class="ft02">-20 dB</p>
+<p style="position:absolute;top:130px;left:673px;white-space:nowrap" class="ft02">< -60 dB</p>
+<p style="position:absolute;top:190px;left:108px;white-space:nowrap" class="ft02">>100Hz 平均噪声功</p>
+<p style="position:absolute;top:214px;left:151px;white-space:nowrap" class="ft02">率 (dB)</p>
+<p style="position:absolute;top:190px;left:331px;white-space:nowrap" class="ft02">-30 dB</p>
+<p style="position:absolute;top:190px;left:506px;white-space:nowrap" class="ft02">-30 dB</p>
+<p style="position:absolute;top:190px;left:673px;white-space:nowrap" class="ft02">< -70 dB</p>
+<p style="position:absolute;top:274px;left:110px;white-space:nowrap" class="ft02">信噪比 (SNR - 估</p>
+<p style="position:absolute;top:297px;left:146px;white-space:nowrap" class="ft02">算/定性)</p>
+<p style="position:absolute;top:274px;left:349px;white-space:nowrap" class="ft02">低</p>
+<p style="position:absolute;top:274px;left:497px;white-space:nowrap" class="ft02">有所改善</p>
+<p style="position:absolute;top:274px;left:673px;white-space:nowrap" class="ft02">显著改善</p>
+<p style="position:absolute;top:376px;left:144px;white-space:nowrap" class="ft03">整个处理流程有效地逐步清除了 ECG 信号中的主要干扰。直流陷波器针对性地消除了</p>
+<p style="position:absolute;top:406px;left:108px;white-space:nowrap" class="ft03">基线问题，为后续处理提供了稳定的信号基础，避免了因直流偏移过大可能导致的运算饱</p>
+<p style="position:absolute;top:436px;left:108px;white-space:nowrap" class="ft03">和或失真问题 。FIR 低通滤波器则成功压制了工频干扰和高频肌电噪声，使得 ECG 的关</p>
+<p style="position:absolute;top:466px;left:108px;white-space:nowrap" class="ft03">键波形（P-QRS-T）更加清晰。动态范围调整满足了显示需求。最终，在处理后的信号上</p>
+<p style="position:absolute;top:496px;left:108px;white-space:nowrap" class="ft03">进行心率估算，其准确性得益于前面各级噪声的有效滤除。</p>
+<p style="position:absolute;top:526px;left:108px;white-space:nowrap" class="ft03">遇到的挑战与局限性：</p>
+<p style="position:absolute;top:556px;left:143px;white-space:nowrap" class="ft02">（1）滤波器参数的精确选择（如直流陷波器的'a'值，FIR 滤波器的阶数）对最终效</p>
+<p style="position:absolute;top:586px;left:143px;white-space:nowrap" class="ft02">果有较大影响，需要反复调试和验证。</p>
+<p style="position:absolute;top:616px;left:143px;white-space:nowrap" class="ft02">（2）Pan-Tompkins 算法虽然鲁棒，但在信噪比较低或存在复杂心律失常（如早搏、</p>
+<p style="position:absolute;top:646px;left:143px;white-space:nowrap" class="ft02">房颤，本项目未要求处理）的情况下，R 峰检测仍可能出现漏检或误检。</p>
+<p style="position:absolute;top:676px;left:143px;white-space:nowrap" class="ft02">（3）本设计主要针对项目文档提供的数据和噪声类型，对于其他类型或更强烈的噪</p>
+<p style="position:absolute;top:706px;left:143px;white-space:nowrap" class="ft02">声，可能需要更复杂的自适应滤波技术</p>
+<p style="position:absolute;top:704px;left:458px;white-space:nowrap" class="ft04">26</p>
+<p style="position:absolute;top:706px;left:467px;white-space:nowrap" class="ft02">。</p>
+<p style="position:absolute;top:754px;left:108px;white-space:nowrap" class="ft02">心得体会：</p>
+<p style="position:absolute;top:793px;left:144px;white-space:nowrap" class="ft02">本次项目设计以心电信号的分析与处理为核心，通过一系列数字信号处理技术的应用，</p>
+<p style="position:absolute;top:823px;left:108px;white-space:nowrap" class="ft02">旨在从含噪的 ECG 数据中提取出清晰的生理信息并估算心率。整个过程不仅是对课堂理论</p>
+<p style="position:absolute;top:853px;left:108px;white-space:nowrap" class="ft02">知识的实践检验，也是对独立分析问题、设计算法和评估系统性能能力的综合锻炼。</p>
+<p style="position:absolute;top:969px;left:108px;white-space:nowrap" class="ft05"><b>2</b></p>
+<p style="position:absolute;top:973px;left:125px;white-space:nowrap" class="ft06">基于</p>
+<p style="position:absolute;top:969px;left:173px;white-space:nowrap" class="ft05"><b>ADS1292</b></p>
+<p style="position:absolute;top:973px;left:269px;white-space:nowrap" class="ft06">与单片机的心电信号采集与处理系统实现</p>
+<p style="position:absolute;top:1015px;left:108px;white-space:nowrap" class="ft07"><b>2.1</b></p>
+<p style="position:absolute;top:1018px;left:138px;white-space:nowrap" class="ft08">需求分析</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 22" id="ecg-page-22">
+<div id="page22-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg022.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">21</p>
+<p style="position:absolute;top:107px;left:108px;white-space:nowrap" class="ft02">2.1.1</p>
+<p style="position:absolute;top:111px;left:153px;white-space:nowrap" class="ft03">功能需求</p>
+<p style="position:absolute;top:158px;left:144px;white-space:nowrap" class="ft04">本课题旨在设计并实现一个完整的心电信号采集、处理与显示系统。系统的核心功能</p>
+<p style="position:absolute;top:188px;left:108px;white-space:nowrap" class="ft04">需求如下：</p>
+<p style="position:absolute;top:218px;left:108px;white-space:nowrap" class="ft04">⑴ 心电信号采集与传输： 利用 ADS1292 生物电位模拟前端获取心电原始数据，并通过</p>
+<p style="position:absolute;top:248px;left:108px;white-space:nowrap" class="ft04">串口或其他合适的接口将数据稳定传输到 PC 上位机 5。</p>
+<p style="position:absolute;top:278px;left:108px;white-space:nowrap" class="ft04">⑵ PC 端时域与频域分析： 在 PC 上位机使用 MATLAB 或 Python 对接收到的原始心电数据</p>
+<p style="position:absolute;top:308px;left:108px;white-space:nowrap" class="ft04">进行详细的时域波形分析和频域特性分析 7。</p>
+<p style="position:absolute;top:338px;left:108px;white-space:nowrap" class="ft04">⑶ PC 端降噪与心率提取： 在 PC 上位机使用 MATLAB 或 Python 对原始数据进行数字滤波</p>
+<p style="position:absolute;top:368px;left:108px;white-space:nowrap" class="ft04">降噪处理，并从中准确提取心率信息 7。</p>
+<p style="position:absolute;top:398px;left:108px;white-space:nowrap" class="ft04">⑷ 单片机端降噪与心率提取： 在单片机（MCU）上实现对原始心电数据的实时降噪处理</p>
+<p style="position:absolute;top:428px;left:108px;white-space:nowrap" class="ft04">和心率提取算法。</p>
+<p style="position:absolute;top:458px;left:108px;white-space:nowrap" class="ft04">⑸ TFT 屏幕显示： 在 TFT 液晶屏幕上实时绘制处理后的心电信号曲线，并清晰显示计算</p>
+<p style="position:absolute;top:488px;left:108px;white-space:nowrap" class="ft04">得到的心率数值。</p>
+<p style="position:absolute;top:557px;left:108px;white-space:nowrap" class="ft02">2.1.2</p>
+<p style="position:absolute;top:560px;left:153px;white-space:nowrap" class="ft03">技术指标与性能需求</p>
+<p style="position:absolute;top:607px;left:108px;white-space:nowrap" class="ft04">系统在实现上述功能的同时，需要满足以下关键技术指标：</p>
+<p style="position:absolute;top:637px;left:108px;white-space:nowrap" class="ft04">⑴ 直流分量抑制： 对于 0Hz 附近的缓变直流分量（基线漂移），系统应能实现不低于</p>
+<p style="position:absolute;top:667px;left:108px;white-space:nowrap" class="ft04">30dB 的衰减 7。</p>
+<p style="position:absolute;top:697px;left:108px;white-space:nowrap" class="ft04">⑵ 降噪滤波器性能：</p>
+<p style="position:absolute;top:727px;left:108px;white-space:nowrap" class="ft04">通带截止频率：以 35Hz 为 3dB 通带截止频率 7。</p>
+<p style="position:absolute;top:757px;left:108px;white-space:nowrap" class="ft04">过渡带：不超过 10Hz 7。</p>
+<p style="position:absolute;top:787px;left:108px;white-space:nowrap" class="ft04">阻带衰减：不低于 40dB 7。</p>
+<p style="position:absolute;top:817px;left:108px;white-space:nowrap" class="ft04">⑶ 心率估算精度： 心率估算结果与实际心率的误差应不超过 10%。</p>
+<p style="position:absolute;top:885px;left:108px;white-space:nowrap" class="ft05"><b>2.2</b></p>
+<p style="position:absolute;top:888px;left:138px;white-space:nowrap" class="ft03">总体方案设计</p>
+<p style="position:absolute;top:934px;left:144px;white-space:nowrap" class="ft04">本系统设计为一个嵌入式心电监测系统，结合了高性能的模拟前端、微控制器处理以</p>
+<p style="position:absolute;top:964px;left:108px;white-space:nowrap" class="ft04">及 PC 端分析能力。</p>
+<p style="position:absolute;top:1003px;left:108px;white-space:nowrap" class="ft02">2.2.1</p>
+<p style="position:absolute;top:1006px;left:153px;white-space:nowrap" class="ft03">硬件系统构成</p>
+<p style="position:absolute;top:1054px;left:108px;white-space:nowrap" class="ft04">硬件系统主要由以下几个模块组成：</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 23" id="ecg-page-23">
+<div id="page23-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg023.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">22</p>
+<p style="position:absolute;top:115px;left:117px;white-space:nowrap" class="ft02">1.</p>
+<p style="position:absolute;top:117px;left:144px;white-space:nowrap" class="ft03">心电信号采集前端 (ADS1292)： 选用 Texas Instruments 公司的 ADS1292 作为核心</p>
+<p style="position:absolute;top:147px;left:144px;white-space:nowrap" class="ft03">模拟前端芯片。该芯片集成了两路低噪声可编程增益放大器（PGA）和两路 24 位高精</p>
+<p style="position:absolute;top:177px;left:144px;white-space:nowrap" class="ft03">度 Delta-Sigma ADC，专为 ECG 等生物电位测量设计。其主要特性包括：</p>
+<p style="position:absolute;top:207px;left:174px;white-space:nowrap" class="ft03">可编程增益：1, 2, 3, 4, 6, 8, 或 12 倍</p>
+<p style="position:absolute;top:205px;left:521px;white-space:nowrap" class="ft04">14</p>
+<p style="position:absolute;top:207px;left:530px;white-space:nowrap" class="ft03">。</p>
+<p style="position:absolute;top:237px;left:174px;white-space:nowrap" class="ft03">可调数据速率：125 SPS 至 8 kSPS</p>
+<p style="position:absolute;top:235px;left:462px;white-space:nowrap" class="ft04">16</p>
+<p style="position:absolute;top:237px;left:471px;white-space:nowrap" class="ft03">。</p>
+<p style="position:absolute;top:267px;left:174px;white-space:nowrap" class="ft03">内置右腿驱动放大器（RLD）、导联脱落检测功能</p>
+<p style="position:absolute;top:265px;left:570px;white-space:nowrap" class="ft04">16</p>
+<p style="position:absolute;top:267px;left:579px;white-space:nowrap" class="ft03">。</p>
+<p style="position:absolute;top:297px;left:174px;white-space:nowrap" class="ft03">集成内部参考电压和振荡器，简化外部电路</p>
+<p style="position:absolute;top:295px;left:525px;white-space:nowrap" class="ft04">16</p>
+<p style="position:absolute;top:297px;left:534px;white-space:nowrap" class="ft03">。</p>
+<p style="position:absolute;top:327px;left:174px;white-space:nowrap" class="ft03">SPI 串行通信接口，方便与 MCU 连接</p>
+<p style="position:absolute;top:325px;left:467px;white-space:nowrap" class="ft04">16</p>
+<p style="position:absolute;top:327px;left:476px;white-space:nowrap" class="ft03">。</p>
+<p style="position:absolute;top:357px;left:174px;white-space:nowrap" class="ft03">ADS1292R 版本还包含呼吸阻抗测量功能（本项目主要关注 ECG）</p>
+<p style="position:absolute;top:355px;left:678px;white-space:nowrap" class="ft04">16</p>
+<p style="position:absolute;top:357px;left:687px;white-space:nowrap" class="ft03">。</p>
+<p style="position:absolute;top:387px;left:174px;white-space:nowrap" class="ft03">内置测试信号，可用于系统自检</p>
+<p style="position:absolute;top:385px;left:435px;white-space:nowrap" class="ft04">16</p>
+<p style="position:absolute;top:387px;left:444px;white-space:nowrap" class="ft03">。</p>
+<p style="position:absolute;top:415px;left:117px;white-space:nowrap" class="ft02">2.</p>
+<p style="position:absolute;top:417px;left:144px;white-space:nowrap" class="ft03">主控微控制器 (MCU)： 选用一款性能适中的 32 位微控制器作为系统的控制核心</p>
+<p style="position:absolute;top:415px;left:784px;white-space:nowrap" class="ft04">6</p>
+<p style="position:absolute;top:417px;left:788px;white-space:nowrap" class="ft03">。</p>
+<p style="position:absolute;top:447px;left:144px;white-space:nowrap" class="ft03">MCU 负责：</p>
+<p style="position:absolute;top:477px;left:174px;white-space:nowrap" class="ft03">通过 SPI 接口配置 ADS1292 并读取采样数据。</p>
+<p style="position:absolute;top:507px;left:174px;white-space:nowrap" class="ft03">对采集到的数据进行初步处理或完整的片上降噪和心率提取。</p>
+<p style="position:absolute;top:537px;left:174px;white-space:nowrap" class="ft03">驱动 TFT 屏幕显示心电波形和心率。</p>
+<p style="position:absolute;top:567px;left:174px;white-space:nowrap" class="ft03">通过串口（UART 转 USB）与 PC 上位机通信，上传数据或接收指令。</p>
+<p style="position:absolute;top:635px;left:108px;white-space:nowrap" class="ft05">2.2.2</p>
+<p style="position:absolute;top:639px;left:153px;white-space:nowrap" class="ft06">软件系统架构</p>
+<p style="position:absolute;top:686px;left:108px;white-space:nowrap" class="ft03">软件系统分为 MCU 固件和 PC 上位机软件两部分。</p>
+<p style="position:absolute;top:714px;left:117px;white-space:nowrap" class="ft02">1.</p>
+<p style="position:absolute;top:716px;left:144px;white-space:nowrap" class="ft03">MCU 固件：</p>
+<p style="position:absolute;top:746px;left:174px;white-space:nowrap" class="ft03">① ADS1292 驱动层： 实现 SPI 通信协议，完成 ADS1292 的初始化、寄存器读写</p>
+<p style="position:absolute;top:776px;left:174px;white-space:nowrap" class="ft03">（配置采样率、增益、通道、测试信号等）、数据读取（响应 DRDY 中断）等功</p>
+<p style="position:absolute;top:806px;left:174px;white-space:nowrap" class="ft03">能。</p>
+<p style="position:absolute;top:836px;left:174px;white-space:nowrap" class="ft03">② 数据处理层：</p>
+<p style="position:absolute;top:866px;left:205px;white-space:nowrap" class="ft03">数据缓冲与预处理： 对从 ADS1292 读取的原始数据进行必要的格式转换和缓</p>
+<p style="position:absolute;top:896px;left:205px;white-space:nowrap" class="ft03">冲。</p>
+<p style="position:absolute;top:926px;left:205px;white-space:nowrap" class="ft03">数字滤波模块： 实现数字直流陷波器和数字低通滤波器（FIR 或 IIR），用</p>
+<p style="position:absolute;top:956px;left:205px;white-space:nowrap" class="ft03">于片上实时降噪。</p>
+<p style="position:absolute;top:986px;left:205px;white-space:nowrap" class="ft03">心率提取模块： 实现轻量级的 R 波检测算法和 RR 间期计算，估算心率。</p>
+<p style="position:absolute;top:1016px;left:174px;white-space:nowrap" class="ft03">③ 显示驱动层： 控制 TFT 屏幕，实现心电波形的动态绘制（如滚动显示）和心</p>
+<p style="position:absolute;top:1046px;left:174px;white-space:nowrap" class="ft03">率等参数的文本显示。</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 24" id="ecg-page-24">
+<div id="page24-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg024.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">23</p>
+<p style="position:absolute;top:117px;left:174px;white-space:nowrap" class="ft02">④ 通信接口层： 实现串口通信协议，负责与 PC 上位机的数据交换。</p>
+<p style="position:absolute;top:147px;left:174px;white-space:nowrap" class="ft02">⑤ 系统管理与任务调度： （若使用 RTOS）管理各个任务的执行；（若为裸机）</p>
+<p style="position:absolute;top:177px;left:174px;white-space:nowrap" class="ft02">设计主循环和中断服务程序。</p>
+<p style="position:absolute;top:205px;left:117px;white-space:nowrap" class="ft03">2.</p>
+<p style="position:absolute;top:207px;left:144px;white-space:nowrap" class="ft02">PC 上位机软件 (MATLAB)：</p>
+<p style="position:absolute;top:237px;left:174px;white-space:nowrap" class="ft02">① 串行通信模块： 负责与 MCU 建立连接，接收心电数据，发送控制指令。</p>
+<p style="position:absolute;top:267px;left:174px;white-space:nowrap" class="ft02">② 数据解析与存储模块： 解析接收到的数据流，并可选择将数据保存为文件。</p>
+<p style="position:absolute;top:297px;left:174px;white-space:nowrap" class="ft02">③ 信号分析与处理模块：</p>
+<p style="position:absolute;top:327px;left:205px;white-space:nowrap" class="ft02">时域分析： 波形绘制、统计参数计算。</p>
+<p style="position:absolute;top:357px;left:205px;white-space:nowrap" class="ft02">频域分析： FFT 变换、功率谱密度估计、窗函数应用。</p>
+<p style="position:absolute;top:387px;left:205px;white-space:nowrap" class="ft02">高级滤波算法： 实现并验证直流陷波、FIR 低通滤波、IIR 低通滤波等算法。</p>
+<p style="position:absolute;top:417px;left:205px;white-space:nowrap" class="ft02">心率提取算法： 实现并验证如 Pan-Tompkins 等经典或改进的 R 波检测算法。</p>
+<p style="position:absolute;top:485px;left:108px;white-space:nowrap" class="ft04">2.2.3</p>
+<p style="position:absolute;top:489px;left:153px;white-space:nowrap" class="ft05">系统数据流</p>
+<p style="position:absolute;top:534px;left:117px;white-space:nowrap" class="ft03">1.</p>
+<p style="position:absolute;top:536px;left:144px;white-space:nowrap" class="ft02">ECG 信号采集： 体表电极拾取心电信号 -> ADS1292 进行放大、滤波和 ADC 转换。</p>
+<p style="position:absolute;top:564px;left:117px;white-space:nowrap" class="ft03">2.</p>
+<p style="position:absolute;top:566px;left:144px;white-space:nowrap" class="ft02">数据传输至 MCU： ADS1292 通过 SPI 接口将数字化的 ECG 数据发送给 MCU。</p>
+<p style="position:absolute;top:594px;left:117px;white-space:nowrap" class="ft03">3.</p>
+<p style="position:absolute;top:596px;left:144px;white-space:nowrap" class="ft02">MCU 处理与显示：</p>
+<p style="position:absolute;top:626px;left:174px;white-space:nowrap" class="ft02">MCU 对数据进行实时降噪和心率提取。</p>
+<p style="position:absolute;top:656px;left:174px;white-space:nowrap" class="ft02">处理后的波形和心率值通过驱动电路发送到 TFT 屏幕显示。</p>
+<p style="position:absolute;top:684px;left:117px;white-space:nowrap" class="ft03">4.</p>
+<p style="position:absolute;top:686px;left:144px;white-space:nowrap" class="ft02">数据传输至 PC： MCU 通过串口将原始或处理后的数据发送给 PC 上位机。</p>
+<p style="position:absolute;top:714px;left:117px;white-space:nowrap" class="ft03">5.</p>
+<p style="position:absolute;top:716px;left:144px;white-space:nowrap" class="ft02">PC 分析与显示： PC 上位机软件接收数据，进行深入分析、算法验证和图形化显示。</p>
+<p style="position:absolute;top:783px;left:108px;white-space:nowrap" class="ft06"><b>2.3</b></p>
+<p style="position:absolute;top:787px;left:138px;white-space:nowrap" class="ft05">模块设计与验证</p>
+<p style="position:absolute;top:833px;left:108px;white-space:nowrap" class="ft02">本节将详细阐述系统各核心功能模块的设计思路与验证方法。</p>
+<p style="position:absolute;top:872px;left:108px;white-space:nowrap" class="ft04">2.3.1 ADS1292</p>
+<p style="position:absolute;top:875px;left:234px;white-space:nowrap" class="ft05">心电信号采集与</p>
+<p style="position:absolute;top:872px;left:365px;white-space:nowrap" class="ft04">PC</p>
+<p style="position:absolute;top:875px;left:393px;white-space:nowrap" class="ft05">传输模块</p>
+<p style="position:absolute;top:922px;left:108px;white-space:nowrap" class="ft02">此模块负责从 ADS1292 获取心电数据并将其可靠地传输到 PC。</p>
+<p style="position:absolute;top:952px;left:108px;white-space:nowrap" class="ft02">（1）ADS1292 配置与控制：</p>
+<p style="position:absolute;top:982px;left:173px;white-space:nowrap" class="ft02">① 接口： MCU 通过 SPI 总线与 ADS1292 通信。MCU 作为主机，ADS1292 为从机。</p>
+<p style="position:absolute;top:1012px;left:173px;white-space:nowrap" class="ft02">关键信号包括 SCLK（时钟）、DIN（数据输入到 ADS1292）、DOUT（数据输出从</p>
+<p style="position:absolute;top:1042px;left:173px;white-space:nowrap" class="ft02">ADS1292）、CS（片选）。</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 25" id="ecg-page-25">
+<div id="page25-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg025.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">24</p>
+<p style="position:absolute;top:117px;left:173px;white-space:nowrap" class="ft02">② 初始化： MCU 上电后，首先对 ADS1292 进行复位，然后通过 SPI 写入一系列</p>
+<p style="position:absolute;top:147px;left:173px;white-space:nowrap" class="ft02">配置寄存器值，设定工作模式。</p>
+<p style="position:absolute;top:177px;left:173px;white-space:nowrap" class="ft02">③ 采样率与增益设置：</p>
+<p style="position:absolute;top:207px;left:204px;white-space:nowrap" class="ft02">通过配置 ADS1292 的 CONFIG1 寄存器中的 DR[2:0]位来设定数据输出速。</p>
+<p style="position:absolute;top:237px;left:204px;white-space:nowrap" class="ft02">通过配置 CHnSET (n=1,2) 寄存器中的 PGA_GAIN[2:0]位来设定对应通道的</p>
+<p style="position:absolute;top:267px;left:204px;white-space:nowrap" class="ft02">PGA 增益。</p>
+<p style="position:absolute;top:297px;left:173px;white-space:nowrap" class="ft02">④ 通道配置： 配置 CHnSET 寄存器选择输入通道。</p>
+<p style="position:absolute;top:327px;left:173px;white-space:nowrap" class="ft02">⑤ 测试信号： 通过 CONFIG2 寄存器的 INT_TEST 位和 TEST_AMP、TEST_FREQ 位，</p>
+<p style="position:absolute;top:357px;left:173px;white-space:nowrap" class="ft02">可以使能 ADS1292 内部产生的方波测试信号，用于验证数据通路和 ADC 功能 。</p>
+<p style="position:absolute;top:387px;left:108px;white-space:nowrap" class="ft02">（2）数据读取与传输：</p>
+<p style="position:absolute;top:417px;left:144px;white-space:nowrap" class="ft02">ADS1292 每完成一次数据转换，其 DRDY（数据就绪）引脚会产生一个下降沿或低电平</p>
+<p style="position:absolute;top:447px;left:108px;white-space:nowrap" class="ft02">（根据配置）。MCU 通过外部中断检测此信号。在 DRDY 中断服务程序中，MCU 通过 SPI 接</p>
+<p style="position:absolute;top:477px;left:108px;white-space:nowrap" class="ft02">口发送读数据命令，并连续读取多个字节。读取的数据可能需要进行符号扩展或转换为</p>
+<p style="position:absolute;top:507px;left:108px;white-space:nowrap" class="ft02">MCU 适用的数据类型。MCU 将采集到的数据通过板载串口（发送给 PC。定义简单的数据帧</p>
+<p style="position:absolute;top:537px;left:108px;white-space:nowrap" class="ft02">格式：帧头 + 数据长度 + 数据 + 校验和 + 帧尾。</p>
+<p style="position:absolute;top:567px;left:143px;white-space:nowrap" class="ft02">验证方法：</p>
+<p style="position:absolute;top:595px;left:148px;white-space:nowrap" class="ft03">1.</p>
+<p style="position:absolute;top:597px;left:174px;white-space:nowrap" class="ft02">内部测试信号验证： 配置 ADS1292 输出内部测试方波。在 PC 端接收数据并绘制</p>
+<p style="position:absolute;top:627px;left:174px;white-space:nowrap" class="ft02">波形，检查方波的幅度和频率是否与配置一致</p>
+<p style="position:absolute;top:625px;left:543px;white-space:nowrap" class="ft04">15</p>
+<p style="position:absolute;top:627px;left:552px;white-space:nowrap" class="ft02">。</p>
+<p style="position:absolute;top:1041px;left:398px;white-space:nowrap" class="ft02">图 11 方波输出验证</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 26" id="ecg-page-26">
+<div id="page26-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg026.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">25</p>
+<p style="position:absolute;top:115px;left:147px;white-space:nowrap" class="ft02">2.</p>
+<p style="position:absolute;top:117px;left:174px;white-space:nowrap" class="ft03">实际 ECG 信号采集： 连接 ECG 电极，采集人体心电信号。在 PC 端实时绘制接收</p>
+<p style="position:absolute;top:147px;left:174px;white-space:nowrap" class="ft03">到的原始数据，观察波形是否符合典型 ECG 特征，有无明显数据丢失或错误。</p>
+<p style="position:absolute;top:175px;left:147px;white-space:nowrap" class="ft02">3.</p>
+<p style="position:absolute;top:177px;left:174px;white-space:nowrap" class="ft03">参数调整验证： 通过 PC 下发指令或 MCU 按键等方式，修改 ADS1292 的采样率和</p>
+<p style="position:absolute;top:207px;left:174px;white-space:nowrap" class="ft03">增益设置，观察 PC 端接收数据速率和信号幅值的相应变化。</p>
+<p style="position:absolute;top:275px;left:108px;white-space:nowrap" class="ft04">2.3.2 PC</p>
+<p style="position:absolute;top:279px;left:182px;white-space:nowrap" class="ft05">端信号分析模块</p>
+<p style="position:absolute;top:326px;left:108px;white-space:nowrap" class="ft03">此模块利用 MATLAB 对从 MCU 接收到的原始 ECG 数据进行深入分析。</p>
+<p style="position:absolute;top:356px;left:108px;white-space:nowrap" class="ft03">（1）时域分析：</p>
+<p style="position:absolute;top:386px;left:173px;white-space:nowrap" class="ft03">① 波形绘制： 将接收到的数据点按时间顺序绘制成 ECG 波形图，横轴为时间，</p>
+<p style="position:absolute;top:416px;left:173px;white-space:nowrap" class="ft03">纵轴为幅值。</p>
+<p style="position:absolute;top:446px;left:173px;white-space:nowrap" class="ft03">② 统计特性： 计算信号段的均值、标准差、最大值、最小值等。</p>
+<p style="position:absolute;top:476px;left:173px;white-space:nowrap" class="ft03">③ 峰值电压测量： 实现算法自动或手动标记 R 波峰值，并记录其电压值。</p>
+<p style="position:absolute;top:506px;left:108px;white-space:nowrap" class="ft03">（2）频域分析：</p>
+<p style="position:absolute;top:536px;left:173px;white-space:nowrap" class="ft03">① FFT 变换： 对选定的 ECG 数据段应用快速傅里叶变换（FFT），得到信号的频</p>
+<p style="position:absolute;top:566px;left:173px;white-space:nowrap" class="ft03">谱 。</p>
+<p style="position:absolute;top:596px;left:173px;white-space:nowrap" class="ft03">② 窗函数： 在 FFT 前应用窗函数以减少频谱泄漏，提高频谱分辨率</p>
+<p style="position:absolute;top:595px;left:723px;white-space:nowrap" class="ft06">2</p>
+<p style="position:absolute;top:596px;left:727px;white-space:nowrap" class="ft03">。</p>
+<p style="position:absolute;top:626px;left:173px;white-space:nowrap" class="ft03">③ 频谱图绘制： 绘制幅频谱和功率谱密度图。</p>
+<p style="position:absolute;top:665px;left:108px;white-space:nowrap" class="ft04">2.3.3 PC</p>
+<p style="position:absolute;top:668px;left:182px;white-space:nowrap" class="ft05">端信号降噪与心率提取模块</p>
+<p style="position:absolute;top:715px;left:108px;white-space:nowrap" class="ft03">此模块在 PC 端实现对 ECG 信号的降噪处理和心率信息的提取。</p>
+<p style="position:absolute;top:745px;left:108px;white-space:nowrap" class="ft03">（1）降噪处理：</p>
+<p style="position:absolute;top:775px;left:173px;white-space:nowrap" class="ft03">① 数字直流陷波器：</p>
+<p style="position:absolute;top:805px;left:204px;white-space:nowrap" class="ft03">设计： 采用一阶 IIR 滤波器， 通过仿真和计算，选择合适的'a'值，确保在</p>
+<p style="position:absolute;top:835px;left:204px;white-space:nowrap" class="ft03">0Hz 处衰减不低于 30dB，同时尽量减小对 0.05Hz 以上有用信号的影响。在本</p>
+<p style="position:absolute;top:865px;left:204px;white-space:nowrap" class="ft03">项目中使用使用 filter 函数进行实现。</p>
+<p style="position:absolute;top:895px;left:173px;white-space:nowrap" class="ft03">② 数字低通滤波器 (FIR)：</p>
+<p style="position:absolute;top:925px;left:204px;white-space:nowrap" class="ft03">设计指标： 通带截止频率 35Hz (3dB 点)，过渡带宽度≤10Hz，阻带衰减≥</p>
+<p style="position:absolute;top:955px;left:204px;white-space:nowrap" class="ft03">40dB</p>
+<p style="position:absolute;top:954px;left:249px;white-space:nowrap" class="ft06">7</p>
+<p style="position:absolute;top:955px;left:253px;white-space:nowrap" class="ft03">。</p>
+<p style="position:absolute;top:985px;left:204px;white-space:nowrap" class="ft03">设计方法： 采用 Parks-McClellan 算法设计最优 FIR 滤波器系数</p>
+<p style="position:absolute;top:984px;left:726px;white-space:nowrap" class="ft06">21</p>
+<p style="position:absolute;top:985px;left:735px;white-space:nowrap" class="ft03">。</p>
+<p style="position:absolute;top:1015px;left:173px;white-space:nowrap" class="ft03">③ 数字低通滤波器 (IIR -)：</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 27" id="ecg-page-27">
+<div id="page27-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg027.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">26</p>
+<p style="position:absolute;top:117px;left:204px;white-space:nowrap" class="ft02">设计： 设计 Butterworth 或 Chebyshev IIR 低通滤波器，满足相似的截止频</p>
+<p style="position:absolute;top:147px;left:204px;white-space:nowrap" class="ft02">率和衰减指标</p>
+<p style="position:absolute;top:145px;left:321px;white-space:nowrap" class="ft03">24</p>
+<p style="position:absolute;top:147px;left:330px;white-space:nowrap" class="ft02">。</p>
+<p style="position:absolute;top:177px;left:204px;white-space:nowrap" class="ft02">实现： 使用 MATLAB 的 butter, cheby1 等函数设计并应用。</p>
+<p style="position:absolute;top:207px;left:143px;white-space:nowrap" class="ft02">（2）心率提取：</p>
+<p style="position:absolute;top:237px;left:173px;white-space:nowrap" class="ft02">① R 波检测：</p>
+<p style="position:absolute;top:267px;left:204px;white-space:nowrap" class="ft02">预处理： 对滤波后的信号进行处理，如微分增强 QRS 波群斜率，平方放大信</p>
+<p style="position:absolute;top:297px;left:204px;white-space:nowrap" class="ft02">号，移动窗口积分平滑信号（Pan-Tompkins 算法的核心步骤）</p>
+<p style="position:absolute;top:295px;left:694px;white-space:nowrap" class="ft03">25</p>
+<p style="position:absolute;top:297px;left:703px;white-space:nowrap" class="ft02">。</p>
+<p style="position:absolute;top:327px;left:204px;white-space:nowrap" class="ft02">峰值检测与阈值判决： 采用自适应阈值法或固定阈值法（基于信号统计特性）</p>
+<p style="position:absolute;top:357px;left:204px;white-space:nowrap" class="ft02">在积分信号或处理后的信号上检测 R 波峰值。</p>
+<p style="position:absolute;top:387px;left:173px;white-space:nowrap" class="ft02">② RR 间期计算： 计算连续检测到的 R 波峰值之间的时间间隔。</p>
+<p style="position:absolute;top:417px;left:173px;white-space:nowrap" class="ft02">③ 心率计算： HR(bpm)=60/平均 RR 间期(秒)</p>
+<p style="position:absolute;top:415px;left:543px;white-space:nowrap" class="ft03">29</p>
+<p style="position:absolute;top:417px;left:552px;white-space:nowrap" class="ft02">。</p>
+<p style="position:absolute;top:485px;left:108px;white-space:nowrap" class="ft04">2.3.4</p>
+<p style="position:absolute;top:489px;left:153px;white-space:nowrap" class="ft05">单片机端信号降噪与心率提取模块</p>
+<p style="position:absolute;top:536px;left:108px;white-space:nowrap" class="ft02">此模块将降噪和心率提取算法移植到 MCU 上，实现实时处理。</p>
+<p style="position:absolute;top:566px;left:108px;white-space:nowrap" class="ft02">（1）降噪处理 (MCU)：</p>
+<p style="position:absolute;top:596px;left:173px;white-space:nowrap" class="ft02">① 算法选择与优化：</p>
+<p style="position:absolute;top:626px;left:204px;white-space:nowrap" class="ft02">直流陷波： 一阶 IIR 直流陷波器 y[n]=x[n]</p>
+<p style="position:absolute;top:624px;left:555px;white-space:nowrap" class="ft06">−</p>
+<p style="position:absolute;top:626px;left:568px;white-space:nowrap" class="ft02">x[n</p>
+<p style="position:absolute;top:624px;left:595px;white-space:nowrap" class="ft06">−</p>
+<p style="position:absolute;top:626px;left:609px;white-space:nowrap" class="ft02">1]+a</p>
+<p style="position:absolute;top:624px;left:645px;white-space:nowrap" class="ft06">⋅</p>
+<p style="position:absolute;top:626px;left:650px;white-space:nowrap" class="ft02">y[n</p>
+<p style="position:absolute;top:624px;left:677px;white-space:nowrap" class="ft06">−</p>
+<p style="position:absolute;top:626px;left:690px;white-space:nowrap" class="ft02">1] 计算量小，</p>
+<p style="position:absolute;top:656px;left:204px;white-space:nowrap" class="ft02">适合 MCU 实现</p>
+<p style="position:absolute;top:655px;left:321px;white-space:nowrap" class="ft03">32</p>
+<p style="position:absolute;top:656px;left:330px;white-space:nowrap" class="ft02">。</p>
+<p style="position:absolute;top:686px;left:204px;white-space:nowrap" class="ft02">低通滤波：</p>
+<p style="position:absolute;top:716px;left:234px;white-space:nowrap" class="ft02">FIR： 若阶数不高，可以直接实现。需注意乘加运算的效率。</p>
+<p style="position:absolute;top:746px;left:234px;white-space:nowrap" class="ft02">IIR： 低阶 IIR 滤波器（如 2 阶或 4 阶 Butterworth）计算量远小于高阶</p>
+<p style="position:absolute;top:776px;left:234px;white-space:nowrap" class="ft02">FIR，更适合资源受限的 MCU</p>
+<p style="position:absolute;top:775px;left:464px;white-space:nowrap" class="ft03">8</p>
+<p style="position:absolute;top:776px;left:468px;white-space:nowrap" class="ft02">。但需注意相位失真问题，对于仅估算心率</p>
+<p style="position:absolute;top:806px;left:234px;white-space:nowrap" class="ft02">的应用可能影响较小。</p>
+<p style="position:absolute;top:836px;left:173px;white-space:nowrap" class="ft02">② 定点化： 若 MCU 无 FPU 或 FPU 性能不足，需将浮点滤波器系数和运算转换为</p>
+<p style="position:absolute;top:866px;left:173px;white-space:nowrap" class="ft02">定点运算，以提高效率并减少代码大小。需仔细处理量化误差和溢出问题。</p>
+<p style="position:absolute;top:896px;left:108px;white-space:nowrap" class="ft02">（2）心率提取 (MCU)：</p>
+<p style="position:absolute;top:926px;left:173px;white-space:nowrap" class="ft02">① R 波检测： 移植简化的 R 波检测算法。</p>
+<p style="position:absolute;top:956px;left:173px;white-space:nowrap" class="ft02">② RR 间期与心率计算： 与 PC 端类似，但需注意实时性和计算精度。</p>
+<p style="position:absolute;top:1025px;left:108px;white-space:nowrap" class="ft04">2.3.5 TFT</p>
+<p style="position:absolute;top:1028px;left:190px;white-space:nowrap" class="ft05">屏幕显示模块</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 28" id="ecg-page-28">
+<div id="page28-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg028.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">27</p>
+<p style="position:absolute;top:117px;left:108px;white-space:nowrap" class="ft02">此模块负责在 TFT 屏幕上可视化心电信号和心率。</p>
+<p style="position:absolute;top:147px;left:108px;white-space:nowrap" class="ft02">（1）心电波形绘制：</p>
+<p style="position:absolute;top:177px;left:173px;white-space:nowrap" class="ft02">数据准备： MCU 处理后的 ECG 样本（或经过动态范围调整的样本）存入显示缓冲</p>
+<p style="position:absolute;top:207px;left:173px;white-space:nowrap" class="ft02">区。</p>
+<p style="position:absolute;top:237px;left:173px;white-space:nowrap" class="ft02">坐标映射： 将 ECG 幅值映射到 TFT 屏幕的垂直像素坐标，将时间（或样本序列）</p>
+<p style="position:absolute;top:267px;left:173px;white-space:nowrap" class="ft02">映射到水平像素坐标。</p>
+<p style="position:absolute;top:297px;left:173px;white-space:nowrap" class="ft02">动态显示： 实现波形从屏幕一侧向另一侧滚动的效果。当新数据点到来时，擦</p>
+<p style="position:absolute;top:327px;left:173px;white-space:nowrap" class="ft02">除最旧的点，绘制新的点，并连接相邻点形成连续曲线。</p>
+<p style="position:absolute;top:357px;left:173px;white-space:nowrap" class="ft02">动态范围调整： 如果 MCU 处理后的数据动态范围较大，需要先进行类似 PC 端的</p>
+<p style="position:absolute;top:387px;left:173px;white-space:nowrap" class="ft02">动态范围调整（如缩放到 0-120 或适合屏幕高度的范围），再进行像素映射</p>
+<p style="position:absolute;top:385px;left:776px;white-space:nowrap" class="ft03">7</p>
+<p style="position:absolute;top:387px;left:781px;white-space:nowrap" class="ft02">。</p>
+<p style="position:absolute;top:417px;left:108px;white-space:nowrap" class="ft02">（2）心率数值显示：</p>
+<p style="position:absolute;top:447px;left:173px;white-space:nowrap" class="ft02">将 MCU 计算得到的 BPM 值转换为字符串。</p>
+<p style="position:absolute;top:477px;left:173px;white-space:nowrap" class="ft02">在屏幕的指定位置使用内置字库或自定义字库显示心率数值。</p>
+<p style="position:absolute;top:545px;left:108px;white-space:nowrap" class="ft04">2.3.6</p>
+<p style="position:absolute;top:549px;left:153px;white-space:nowrap" class="ft05">其他功能探索模块</p>
+<p style="position:absolute;top:596px;left:144px;white-space:nowrap" class="ft02">在实际应用中，心电信号监测设备需要能够准确测量从静息状态（可能低至 30-40</p>
+<p style="position:absolute;top:626px;left:108px;white-space:nowrap" class="ft02">BPM 的运动员心率）到高强度运动或心动过速状态（高达 160 BPM 甚至更高）的各种心率。</p>
+<p style="position:absolute;top:656px;left:108px;white-space:nowrap" class="ft02">这要求心率估计算法具有很强的鲁棒性和适应性。</p>
+<p style="position:absolute;top:686px;left:108px;white-space:nowrap" class="ft02">（1）设计挑战</p>
+<p style="position:absolute;top:716px;left:108px;white-space:nowrap" class="ft02">实现宽范围心率的精准测量主要面临以下挑战：</p>
+<p style="position:absolute;top:746px;left:162px;white-space:nowrap" class="ft02">① 低心率（如 30-50 BPM）挑战：</p>
+<p style="position:absolute;top:776px;left:216px;white-space:nowrap" class="ft02">长 RR 间期：心跳之间的时间间隔很长，这期间更容易受到噪声或伪影的干</p>
+<p style="position:absolute;top:806px;left:216px;white-space:nowrap" class="ft02">扰。</p>
+<p style="position:absolute;top:836px;left:216px;white-space:nowrap" class="ft02">T 波干扰：在两次远距离的 R 波之间，幅度较高或形态尖锐的 T 波可能被算</p>
+<p style="position:absolute;top:866px;left:216px;white-space:nowrap" class="ft02">法误判为 QRS 波群，导致心率计算错误翻倍。</p>
+<p style="position:absolute;top:896px;left:216px;white-space:nowrap" class="ft02">漏检风险：如果信号质量突然变差，算法可能会错过一个 R 波，导致计算出</p>
+<p style="position:absolute;top:926px;left:216px;white-space:nowrap" class="ft02">一个极低的心率值。</p>
+<p style="position:absolute;top:956px;left:162px;white-space:nowrap" class="ft02">② 高心率（如 120-160 BPM）挑战：</p>
+<p style="position:absolute;top:986px;left:216px;white-space:nowrap" class="ft02">短 RR 间期：心跳之间的时间间隔很短，R 波紧密相连。</p>
+<p style="position:absolute;top:1016px;left:216px;white-space:nowrap" class="ft02">波形叠加：前一个心拍的 T 波可能与后一个心拍的 P 波甚至 QRS 波群发生叠</p>
+<p style="position:absolute;top:1046px;left:216px;white-space:nowrap" class="ft02">加，改变了 QRS 波的形态和基线，增加了 R 峰定位的难度。</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 29" id="ecg-page-29">
+<div id="page29-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg029.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">28</p>
+<p style="position:absolute;top:117px;left:216px;white-space:nowrap" class="ft02">算法不应期限制：在检测到一个 R 峰后，算法会进入一个“不应期”</p>
+<p style="position:absolute;top:147px;left:216px;white-space:nowrap" class="ft02">（Refractory Period）以防止重复检测。如果这个不应期设置得过长，可</p>
+<p style="position:absolute;top:177px;left:216px;white-space:nowrap" class="ft02">能会错过下一个真实且间隔很近的 R 峰。</p>
+<p style="position:absolute;top:207px;left:108px;white-space:nowrap" class="ft02">（2）算法优化设计</p>
+<p style="position:absolute;top:237px;left:144px;white-space:nowrap" class="ft02">为了应对上述挑战，不能采用之前 findpeaks 函数中基于固定阈值和固定峰间距的简</p>
+<p style="position:absolute;top:267px;left:108px;white-space:nowrap" class="ft02">单方法，必须实现更智能、自适应的 R 峰检测算法，其核心思想源于经典的 Pan-</p>
+<p style="position:absolute;top:297px;left:108px;white-space:nowrap" class="ft02">Tompkins 算法并进行优化：</p>
+<p style="position:absolute;top:327px;left:135px;white-space:nowrap" class="ft02">1. 自适应阈值 (Adaptive Thresholding) 这是保证算法鲁棒性的核心。阈值不再是</p>
+<p style="position:absolute;top:357px;left:162px;white-space:nowrap" class="ft02">一个固定的数，而是根据信号自身的特性动态调整。</p>
+<p style="position:absolute;top:387px;left:216px;white-space:nowrap" class="ft02">① 信号电平跟踪：算法需要持续跟踪两个关键指标：一个是信号峰值电平</p>
+<p style="position:absolute;top:417px;left:216px;white-space:nowrap" class="ft02">(Signal Level)，另一个是噪声峰值电平 (Noise Level)。Signal Level</p>
+<p style="position:absolute;top:447px;left:216px;white-space:nowrap" class="ft02">是近期检测到的 QRS 波峰值的加权平均，而 Noise Level 是近期检测到的非</p>
+<p style="position:absolute;top:477px;left:216px;white-space:nowrap" class="ft02">QRS 波峰值（即噪声）的加权平均。</p>
+<p style="position:absolute;top:507px;left:216px;white-space:nowrap" class="ft02">② 动态阈值计算：检测 R 峰的最终阈值 Threshold 是这两个电平的加权</p>
+<p style="position:absolute;top:537px;left:216px;white-space:nowrap" class="ft02">组合。一个典型的计算公式是：</p>
+<p style="position:absolute;top:567px;left:216px;white-space:nowrap" class="ft02">Threshold=Noise_Level+0.25×(Signal_Level</p>
+<p style="position:absolute;top:565px;left:585px;white-space:nowrap" class="ft03">−</p>
+<p style="position:absolute;top:567px;left:599px;white-space:nowrap" class="ft02">Noise_Level)</p>
+<p style="position:absolute;top:597px;left:216px;white-space:nowrap" class="ft02">③ 优点：当信号整体幅度增强或减弱时，Signal Level 和 Noise Level 会</p>
+<p style="position:absolute;top:627px;left:216px;white-space:nowrap" class="ft02">相应变化，使得阈值“水涨船高”或“水降船低”，始终保持在一个合理的</p>
+<p style="position:absolute;top:657px;left:216px;white-space:nowrap" class="ft02">水平，从而有效地区分 R 峰和噪声。</p>
+<p style="position:absolute;top:687px;left:135px;white-space:nowrap" class="ft02">2. 动态不应期与 R 峰搜索机制 (Dynamic Refractory Period & Search-back) 为适</p>
+<p style="position:absolute;top:717px;left:162px;white-space:nowrap" class="ft02">应不同心率，不应期和搜索策略也必须是动态的。</p>
+<p style="position:absolute;top:747px;left:216px;white-space:nowrap" class="ft02">① RR 间期均值计算：算法维护一个包含最近 8 个已检测到的 RR 间期的缓</p>
+<p style="position:absolute;top:777px;left:216px;white-space:nowrap" class="ft02">冲区，并计算其平均值 RR_avg。这个平均值代表了当前心率的估计。</p>
+<p style="position:absolute;top:807px;left:216px;white-space:nowrap" class="ft02">动态不应期：在检测到一个 R 峰后，设置一个约为 RR_avg 2/3 长度的不应</p>
+<p style="position:absolute;top:837px;left:216px;white-space:nowrap" class="ft02">期。在此期间，不检测任何新的 R 峰。这保证了在高心率时，不应期足够短；</p>
+<p style="position:absolute;top:867px;left:216px;white-space:nowrap" class="ft02">在低心率时，不应期足够长以跨过 T 波。</p>
+<p style="position:absolute;top:897px;left:216px;white-space:nowrap" class="ft02">②“向后搜索”机制：如果在 RR_avg 的 1.66 倍时间内仍未检测到新的 R</p>
+<p style="position:absolute;top:927px;left:216px;white-space:nowrap" class="ft02">峰（这表明可能发生了漏检），算法会启动“向后搜索”程序。它会暂时将</p>
+<p style="position:absolute;top:957px;left:216px;white-space:nowrap" class="ft02">检测阈值降低一半，在之前未检测的区域内重新搜索可能被错过的、幅度较</p>
+<p style="position:absolute;top:987px;left:216px;white-space:nowrap" class="ft02">低的 R 峰。这极大地提高了对低信噪比信号和低心率的检测能力。</p>
+<p style="position:absolute;top:1017px;left:135px;white-space:nowrap" class="ft02">3. QRS 波与 T 波的区分 在通过自适应阈值找到一个峰值后，还需要进行验证以排除</p>
+<p style="position:absolute;top:1047px;left:162px;white-space:nowrap" class="ft02">T 波干扰。</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 30" id="ecg-page-30">
+<div id="page30-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg030.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">29</p>
+<p style="position:absolute;top:117px;left:216px;white-space:nowrap" class="ft02">① 斜率信息：QRS 波的上升和下降沿通常比 T 波更陡峭。在算法的预处理</p>
+<p style="position:absolute;top:147px;left:216px;white-space:nowrap" class="ft02">阶段（微分步骤），QRS 波会产生比 T 波大得多的瞬时值。可以检查当前峰</p>
+<p style="position:absolute;top:177px;left:216px;white-space:nowrap" class="ft02">值对应的原始微分信号值是否足够大，以确认其为 QRS 波。</p>
+<p style="position:absolute;top:207px;left:216px;white-space:nowrap" class="ft02">② 宽度信息：QRS 波群的持续时间通常在 120ms 以内，而 T 波则更宽。可</p>
+<p style="position:absolute;top:237px;left:216px;white-space:nowrap" class="ft02">以通过测量峰值周围信号的宽度来进行辅助判断。</p>
+<p style="position:absolute;top:305px;left:108px;white-space:nowrap" class="ft03"><b>3</b></p>
+<p style="position:absolute;top:309px;left:125px;white-space:nowrap" class="ft04">成果展示</p>
+<p style="position:absolute;top:350px;left:108px;white-space:nowrap" class="ft05"><b>3.1</b></p>
+<p style="position:absolute;top:354px;left:138px;white-space:nowrap" class="ft06">模拟仪输出的心电信号</p>
+<p style="position:absolute;top:400px;left:108px;white-space:nowrap" class="ft02">（1）心率为 40</p>
+<p style="position:absolute;top:847px;left:404px;white-space:nowrap" class="ft07">图 12 心率为 40</p>
+<p style="position:absolute;top:876px;left:108px;white-space:nowrap" class="ft02">（2）心率为 50</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 31" id="ecg-page-31">
+<div id="page31-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg031.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">30</p>
+<p style="position:absolute;top:530px;left:404px;white-space:nowrap" class="ft02">图 13 心率为 50</p>
+<p style="position:absolute;top:559px;left:108px;white-space:nowrap" class="ft03">（3）心率为 60</p>
+<p style="position:absolute;top:1010px;left:404px;white-space:nowrap" class="ft02">图 14 心率为 60</p>
+<p style="position:absolute;top:1039px;left:108px;white-space:nowrap" class="ft03">（4）心率为 70</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 32" id="ecg-page-32">
+<div id="page32-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg032.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">31</p>
+<p style="position:absolute;top:525px;left:404px;white-space:nowrap" class="ft02">图 15 心率为 70</p>
+<p style="position:absolute;top:592px;left:108px;white-space:nowrap" class="ft03"><b>3.2</b></p>
+<p style="position:absolute;top:596px;left:137px;white-space:nowrap" class="ft04">人体心电信号检测</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 33" id="ecg-page-33">
+<div id="page33-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg033.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">32</p>
+<p style="position:absolute;top:407px;left:390px;white-space:nowrap" class="ft02">图 16 人体心电检测</p>
+<p style="position:absolute;top:465px;left:108px;white-space:nowrap" class="ft03"><b>3.3</b></p>
+<p style="position:absolute;top:468px;left:137px;white-space:nowrap" class="ft04">总结与心得</p>
+<p style="position:absolute;top:514px;left:144px;white-space:nowrap" class="ft05">本次课程设计成功地设计并实现了一套完整的心电信号（ECG）采集、处理与分析系</p>
+<p style="position:absolute;top:544px;left:108px;white-space:nowrap" class="ft05">统，全面覆盖了从前端模拟信号获取、嵌入式实时处理到 PC 端高级分析的整个流程。项</p>
+<p style="position:absolute;top:574px;left:108px;white-space:nowrap" class="ft05">目不仅深入实践了数字信号处理的核心理论，也锻炼了软硬件结合的系统开发能力。</p>
+<p style="position:absolute;top:604px;left:108px;white-space:nowrap" class="ft05">（1）在 PC 端算法设计与验证阶段</p>
+<p style="position:absolute;top:634px;left:144px;white-space:nowrap" class="ft05">我们首先对给定的 ECG 原始数据进行了深入分析。通过频谱分析，成功识别并量化了</p>
+<p style="position:absolute;top:664px;left:108px;white-space:nowrap" class="ft05">信号中存在的直流/基线漂移、50Hz 工频干扰及高频噪声。针对这些干扰，我们设计并验</p>
+<p style="position:absolute;top:694px;left:108px;white-space:nowrap" class="ft05">证了一套行之有效的降噪方案：首先，采用 IIR 数字直流陷波器，有效消除了 0Hz 附近的</p>
+<p style="position:absolute;top:724px;left:108px;white-space:nowrap" class="ft05">基线漂移，满足了大于 30dB 的衰减指标；接着，设计了高阶 FIR 数字低通滤波器，在保</p>
+<p style="position:absolute;top:754px;left:108px;white-space:nowrap" class="ft05">留 35Hz 以内有效心电信号的同时，对 50Hz 工频干扰及更高频率的噪声实现了超过 40dB</p>
+<p style="position:absolute;top:784px;left:108px;white-space:nowrap" class="ft05">的阻带衰减。这些算法均在 MATLAB 环境中进行了仿真与验证，处理后的信号质量得到了</p>
+<p style="position:absolute;top:814px;left:108px;white-space:nowrap" class="ft05">显著提升。</p>
+<p style="position:absolute;top:844px;left:108px;white-space:nowrap" class="ft05">（2）在嵌入式系统实现阶段</p>
+<p style="position:absolute;top:874px;left:144px;white-space:nowrap" class="ft05">项目以 STM32 微控制器为核心，成功驱动了 ADS1292 专用医疗模拟前端，实现了高精</p>
+<p style="position:absolute;top:904px;left:108px;white-space:nowrap" class="ft05">度的 ECG 信号采集。我们将已在 PC 端验证的直流陷波和 FIR 低通滤波算法进行了优化与</p>
+<p style="position:absolute;top:934px;left:108px;white-space:nowrap" class="ft05">移植，在资源有限的 MCU 平台上实现了对 ECG 信号的实时降噪处理。同时，我们设计并实</p>
+<p style="position:absolute;top:964px;left:108px;white-space:nowrap" class="ft05">现了一套基于自适应阈值和动态不应期策略的 R 峰检测算法，专门针对 30-160 BPM 的宽</p>
+<p style="position:absolute;top:994px;left:108px;white-space:nowrap" class="ft05">范围心率测量进行了优化，确保了在心动过缓和心动过速情况下的检测精度与鲁棒性。</p>
+<p style="position:absolute;top:1024px;left:144px;white-space:nowrap" class="ft05">最终，系统能够将处理后的洁净 ECG 波形和计算出的实时心率值稳定地显示在 TFT 液</p>
+<p style="position:absolute;top:1054px;left:108px;white-space:nowrap" class="ft05">晶屏幕上，并可通过串口与 PC 上位机进行通信，构成了一个功能完备的 ECG 监测原型机。</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 34" id="ecg-page-34">
+<div id="page34-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg034.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">33</p>
+<p style="position:absolute;top:117px;left:144px;white-space:nowrap" class="ft02">通过本次设计，我们不仅掌握了数字滤波器的设计方法（IIR 与 FIR）、时频域分析</p>
+<p style="position:absolute;top:147px;left:108px;white-space:nowrap" class="ft02">技术以及嵌入式系统开发的基本流程，更深刻理解了理论算法在实际应用中（尤其是在资</p>
+<p style="position:absolute;top:177px;left:108px;white-space:nowrap" class="ft02">源受限的嵌入式平台）所面临的挑战与优化策略。从信号采集、算法实现到结果验证的完</p>
+<p style="position:absolute;top:207px;left:108px;white-space:nowrap" class="ft02">整闭环实践，极大地提升了我们分析问题、解决工程问题的综合能力。</p>
+<p style="position:absolute;top:309px;left:417px;white-space:nowrap" class="ft03">参考文献</p>
+<p style="position:absolute;top:361px;left:108px;white-space:nowrap" class="ft04">[1 ]Pan J., Tompkins W.J. (1985) A Real-Time QRS Detection Algorithm IEEE Transactions on Biomedical Engineering, BME-</p>
+<p style="position:absolute;top:391px;left:108px;white-space:nowrap" class="ft04">32(3):230-236</p>
+<p style="position:absolute;top:421px;left:108px;white-space:nowrap" class="ft04">[2] McClellan J.H., Parks T.W. (1973) A Unified Approach to the Design of Optimum FIR Linear-Phase Digital Filters</p>
+<p style="position:absolute;top:451px;left:108px;white-space:nowrap" class="ft04">[3] Texas Instruments (2021) *ADS1292x Low-Power, 2-Channel, 24-Bit Analog Front-End for Biopotential Measurements*</p>
+<p style="position:absolute;top:481px;left:108px;white-space:nowrap" class="ft04">[4] Proakis J.G., Manolakis D.G. (2006) Digital Signal Processing: Principles, Algorithms, and Applications (4th ed.)</p>
+<p style="position:absolute;top:511px;left:108px;white-space:nowrap" class="ft04">[5] Sörnmo L., Laguna P. (2005) Bioelectrical Signal Processing in Cardiac and Neurological Applications</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 35" id="ecg-page-35">
+<div id="page35-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg035.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">34</p>
+<p style="position:absolute;top:111px;left:108px;white-space:nowrap" class="ft02">附录</p>
+<p style="position:absolute;top:161px;left:108px;white-space:nowrap" class="ft03">% MATLAB</p>
+<p style="position:absolute;top:164px;left:195px;white-space:nowrap" class="ft04">代码：心电信号分析与处理</p>
+<p style="position:absolute;top:191px;left:108px;white-space:nowrap" class="ft03">% ---</p>
+<p style="position:absolute;top:194px;left:145px;white-space:nowrap" class="ft04">通用参数</p>
+<p style="position:absolute;top:191px;left:212px;white-space:nowrap" class="ft03">---</p>
+<p style="position:absolute;top:221px;left:108px;white-space:nowrap" class="ft05">filename = 'serial_data_raw2000.dat';<br/></br>Fs = 500;<br/></br>num_points_to_read = 4096;</p>
+<p style="position:absolute;top:341px;left:108px;white-space:nowrap" class="ft03">% ---</p>
+<p style="position:absolute;top:344px;left:145px;white-space:nowrap" class="ft04">任务</p>
+<p style="position:absolute;top:341px;left:180px;white-space:nowrap" class="ft03">0:</p>
+<p style="position:absolute;top:344px;left:196px;white-space:nowrap" class="ft04">数据读取</p>
+<p style="position:absolute;top:341px;left:259px;white-space:nowrap" class="ft03">---</p>
+<p style="position:absolute;top:371px;left:108px;white-space:nowrap" class="ft03">disp('---</p>
+<p style="position:absolute;top:374px;left:162px;white-space:nowrap" class="ft04">任务</p>
+<p style="position:absolute;top:371px;left:197px;white-space:nowrap" class="ft03">0:</p>
+<p style="position:absolute;top:374px;left:214px;white-space:nowrap" class="ft04">读取</p>
+<p style="position:absolute;top:371px;left:249px;white-space:nowrap" class="ft03">ECG</p>
+<p style="position:absolute;top:374px;left:284px;white-space:nowrap" class="ft04">数据</p>
+<p style="position:absolute;top:371px;left:319px;white-space:nowrap" class="ft03">---');</p>
+<p style="position:absolute;top:401px;left:108px;white-space:nowrap" class="ft05">fileID = fopen(filename, 'rb');<br/></br>if fileID == -1</p>
+<p style="position:absolute;top:461px;left:124px;white-space:nowrap" class="ft03">error('</p>
+<p style="position:absolute;top:464px;left:162px;white-space:nowrap" class="ft04">无法打开文件</p>
+<p style="position:absolute;top:461px;left:257px;white-space:nowrap" class="ft03">: %s</p>
+<p style="position:absolute;top:464px;left:284px;white-space:nowrap" class="ft04">。请确保文件路径和名称正确。</p>
+<p style="position:absolute;top:461px;left:505px;white-space:nowrap" class="ft03">', filename);</p>
+<p style="position:absolute;top:491px;left:108px;white-space:nowrap" class="ft05">end<br/></br>%</p>
+<p style="position:absolute;top:524px;left:125px;white-space:nowrap" class="ft04">以</p>
+<p style="position:absolute;top:521px;left:145px;white-space:nowrap" class="ft03">16</p>
+<p style="position:absolute;top:524px;left:164px;white-space:nowrap" class="ft04">位有符号整数读取数据，小端字节序</p>
+<p style="position:absolute;top:521px;left:420px;white-space:nowrap" class="ft03">[1]</p>
+<p style="position:absolute;top:551px;left:108px;white-space:nowrap" class="ft05">ecg_raw_data = fread(fileID, num_points_to_read, 'int16', 'ieee-le');<br/></br>fclose(fileID);<br/></br>if isempty(ecg_raw_data)</p>
+<p style="position:absolute;top:641px;left:124px;white-space:nowrap" class="ft03">error('</p>
+<p style="position:absolute;top:644px;left:162px;white-space:nowrap" class="ft04">未能从文件中读取数据。文件可能为空或格式错误。</p>
+<p style="position:absolute;top:641px;left:525px;white-space:nowrap" class="ft03">');</p>
+<p style="position:absolute;top:671px;left:108px;white-space:nowrap" class="ft03">elseif length(ecg_raw_data) < num_points_to_read</p>
+<p style="position:absolute;top:701px;left:124px;white-space:nowrap" class="ft03">warning('</p>
+<p style="position:absolute;top:704px;left:183px;white-space:nowrap" class="ft04">读取了</p>
+<p style="position:absolute;top:701px;left:235px;white-space:nowrap" class="ft03">%d</p>
+<p style="position:absolute;top:704px;left:260px;white-space:nowrap" class="ft04">个点，少于请求的</p>
+<p style="position:absolute;top:701px;left:390px;white-space:nowrap" class="ft03">%d</p>
+<p style="position:absolute;top:704px;left:414px;white-space:nowrap" class="ft04">个点。将使用可用数据进行处理。</p>
+<p style="position:absolute;top:701px;left:651px;white-space:nowrap" class="ft03">', length(ecg_raw_data),</p>
+<p style="position:absolute;top:731px;left:108px;white-space:nowrap" class="ft05">num_points_to_read);<br/></br>end<br/></br>ecg_raw_data = ecg_raw_data(:); %</p>
+<p style="position:absolute;top:794px;left:340px;white-space:nowrap" class="ft04">确保为列向量</p>
+<p style="position:absolute;top:851px;left:108px;white-space:nowrap" class="ft03">%</p>
+<p style="position:absolute;top:854px;left:125px;white-space:nowrap" class="ft04">绘制原始</p>
+<p style="position:absolute;top:851px;left:192px;white-space:nowrap" class="ft03">ECG</p>
+<p style="position:absolute;top:854px;left:227px;white-space:nowrap" class="ft04">数据时域波形</p>
+<p style="position:absolute;top:881px;left:108px;white-space:nowrap" class="ft06">figure;<br/></br>plot((0:length(ecg_raw_data)-1)/Fs, ecg_raw_data);<br/></br>title('</p>
+<p style="position:absolute;top:944px;left:141px;white-space:nowrap" class="ft04">原始</p>
+<p style="position:absolute;top:941px;left:176px;white-space:nowrap" class="ft03">ECG</p>
+<p style="position:absolute;top:944px;left:211px;white-space:nowrap" class="ft04">信号</p>
+<p style="position:absolute;top:941px;left:246px;white-space:nowrap" class="ft03">(</p>
+<p style="position:absolute;top:944px;left:251px;white-space:nowrap" class="ft04">时域</p>
+<p style="position:absolute;top:941px;left:283px;white-space:nowrap" class="ft03">)');</p>
+<p style="position:absolute;top:971px;left:108px;white-space:nowrap" class="ft03">xlabel('</p>
+<p style="position:absolute;top:974px;left:154px;white-space:nowrap" class="ft04">时间</p>
+<p style="position:absolute;top:971px;left:190px;white-space:nowrap" class="ft03">(s)');</p>
+<p style="position:absolute;top:1001px;left:108px;white-space:nowrap" class="ft03">ylabel('</p>
+<p style="position:absolute;top:1004px;left:154px;white-space:nowrap" class="ft04">幅值</p>
+<p style="position:absolute;top:1001px;left:186px;white-space:nowrap" class="ft03">');</p>
+<p style="position:absolute;top:1031px;left:108px;white-space:nowrap" class="ft03">grid on;</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 36" id="ecg-page-36">
+<div id="page36-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg036.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">35</p>
+<p style="position:absolute;top:116px;left:108px;white-space:nowrap" class="ft02">disp('</p>
+<p style="position:absolute;top:119px;left:142px;white-space:nowrap" class="ft03">原始数据读取完成。</p>
+<p style="position:absolute;top:116px;left:284px;white-space:nowrap" class="ft02">');</p>
+<p style="position:absolute;top:146px;left:108px;white-space:nowrap" class="ft02">disp('-----------------------------------------------------');</p>
+<p style="position:absolute;top:206px;left:108px;white-space:nowrap" class="ft02">%% ---</p>
+<p style="position:absolute;top:209px;left:158px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:206px;left:193px;white-space:nowrap" class="ft02">1:</p>
+<p style="position:absolute;top:209px;left:210px;white-space:nowrap" class="ft03">分析该原始数据的频谱</p>
+<p style="position:absolute;top:206px;left:371px;white-space:nowrap" class="ft02">---</p>
+<p style="position:absolute;top:236px;left:108px;white-space:nowrap" class="ft02">disp('---</p>
+<p style="position:absolute;top:239px;left:162px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:236px;left:197px;white-space:nowrap" class="ft02">1:</p>
+<p style="position:absolute;top:239px;left:214px;white-space:nowrap" class="ft03">分析原始数据频谱</p>
+<p style="position:absolute;top:236px;left:343px;white-space:nowrap" class="ft02">---');</p>
+<p style="position:absolute;top:266px;left:108px;white-space:nowrap" class="ft04">N_fft_raw = length(ecg_raw_data);<br/></br>if N_fft_raw == 0</p>
+<p style="position:absolute;top:326px;left:124px;white-space:nowrap" class="ft02">error('ECG</p>
+<p style="position:absolute;top:329px;left:197px;white-space:nowrap" class="ft03">原始数据为空，无法执行</p>
+<p style="position:absolute;top:326px;left:374px;white-space:nowrap" class="ft02">FFT</p>
+<p style="position:absolute;top:329px;left:401px;white-space:nowrap" class="ft03">。</p>
+<p style="position:absolute;top:326px;left:417px;white-space:nowrap" class="ft02">');</p>
+<p style="position:absolute;top:356px;left:108px;white-space:nowrap" class="ft04">end<br/></br>window_raw = hamming(N_fft_raw);<br/></br>ecg_raw_windowed = ecg_raw_data.* window_raw;</p>
+<p style="position:absolute;top:476px;left:108px;white-space:nowrap" class="ft04">Y_raw = fft(ecg_raw_windowed);<br/></br>P2_raw = abs(Y_raw/N_fft_raw);<br/></br>P1_raw = P2_raw(1:floor(N_fft_raw/2)+1);<br/></br>P1_raw(2:end-1) = 2*P1_raw(2:end-1);<br/></br>f_axis_raw = Fs*(0:floor(N_fft_raw/2))/N_fft_raw;</p>
+<p style="position:absolute;top:656px;left:108px;white-space:nowrap" class="ft05">figure;<br/></br>plot(f_axis_raw, 20*log10(P1_raw + eps));<br/></br>title('</p>
+<p style="position:absolute;top:718px;left:141px;white-space:nowrap" class="ft03">原始</p>
+<p style="position:absolute;top:716px;left:176px;white-space:nowrap" class="ft02">ECG</p>
+<p style="position:absolute;top:718px;left:211px;white-space:nowrap" class="ft03">信号频谱</p>
+<p style="position:absolute;top:716px;left:278px;white-space:nowrap" class="ft02">(</p>
+<p style="position:absolute;top:718px;left:283px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:716px;left:318px;white-space:nowrap" class="ft02">1)');</p>
+<p style="position:absolute;top:746px;left:108px;white-space:nowrap" class="ft02">xlabel('</p>
+<p style="position:absolute;top:749px;left:154px;white-space:nowrap" class="ft03">频率</p>
+<p style="position:absolute;top:746px;left:190px;white-space:nowrap" class="ft02">(Hz)');</p>
+<p style="position:absolute;top:776px;left:108px;white-space:nowrap" class="ft02">ylabel('</p>
+<p style="position:absolute;top:779px;left:154px;white-space:nowrap" class="ft03">幅度</p>
+<p style="position:absolute;top:776px;left:190px;white-space:nowrap" class="ft02">(dB)');</p>
+<p style="position:absolute;top:806px;left:108px;white-space:nowrap" class="ft04">grid on;<br/></br>disp('</p>
+<p style="position:absolute;top:839px;left:142px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:836px;left:178px;white-space:nowrap" class="ft02">1</p>
+<p style="position:absolute;top:839px;left:189px;white-space:nowrap" class="ft03">完成：原始数据频谱分析已绘制。</p>
+<p style="position:absolute;top:836px;left:425px;white-space:nowrap" class="ft02">');</p>
+<p style="position:absolute;top:866px;left:108px;white-space:nowrap" class="ft02">disp('-----------------------------------------------------');</p>
+<p style="position:absolute;top:926px;left:108px;white-space:nowrap" class="ft02">%% ---</p>
+<p style="position:absolute;top:929px;left:158px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:926px;left:193px;white-space:nowrap" class="ft02">2:</p>
+<p style="position:absolute;top:929px;left:210px;white-space:nowrap" class="ft03">设计一个数字直流陷波器</p>
+<p style="position:absolute;top:926px;left:387px;white-space:nowrap" class="ft02">---</p>
+<p style="position:absolute;top:956px;left:108px;white-space:nowrap" class="ft02">disp('---</p>
+<p style="position:absolute;top:959px;left:162px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:956px;left:197px;white-space:nowrap" class="ft02">2:</p>
+<p style="position:absolute;top:959px;left:214px;white-space:nowrap" class="ft03">设计并应用数字直流陷波器</p>
+<p style="position:absolute;top:956px;left:406px;white-space:nowrap" class="ft02">---');</p>
+<p style="position:absolute;top:986px;left:108px;white-space:nowrap" class="ft04">a_notch = 0.992;<br/></br>b_notch_coeffs = [1, -1];<br/></br>A_notch_coeffs = [1, -a_notch];</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 37" id="ecg-page-37">
+<div id="page37-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg037.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">36</p>
+<p style="position:absolute;top:116px;left:108px;white-space:nowrap" class="ft02">ecg_after_notch = filter(b_notch_coeffs, A_notch_coeffs, ecg_raw_data);</p>
+<p style="position:absolute;top:176px;left:108px;white-space:nowrap" class="ft04">figure;<br/></br>plot((0:length(ecg_after_notch)-1)/Fs, ecg_after_notch);<br/></br>title('</p>
+<p style="position:absolute;top:239px;left:141px;white-space:nowrap" class="ft03">经过直流陷波器后的</p>
+<p style="position:absolute;top:236px;left:286px;white-space:nowrap" class="ft02">ECG</p>
+<p style="position:absolute;top:239px;left:321px;white-space:nowrap" class="ft03">信号</p>
+<p style="position:absolute;top:236px;left:356px;white-space:nowrap" class="ft02">(</p>
+<p style="position:absolute;top:239px;left:362px;white-space:nowrap" class="ft03">时域</p>
+<p style="position:absolute;top:236px;left:393px;white-space:nowrap" class="ft02">)');</p>
+<p style="position:absolute;top:266px;left:108px;white-space:nowrap" class="ft02">xlabel('</p>
+<p style="position:absolute;top:268px;left:154px;white-space:nowrap" class="ft03">时间</p>
+<p style="position:absolute;top:266px;left:190px;white-space:nowrap" class="ft02">(s)');</p>
+<p style="position:absolute;top:296px;left:108px;white-space:nowrap" class="ft02">ylabel('</p>
+<p style="position:absolute;top:299px;left:154px;white-space:nowrap" class="ft03">幅值</p>
+<p style="position:absolute;top:296px;left:186px;white-space:nowrap" class="ft02">');</p>
+<p style="position:absolute;top:326px;left:108px;white-space:nowrap" class="ft02">grid on;</p>
+<p style="position:absolute;top:386px;left:108px;white-space:nowrap" class="ft04">figure;<br/></br>zplane(b_notch_coeffs, A_notch_coeffs); %</p>
+<p style="position:absolute;top:419px;left:390px;white-space:nowrap" class="ft03">绘制零极点图</p>
+<p style="position:absolute;top:416px;left:489px;white-space:nowrap" class="ft02">[8, 9]</p>
+<p style="position:absolute;top:446px;left:108px;white-space:nowrap" class="ft02">title('</p>
+<p style="position:absolute;top:448px;left:141px;white-space:nowrap" class="ft03">直流陷波器的零极点图</p>
+<p style="position:absolute;top:446px;left:302px;white-space:nowrap" class="ft02">(a = 0.992)');</p>
+<p style="position:absolute;top:506px;left:108px;white-space:nowrap" class="ft05">figure;<br/></br>[h_notch, w_notch_rad] = freqz(b_notch_coeffs, A_notch_coeffs, 2048, Fs); %</p>
+<p style="position:absolute;top:538px;left:612px;white-space:nowrap" class="ft03">计算频率响应</p>
+<p style="position:absolute;top:536px;left:710px;white-space:nowrap" class="ft02">[10, 11]</p>
+<p style="position:absolute;top:566px;left:108px;white-space:nowrap" class="ft04">plot(w_notch_rad, 20*log10(abs(h_notch) + eps));<br/></br>title(['</p>
+<p style="position:absolute;top:599px;left:146px;white-space:nowrap" class="ft03">直流陷波器频率响应</p>
+<p style="position:absolute;top:596px;left:291px;white-space:nowrap" class="ft02">(a = ', num2str(a_notch), ')']);</p>
+<p style="position:absolute;top:626px;left:108px;white-space:nowrap" class="ft02">xlabel('</p>
+<p style="position:absolute;top:628px;left:154px;white-space:nowrap" class="ft03">频率</p>
+<p style="position:absolute;top:626px;left:190px;white-space:nowrap" class="ft02">(Hz)');</p>
+<p style="position:absolute;top:656px;left:108px;white-space:nowrap" class="ft02">ylabel('</p>
+<p style="position:absolute;top:659px;left:154px;white-space:nowrap" class="ft03">幅度</p>
+<p style="position:absolute;top:656px;left:190px;white-space:nowrap" class="ft02">(dB)');</p>
+<p style="position:absolute;top:686px;left:108px;white-space:nowrap" class="ft05">grid on;<br/></br>yline(-30, 'r--', 'DisplayName', '30dB</p>
+<p style="position:absolute;top:718px;left:343px;white-space:nowrap" class="ft03">衰减线</p>
+<p style="position:absolute;top:716px;left:390px;white-space:nowrap" class="ft02">');</p>
+<p style="position:absolute;top:746px;left:108px;white-space:nowrap" class="ft04">legend show;<br/></br>disp('</p>
+<p style="position:absolute;top:779px;left:142px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:776px;left:178px;white-space:nowrap" class="ft02">2</p>
+<p style="position:absolute;top:779px;left:189px;white-space:nowrap" class="ft03">完成：数字直流陷波器已应用。时域波形、零极点图和频率响应已绘制。</p>
+<p style="position:absolute;top:776px;left:693px;white-space:nowrap" class="ft02">');</p>
+<p style="position:absolute;top:806px;left:108px;white-space:nowrap" class="ft02">disp('-----------------------------------------------------');</p>
+<p style="position:absolute;top:866px;left:108px;white-space:nowrap" class="ft02">%% ---</p>
+<p style="position:absolute;top:869px;left:158px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:866px;left:193px;white-space:nowrap" class="ft02">3:</p>
+<p style="position:absolute;top:869px;left:210px;white-space:nowrap" class="ft03">设计一个</p>
+<p style="position:absolute;top:866px;left:276px;white-space:nowrap" class="ft02">FIR</p>
+<p style="position:absolute;top:869px;left:304px;white-space:nowrap" class="ft03">数字低通滤波器</p>
+<p style="position:absolute;top:866px;left:418px;white-space:nowrap" class="ft02">---</p>
+<p style="position:absolute;top:896px;left:108px;white-space:nowrap" class="ft02">disp('---</p>
+<p style="position:absolute;top:898px;left:162px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:896px;left:197px;white-space:nowrap" class="ft02">3:</p>
+<p style="position:absolute;top:898px;left:214px;white-space:nowrap" class="ft03">设计并应用</p>
+<p style="position:absolute;top:896px;left:296px;white-space:nowrap" class="ft02">FIR</p>
+<p style="position:absolute;top:898px;left:324px;white-space:nowrap" class="ft03">数字低通滤波器</p>
+<p style="position:absolute;top:896px;left:438px;white-space:nowrap" class="ft02">---');</p>
+<p style="position:absolute;top:926px;left:108px;white-space:nowrap" class="ft02">Fp_lpf = 35;</p>
+<p style="position:absolute;top:926px;left:214px;white-space:nowrap" class="ft02">%</p>
+<p style="position:absolute;top:929px;left:231px;white-space:nowrap" class="ft03">通带截止频率</p>
+<p style="position:absolute;top:926px;left:330px;white-space:nowrap" class="ft02">(Hz) [1]</p>
+<p style="position:absolute;top:956px;left:108px;white-space:nowrap" class="ft02">Fst_lpf = 45;</p>
+<p style="position:absolute;top:956px;left:213px;white-space:nowrap" class="ft02">%</p>
+<p style="position:absolute;top:959px;left:230px;white-space:nowrap" class="ft03">阻带起始频率</p>
+<p style="position:absolute;top:956px;left:329px;white-space:nowrap" class="ft02">(Hz) (</p>
+<p style="position:absolute;top:959px;left:367px;white-space:nowrap" class="ft03">过渡带</p>
+<p style="position:absolute;top:956px;left:418px;white-space:nowrap" class="ft02">= Fst_lpf - Fp_lpf = 10 Hz) [1]</p>
+<p style="position:absolute;top:986px;left:108px;white-space:nowrap" class="ft02">Ap_lpf = 1;</p>
+<p style="position:absolute;top:986px;left:213px;white-space:nowrap" class="ft02">%</p>
+<p style="position:absolute;top:988px;left:230px;white-space:nowrap" class="ft03">通带波纹</p>
+<p style="position:absolute;top:986px;left:297px;white-space:nowrap" class="ft02">(dB) - firpmord</p>
+<p style="position:absolute;top:988px;left:398px;white-space:nowrap" class="ft03">的典型值</p>
+<p style="position:absolute;top:1016px;left:108px;white-space:nowrap" class="ft02">As_lpf = 40;</p>
+<p style="position:absolute;top:1016px;left:215px;white-space:nowrap" class="ft02">%</p>
+<p style="position:absolute;top:1019px;left:232px;white-space:nowrap" class="ft03">阻带衰减</p>
+<p style="position:absolute;top:1016px;left:299px;white-space:nowrap" class="ft02">(dB) [1]</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 38" id="ecg-page-38">
+<div id="page38-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg038.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">37</p>
+<p style="position:absolute;top:116px;left:108px;white-space:nowrap" class="ft04">dev_p_lpf = (10^(Ap_lpf/20) - 1) / (10^(Ap_lpf/20) + 1);<br/></br>dev_s_lpf = 10^(-As_lpf/20);</p>
+<p style="position:absolute;top:206px;left:108px;white-space:nowrap" class="ft02">[n_fir_lpf, fo_fir_lpf, ao_fir_lpf, w_fir_lpf] = firpmord([Fp_lpf Fst_lpf]/(Fs/2), [1 0], [dev_p_lpf dev_s_lpf]);</p>
+<p style="position:absolute;top:266px;left:108px;white-space:nowrap" class="ft02">if mod(n_fir_lpf, 2) ~= 0</p>
+<p style="position:absolute;top:296px;left:124px;white-space:nowrap" class="ft02">n_fir_lpf = n_fir_lpf + 1;</p>
+<p style="position:absolute;top:326px;left:108px;white-space:nowrap" class="ft05">end<br/></br>fprintf('</p>
+<p style="position:absolute;top:358px;left:156px;white-space:nowrap" class="ft03">估算的</p>
+<p style="position:absolute;top:356px;left:207px;white-space:nowrap" class="ft02">FIR</p>
+<p style="position:absolute;top:358px;left:235px;white-space:nowrap" class="ft03">低通滤波器阶数</p>
+<p style="position:absolute;top:356px;left:349px;white-space:nowrap" class="ft02">N = %d (</p>
+<p style="position:absolute;top:358px;left:408px;white-space:nowrap" class="ft03">长度</p>
+<p style="position:absolute;top:356px;left:443px;white-space:nowrap" class="ft02">N+1 = %d)\n', n_fir_lpf, n_fir_lpf+1);</p>
+<p style="position:absolute;top:416px;left:108px;white-space:nowrap" class="ft02">fir_lpf_coeffs = firpm(n_fir_lpf, fo_fir_lpf, ao_fir_lpf, w_fir_lpf);</p>
+<p style="position:absolute;top:476px;left:108px;white-space:nowrap" class="ft02">ecg_after_lpf = filter(fir_lpf_coeffs, 1, ecg_after_notch);</p>
+<p style="position:absolute;top:536px;left:108px;white-space:nowrap" class="ft04">figure;<br/></br>plot((0:length(ecg_after_lpf)-1)/Fs, ecg_after_lpf);<br/></br>title('</p>
+<p style="position:absolute;top:599px;left:141px;white-space:nowrap" class="ft03">经过</p>
+<p style="position:absolute;top:596px;left:176px;white-space:nowrap" class="ft02">FIR</p>
+<p style="position:absolute;top:599px;left:204px;white-space:nowrap" class="ft03">低通滤波器后的</p>
+<p style="position:absolute;top:596px;left:318px;white-space:nowrap" class="ft02">ECG</p>
+<p style="position:absolute;top:599px;left:352px;white-space:nowrap" class="ft03">信号</p>
+<p style="position:absolute;top:596px;left:388px;white-space:nowrap" class="ft02">(</p>
+<p style="position:absolute;top:599px;left:393px;white-space:nowrap" class="ft03">时域</p>
+<p style="position:absolute;top:596px;left:425px;white-space:nowrap" class="ft02">)');</p>
+<p style="position:absolute;top:626px;left:108px;white-space:nowrap" class="ft02">xlabel('</p>
+<p style="position:absolute;top:628px;left:154px;white-space:nowrap" class="ft03">时间</p>
+<p style="position:absolute;top:626px;left:190px;white-space:nowrap" class="ft02">(s)');</p>
+<p style="position:absolute;top:656px;left:108px;white-space:nowrap" class="ft02">ylabel('</p>
+<p style="position:absolute;top:659px;left:154px;white-space:nowrap" class="ft03">幅值</p>
+<p style="position:absolute;top:656px;left:186px;white-space:nowrap" class="ft02">');</p>
+<p style="position:absolute;top:686px;left:108px;white-space:nowrap" class="ft02">grid on;</p>
+<p style="position:absolute;top:746px;left:108px;white-space:nowrap" class="ft04">figure;<br/></br>[h_lpf, w_lpf_rad] = freqz(fir_lpf_coeffs, 1, 2048, Fs);<br/></br>plot(w_lpf_rad, 20*log10(abs(h_lpf) + eps));<br/></br>title('FIR</p>
+<p style="position:absolute;top:839px;left:168px;white-space:nowrap" class="ft03">低通滤波器频率响应</p>
+<p style="position:absolute;top:836px;left:310px;white-space:nowrap" class="ft02">');</p>
+<p style="position:absolute;top:866px;left:108px;white-space:nowrap" class="ft02">xlabel('</p>
+<p style="position:absolute;top:869px;left:154px;white-space:nowrap" class="ft03">频率</p>
+<p style="position:absolute;top:866px;left:190px;white-space:nowrap" class="ft02">(Hz)');</p>
+<p style="position:absolute;top:896px;left:108px;white-space:nowrap" class="ft02">ylabel('</p>
+<p style="position:absolute;top:898px;left:154px;white-space:nowrap" class="ft03">幅度</p>
+<p style="position:absolute;top:896px;left:190px;white-space:nowrap" class="ft02">(dB)');</p>
+<p style="position:absolute;top:926px;left:108px;white-space:nowrap" class="ft05">grid on;<br/></br>hold on;<br/></br>plot([Fp_lpf Fp_lpf], ylim, 'r--', 'LineWidth', 1, 'DisplayName', ['</p>
+<p style="position:absolute;top:988px;left:516px;white-space:nowrap" class="ft03">通带边沿</p>
+<p style="position:absolute;top:986px;left:583px;white-space:nowrap" class="ft02">(', num2str(Fp_lpf),'Hz)']);</p>
+<p style="position:absolute;top:1016px;left:108px;white-space:nowrap" class="ft02">plot([Fst_lpf Fst_lpf], ylim, 'g--', 'LineWidth', 1, 'DisplayName', ['</p>
+<p style="position:absolute;top:1019px;left:524px;white-space:nowrap" class="ft03">阻带边沿</p>
+<p style="position:absolute;top:1016px;left:591px;white-space:nowrap" class="ft02">(', num2str(Fst_lpf),'Hz)']);</p>
+<p style="position:absolute;top:1046px;left:108px;white-space:nowrap" class="ft02">yline(-As_lpf, 'k--', 'LineWidth', 1, 'DisplayName', '</p>
+<p style="position:absolute;top:1049px;left:433px;white-space:nowrap" class="ft03">阻带衰减线</p>
+<p style="position:absolute;top:1046px;left:512px;white-space:nowrap" class="ft02">');</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 39" id="ecg-page-39">
+<div id="page39-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg039.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">38</p>
+<p style="position:absolute;top:116px;left:108px;white-space:nowrap" class="ft05">legend show;<br/></br>hold off;<br/></br>disp('</p>
+<p style="position:absolute;top:178px;left:142px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:176px;left:178px;white-space:nowrap" class="ft02">3</p>
+<p style="position:absolute;top:178px;left:189px;white-space:nowrap" class="ft03">完成：</p>
+<p style="position:absolute;top:176px;left:236px;white-space:nowrap" class="ft02">FIR</p>
+<p style="position:absolute;top:178px;left:264px;white-space:nowrap" class="ft03">数字低通滤波器已应用。时域波形和频率响应已绘制。</p>
+<p style="position:absolute;top:176px;left:642px;white-space:nowrap" class="ft02">');</p>
+<p style="position:absolute;top:206px;left:108px;white-space:nowrap" class="ft02">disp('</p>
+<p style="position:absolute;top:209px;left:142px;white-space:nowrap" class="ft03">注意：低通滤波后的频谱分析将在任务</p>
+<p style="position:absolute;top:206px;left:414px;white-space:nowrap" class="ft02">5</p>
+<p style="position:absolute;top:209px;left:425px;white-space:nowrap" class="ft03">中展示。</p>
+<p style="position:absolute;top:206px;left:488px;white-space:nowrap" class="ft02">');</p>
+<p style="position:absolute;top:236px;left:108px;white-space:nowrap" class="ft02">disp('-----------------------------------------------------');</p>
+<p style="position:absolute;top:296px;left:108px;white-space:nowrap" class="ft02">%% ---</p>
+<p style="position:absolute;top:299px;left:158px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:296px;left:193px;white-space:nowrap" class="ft02">4:</p>
+<p style="position:absolute;top:299px;left:210px;white-space:nowrap" class="ft03">滤波后的时域波形数据动态范围限制在</p>
+<p style="position:absolute;top:296px;left:481px;white-space:nowrap" class="ft02">120</p>
+<p style="position:absolute;top:299px;left:508px;white-space:nowrap" class="ft03">左右</p>
+<p style="position:absolute;top:296px;left:543px;white-space:nowrap" class="ft02">---</p>
+<p style="position:absolute;top:326px;left:108px;white-space:nowrap" class="ft02">disp('---</p>
+<p style="position:absolute;top:329px;left:162px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:326px;left:197px;white-space:nowrap" class="ft02">4:</p>
+<p style="position:absolute;top:329px;left:214px;white-space:nowrap" class="ft03">调整滤波信号的动态范围</p>
+<p style="position:absolute;top:326px;left:391px;white-space:nowrap" class="ft02">---');</p>
+<p style="position:absolute;top:356px;left:108px;white-space:nowrap" class="ft05">target_range_display = 120;<br/></br>min_val_lpf = min(ecg_after_lpf);<br/></br>max_val_lpf = max(ecg_after_lpf);<br/></br>current_range_lpf = max_val_lpf - min_val_lpf;</p>
+<p style="position:absolute;top:506px;left:108px;white-space:nowrap" class="ft02">if current_range_lpf == 0 %</p>
+<p style="position:absolute;top:509px;left:289px;white-space:nowrap" class="ft03">处理平坦信号，避免除以零</p>
+<p style="position:absolute;top:536px;left:124px;white-space:nowrap" class="ft02">ecg_for_display = zeros(size(ecg_after_lpf)) + target_range_display / 2;</p>
+<p style="position:absolute;top:566px;left:108px;white-space:nowrap" class="ft02">else</p>
+<p style="position:absolute;top:596px;left:124px;white-space:nowrap" class="ft02">ecg_for_display = (ecg_after_lpf - min_val_lpf) / current_range_lpf * target_range_display;</p>
+<p style="position:absolute;top:626px;left:108px;white-space:nowrap" class="ft02">end</p>
+<p style="position:absolute;top:686px;left:108px;white-space:nowrap" class="ft04">figure;<br/></br>plot((0:length(ecg_for_display)-1)/Fs, ecg_for_display);<br/></br>title('</p>
+<p style="position:absolute;top:749px;left:141px;white-space:nowrap" class="ft03">动态范围调整后的</p>
+<p style="position:absolute;top:746px;left:270px;white-space:nowrap" class="ft02">ECG</p>
+<p style="position:absolute;top:749px;left:305px;white-space:nowrap" class="ft03">信号</p>
+<p style="position:absolute;top:746px;left:341px;white-space:nowrap" class="ft02">(</p>
+<p style="position:absolute;top:749px;left:346px;white-space:nowrap" class="ft03">时域</p>
+<p style="position:absolute;top:746px;left:377px;white-space:nowrap" class="ft02">) (</p>
+<p style="position:absolute;top:749px;left:392px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:746px;left:427px;white-space:nowrap" class="ft02">4)');</p>
+<p style="position:absolute;top:776px;left:108px;white-space:nowrap" class="ft02">xlabel('</p>
+<p style="position:absolute;top:779px;left:154px;white-space:nowrap" class="ft03">时间</p>
+<p style="position:absolute;top:776px;left:190px;white-space:nowrap" class="ft02">(s)');</p>
+<p style="position:absolute;top:806px;left:108px;white-space:nowrap" class="ft02">ylabel('</p>
+<p style="position:absolute;top:808px;left:154px;white-space:nowrap" class="ft03">幅值</p>
+<p style="position:absolute;top:806px;left:190px;white-space:nowrap" class="ft02">(</p>
+<p style="position:absolute;top:808px;left:195px;white-space:nowrap" class="ft03">已缩放</p>
+<p style="position:absolute;top:806px;left:242px;white-space:nowrap" class="ft02">)');</p>
+<p style="position:absolute;top:836px;left:108px;white-space:nowrap" class="ft02">ylim([-target_range_display*0.1 target_range_display*1.1]); %</p>
+<p style="position:absolute;top:839px;left:512px;white-space:nowrap" class="ft03">调整</p>
+<p style="position:absolute;top:836px;left:547px;white-space:nowrap" class="ft02">y</p>
+<p style="position:absolute;top:839px;left:558px;white-space:nowrap" class="ft03">轴显示范围</p>
+<p style="position:absolute;top:866px;left:108px;white-space:nowrap" class="ft05">grid on;<br/></br>fprintf('</p>
+<p style="position:absolute;top:898px;left:156px;white-space:nowrap" class="ft03">调整后信号最小值</p>
+<p style="position:absolute;top:896px;left:282px;white-space:nowrap" class="ft02">: %.2f,</p>
+<p style="position:absolute;top:898px;left:329px;white-space:nowrap" class="ft03">最大值</p>
+<p style="position:absolute;top:896px;left:376px;white-space:nowrap" class="ft02">: %.2f,</p>
+<p style="position:absolute;top:898px;left:422px;white-space:nowrap" class="ft03">范围</p>
+<p style="position:absolute;top:896px;left:454px;white-space:nowrap" class="ft02">: %.2f\n', min(ecg_for_display), max(ecg_for_display),</p>
+<p style="position:absolute;top:926px;left:108px;white-space:nowrap" class="ft04">max(ecg_for_display)-min(ecg_for_display));<br/></br>disp('</p>
+<p style="position:absolute;top:959px;left:142px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:956px;left:178px;white-space:nowrap" class="ft02">4</p>
+<p style="position:absolute;top:959px;left:189px;white-space:nowrap" class="ft03">完成：滤波信号动态范围已调整并绘制。</p>
+<p style="position:absolute;top:956px;left:472px;white-space:nowrap" class="ft02">');</p>
+<p style="position:absolute;top:986px;left:108px;white-space:nowrap" class="ft02">disp('-----------------------------------------------------');</p>
+<p style="position:absolute;top:1046px;left:108px;white-space:nowrap" class="ft02">%% ---</p>
+<p style="position:absolute;top:1049px;left:158px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:1046px;left:193px;white-space:nowrap" class="ft02">5:</p>
+<p style="position:absolute;top:1049px;left:210px;white-space:nowrap" class="ft03">分析并比较每次滤波前后数据的频谱</p>
+<p style="position:absolute;top:1046px;left:465px;white-space:nowrap" class="ft02">(</p>
+<p style="position:absolute;top:1049px;left:471px;white-space:nowrap" class="ft03">横坐标</p>
+<p style="position:absolute;top:1046px;left:522px;white-space:nowrap" class="ft02">Hz) ---</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 40" id="ecg-page-40">
+<div id="page40-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg040.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">39</p>
+<p style="position:absolute;top:116px;left:108px;white-space:nowrap" class="ft02">disp('---</p>
+<p style="position:absolute;top:119px;left:162px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:116px;left:197px;white-space:nowrap" class="ft02">5:</p>
+<p style="position:absolute;top:119px;left:214px;white-space:nowrap" class="ft03">滤波前后频谱比较</p>
+<p style="position:absolute;top:116px;left:343px;white-space:nowrap" class="ft02">---');</p>
+<p style="position:absolute;top:146px;left:108px;white-space:nowrap" class="ft05">N_fft_notch = length(ecg_after_notch);<br/></br>window_notch = hamming(N_fft_notch);<br/></br>ecg_notch_windowed = ecg_after_notch.* window_notch;</p>
+<p style="position:absolute;top:266px;left:108px;white-space:nowrap" class="ft05">Y_notch = fft(ecg_notch_windowed);<br/></br>P2_notch = abs(Y_notch/N_fft_notch);<br/></br>P1_notch = P2_notch(1:floor(N_fft_notch/2)+1);<br/></br>P1_notch(2:end-1) = 2*P1_notch(2:end-1);<br/></br>f_axis_notch = Fs*(0:floor(N_fft_notch/2))/N_fft_notch;</p>
+<p style="position:absolute;top:446px;left:108px;white-space:nowrap" class="ft05">figure;<br/></br>plot(f_axis_notch, 20*log10(P1_notch + eps));<br/></br>title('</p>
+<p style="position:absolute;top:509px;left:141px;white-space:nowrap" class="ft03">直流陷波后的</p>
+<p style="position:absolute;top:506px;left:239px;white-space:nowrap" class="ft02">ECG</p>
+<p style="position:absolute;top:509px;left:274px;white-space:nowrap" class="ft03">信号频谱</p>
+<p style="position:absolute;top:506px;left:341px;white-space:nowrap" class="ft02">(</p>
+<p style="position:absolute;top:509px;left:346px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:506px;left:381px;white-space:nowrap" class="ft02">5)');</p>
+<p style="position:absolute;top:536px;left:108px;white-space:nowrap" class="ft02">xlabel('</p>
+<p style="position:absolute;top:538px;left:154px;white-space:nowrap" class="ft03">频率</p>
+<p style="position:absolute;top:536px;left:190px;white-space:nowrap" class="ft02">(Hz)');</p>
+<p style="position:absolute;top:566px;left:108px;white-space:nowrap" class="ft02">ylabel('</p>
+<p style="position:absolute;top:569px;left:154px;white-space:nowrap" class="ft03">幅度</p>
+<p style="position:absolute;top:566px;left:190px;white-space:nowrap" class="ft02">(dB)');</p>
+<p style="position:absolute;top:596px;left:108px;white-space:nowrap" class="ft02">grid on;</p>
+<p style="position:absolute;top:656px;left:108px;white-space:nowrap" class="ft04">N_fft_lpf = length(ecg_after_lpf);<br/></br>window_lpf = hamming(N_fft_lpf);<br/></br>ecg_lpf_windowed = ecg_after_lpf.* window_lpf;</p>
+<p style="position:absolute;top:776px;left:108px;white-space:nowrap" class="ft04">Y_lpf = fft(ecg_lpf_windowed);<br/></br>P2_lpf = abs(Y_lpf/N_fft_lpf);<br/></br>P1_lpf = P2_lpf(1:floor(N_fft_lpf/2)+1);<br/></br>P1_lpf(2:end-1) = 2*P1_lpf(2:end-1);<br/></br>f_axis_lpf = Fs*(0:floor(N_fft_lpf/2))/N_fft_lpf;</p>
+<p style="position:absolute;top:956px;left:108px;white-space:nowrap" class="ft05">figure;<br/></br>plot(f_axis_lpf, 20*log10(P1_lpf + eps));<br/></br>title('FIR</p>
+<p style="position:absolute;top:1019px;left:168px;white-space:nowrap" class="ft03">低通滤波后的</p>
+<p style="position:absolute;top:1016px;left:267px;white-space:nowrap" class="ft02">ECG</p>
+<p style="position:absolute;top:1019px;left:301px;white-space:nowrap" class="ft03">信号频谱</p>
+<p style="position:absolute;top:1016px;left:368px;white-space:nowrap" class="ft02">(</p>
+<p style="position:absolute;top:1019px;left:374px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:1016px;left:409px;white-space:nowrap" class="ft02">5)');</p>
+<p style="position:absolute;top:1046px;left:108px;white-space:nowrap" class="ft02">xlabel('</p>
+<p style="position:absolute;top:1049px;left:154px;white-space:nowrap" class="ft03">频率</p>
+<p style="position:absolute;top:1046px;left:190px;white-space:nowrap" class="ft02">(Hz)');</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 41" id="ecg-page-41">
+<div id="page41-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg041.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">40</p>
+<p style="position:absolute;top:116px;left:108px;white-space:nowrap" class="ft02">ylabel('</p>
+<p style="position:absolute;top:119px;left:154px;white-space:nowrap" class="ft03">幅度</p>
+<p style="position:absolute;top:116px;left:190px;white-space:nowrap" class="ft02">(dB)');</p>
+<p style="position:absolute;top:146px;left:108px;white-space:nowrap" class="ft02">grid on;</p>
+<p style="position:absolute;top:206px;left:108px;white-space:nowrap" class="ft04">figure;<br/></br>subplot(3,1,1);<br/></br>plot(f_axis_raw, 20*log10(P1_raw + eps));<br/></br>title('</p>
+<p style="position:absolute;top:299px;left:141px;white-space:nowrap" class="ft03">原始信号频谱</p>
+<p style="position:absolute;top:296px;left:235px;white-space:nowrap" class="ft02">'); xlabel('</p>
+<p style="position:absolute;top:299px;left:298px;white-space:nowrap" class="ft03">频率</p>
+<p style="position:absolute;top:296px;left:333px;white-space:nowrap" class="ft02">(Hz)'); ylabel('</p>
+<p style="position:absolute;top:299px;left:425px;white-space:nowrap" class="ft03">幅度</p>
+<p style="position:absolute;top:296px;left:461px;white-space:nowrap" class="ft02">(dB)'); grid on;</p>
+<p style="position:absolute;top:356px;left:108px;white-space:nowrap" class="ft04">subplot(3,1,2);<br/></br>plot(f_axis_notch, 20*log10(P1_notch + eps));<br/></br>title('</p>
+<p style="position:absolute;top:419px;left:141px;white-space:nowrap" class="ft03">直流陷波后频谱</p>
+<p style="position:absolute;top:416px;left:251px;white-space:nowrap" class="ft02">'); xlabel('</p>
+<p style="position:absolute;top:419px;left:314px;white-space:nowrap" class="ft03">频率</p>
+<p style="position:absolute;top:416px;left:349px;white-space:nowrap" class="ft02">(Hz)'); ylabel('</p>
+<p style="position:absolute;top:419px;left:441px;white-space:nowrap" class="ft03">幅度</p>
+<p style="position:absolute;top:416px;left:476px;white-space:nowrap" class="ft02">(dB)'); grid on;</p>
+<p style="position:absolute;top:476px;left:108px;white-space:nowrap" class="ft05">subplot(3,1,3);<br/></br>plot(f_axis_lpf, 20*log10(P1_lpf + eps));<br/></br>title('</p>
+<p style="position:absolute;top:538px;left:141px;white-space:nowrap" class="ft03">低通滤波后频谱</p>
+<p style="position:absolute;top:536px;left:251px;white-space:nowrap" class="ft02">'); xlabel('</p>
+<p style="position:absolute;top:538px;left:314px;white-space:nowrap" class="ft03">频率</p>
+<p style="position:absolute;top:536px;left:349px;white-space:nowrap" class="ft02">(Hz)'); ylabel('</p>
+<p style="position:absolute;top:538px;left:441px;white-space:nowrap" class="ft03">幅度</p>
+<p style="position:absolute;top:536px;left:476px;white-space:nowrap" class="ft02">(dB)'); grid on;</p>
+<p style="position:absolute;top:596px;left:108px;white-space:nowrap" class="ft02">sgtitle('</p>
+<p style="position:absolute;top:599px;left:155px;white-space:nowrap" class="ft03">滤波前后频谱对比</p>
+<p style="position:absolute;top:596px;left:284px;white-space:nowrap" class="ft02">(</p>
+<p style="position:absolute;top:599px;left:290px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:596px;left:325px;white-space:nowrap" class="ft02">5)'); % Super title for subplots</p>
+<p style="position:absolute;top:626px;left:108px;white-space:nowrap" class="ft02">disp('</p>
+<p style="position:absolute;top:628px;left:142px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:626px;left:178px;white-space:nowrap" class="ft02">5</p>
+<p style="position:absolute;top:628px;left:189px;white-space:nowrap" class="ft03">完成：各滤波阶段频谱已绘制并对比。</p>
+<p style="position:absolute;top:626px;left:456px;white-space:nowrap" class="ft02">');</p>
+<p style="position:absolute;top:656px;left:108px;white-space:nowrap" class="ft02">disp('-----------------------------------------------------');</p>
+<p style="position:absolute;top:716px;left:108px;white-space:nowrap" class="ft02">%% ---</p>
+<p style="position:absolute;top:718px;left:158px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:716px;left:193px;white-space:nowrap" class="ft02">6:</p>
+<p style="position:absolute;top:718px;left:210px;white-space:nowrap" class="ft03">估算心电信号的心率</p>
+<p style="position:absolute;top:716px;left:355px;white-space:nowrap" class="ft02">---</p>
+<p style="position:absolute;top:746px;left:108px;white-space:nowrap" class="ft02">disp('---</p>
+<p style="position:absolute;top:749px;left:162px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:746px;left:197px;white-space:nowrap" class="ft02">6:</p>
+<p style="position:absolute;top:749px;left:214px;white-space:nowrap" class="ft03">估算心率</p>
+<p style="position:absolute;top:746px;left:280px;white-space:nowrap" class="ft02">---');</p>
+<p style="position:absolute;top:776px;left:108px;white-space:nowrap" class="ft02">signal_for_hr_est = ecg_after_lpf;</p>
+<p style="position:absolute;top:836px;left:108px;white-space:nowrap" class="ft02">min_peak_dist_samples = round(0.3 * Fs); %</p>
+<p style="position:absolute;top:839px;left:399px;white-space:nowrap" class="ft03">对应最大心率约</p>
+<p style="position:absolute;top:836px;left:513px;white-space:nowrap" class="ft02">200bpm</p>
+<p style="position:absolute;top:866px;left:108px;white-space:nowrap" class="ft05">min_peak_height_val = mean(signal_for_hr_est) + 1.0 * std(signal_for_hr_est);<br/></br>[r_peaks_amp_vals, r_peaks_loc_indices] = findpeaks(signal_for_hr_est,...</p>
+<p style="position:absolute;top:926px;left:277px;white-space:nowrap" class="ft04">'MinPeakHeight', min_peak_height_val,...<br/></br>'MinPeakDistance', min_peak_dist_samples);</p>
+<p style="position:absolute;top:1016px;left:108px;white-space:nowrap" class="ft02">if length(r_peaks_loc_indices) < 2</p>
+<p style="position:absolute;top:1046px;left:124px;white-space:nowrap" class="ft02">disp('</p>
+<p style="position:absolute;top:1049px;left:158px;white-space:nowrap" class="ft03">检测到的</p>
+<p style="position:absolute;top:1046px;left:225px;white-space:nowrap" class="ft02">R</p>
+<p style="position:absolute;top:1049px;left:239px;white-space:nowrap" class="ft03">峰数量不足</p>
+<p style="position:absolute;top:1046px;left:321px;white-space:nowrap" class="ft02">(<2)</p>
+<p style="position:absolute;top:1049px;left:349px;white-space:nowrap" class="ft03">，无法可靠计算心率。</p>
+<p style="position:absolute;top:1046px;left:506px;white-space:nowrap" class="ft02">');</p>
+</div>
+</section>
+<section class="ecg-source-page" aria-label="Source PDF page 42" id="ecg-page-42">
+<div id="page42-div" style="position:relative;width:918px;height:1188px;">
+<img width="918" height="1188" src="../assets/ecg-report-pages/ecg042.png" alt="background image"/></img>
+<p style="position:absolute;top:2px;left:366px;white-space:nowrap" class="ft00">林芝叶：定量化工程设计 2</p>
+<p style="position:absolute;top:1102px;left:451px;white-space:nowrap" class="ft01">41</p>
+<p style="position:absolute;top:116px;left:124px;white-space:nowrap" class="ft04">estimated_hr_bpm = NaN;<br/></br>title_str_hr = '</p>
+<p style="position:absolute;top:149px;left:212px;white-space:nowrap" class="ft03">滤波后的</p>
+<p style="position:absolute;top:146px;left:279px;white-space:nowrap" class="ft02">ECG</p>
+<p style="position:absolute;top:149px;left:314px;white-space:nowrap" class="ft03">与检测到的</p>
+<p style="position:absolute;top:146px;left:397px;white-space:nowrap" class="ft02">R</p>
+<p style="position:absolute;top:149px;left:410px;white-space:nowrap" class="ft03">峰</p>
+<p style="position:absolute;top:146px;left:430px;white-space:nowrap" class="ft02">(</p>
+<p style="position:absolute;top:149px;left:435px;white-space:nowrap" class="ft03">心率估算失败</p>
+<p style="position:absolute;top:146px;left:530px;white-space:nowrap" class="ft02">)';</p>
+<p style="position:absolute;top:176px;left:108px;white-space:nowrap" class="ft02">else</p>
+<p style="position:absolute;top:206px;left:124px;white-space:nowrap" class="ft02">rr_intervals_samples_diff = diff(r_peaks_loc_indices); %</p>
+<p style="position:absolute;top:209px;left:489px;white-space:nowrap" class="ft03">计算</p>
+<p style="position:absolute;top:206px;left:525px;white-space:nowrap" class="ft02">RR</p>
+<p style="position:absolute;top:209px;left:549px;white-space:nowrap" class="ft03">间期</p>
+<p style="position:absolute;top:206px;left:584px;white-space:nowrap" class="ft02">(</p>
+<p style="position:absolute;top:209px;left:590px;white-space:nowrap" class="ft03">采样点数</p>
+<p style="position:absolute;top:206px;left:653px;white-space:nowrap" class="ft02">)</p>
+<p style="position:absolute;top:236px;left:124px;white-space:nowrap" class="ft02">rr_intervals_sec_vals = rr_intervals_samples_diff / Fs; % RR</p>
+<p style="position:absolute;top:239px;left:513px;white-space:nowrap" class="ft03">间期</p>
+<p style="position:absolute;top:236px;left:548px;white-space:nowrap" class="ft02">(</p>
+<p style="position:absolute;top:239px;left:554px;white-space:nowrap" class="ft03">秒</p>
+<p style="position:absolute;top:236px;left:569px;white-space:nowrap" class="ft02">)</p>
+<p style="position:absolute;top:266px;left:124px;white-space:nowrap" class="ft04">avg_rr_sec_val = mean(rr_intervals_sec_vals);<br/></br>estimated_hr_bpm = 60 / avg_rr_sec_val; %</p>
+<p style="position:absolute;top:299px;left:407px;white-space:nowrap" class="ft03">计算心率</p>
+<p style="position:absolute;top:296px;left:474px;white-space:nowrap" class="ft02">(bpm) [25, 26]</p>
+<p style="position:absolute;top:326px;left:124px;white-space:nowrap" class="ft02">fprintf('</p>
+<p style="position:absolute;top:329px;left:172px;white-space:nowrap" class="ft03">检测到</p>
+<p style="position:absolute;top:326px;left:223px;white-space:nowrap" class="ft02">%d</p>
+<p style="position:absolute;top:329px;left:248px;white-space:nowrap" class="ft03">个</p>
+<p style="position:absolute;top:326px;left:268px;white-space:nowrap" class="ft02">R</p>
+<p style="position:absolute;top:329px;left:282px;white-space:nowrap" class="ft03">峰。</p>
+<p style="position:absolute;top:326px;left:313px;white-space:nowrap" class="ft02">\n', length(r_peaks_loc_indices));</p>
+<p style="position:absolute;top:356px;left:124px;white-space:nowrap" class="ft02">fprintf('</p>
+<p style="position:absolute;top:358px;left:172px;white-space:nowrap" class="ft03">平均</p>
+<p style="position:absolute;top:356px;left:207px;white-space:nowrap" class="ft02">R-R</p>
+<p style="position:absolute;top:358px;left:237px;white-space:nowrap" class="ft03">间期</p>
+<p style="position:absolute;top:356px;left:268px;white-space:nowrap" class="ft02">: %.3f</p>
+<p style="position:absolute;top:358px;left:311px;white-space:nowrap" class="ft03">秒。</p>
+<p style="position:absolute;top:356px;left:342px;white-space:nowrap" class="ft02">\n', avg_rr_sec_val);</p>
+<p style="position:absolute;top:386px;left:124px;white-space:nowrap" class="ft02">fprintf('</p>
+<p style="position:absolute;top:389px;left:172px;white-space:nowrap" class="ft03">估算平均心率</p>
+<p style="position:absolute;top:386px;left:267px;white-space:nowrap" class="ft02">: %.1f bpm</p>
+<p style="position:absolute;top:389px;left:337px;white-space:nowrap" class="ft03">。</p>
+<p style="position:absolute;top:386px;left:353px;white-space:nowrap" class="ft02">\n', estimated_hr_bpm);</p>
+<p style="position:absolute;top:416px;left:124px;white-space:nowrap" class="ft02">title_str_hr = sprintf('</p>
+<p style="position:absolute;top:419px;left:259px;white-space:nowrap" class="ft03">滤波后的</p>
+<p style="position:absolute;top:416px;left:326px;white-space:nowrap" class="ft02">ECG</p>
+<p style="position:absolute;top:419px;left:360px;white-space:nowrap" class="ft03">与检测到的</p>
+<p style="position:absolute;top:416px;left:443px;white-space:nowrap" class="ft02">R</p>
+<p style="position:absolute;top:419px;left:457px;white-space:nowrap" class="ft03">峰</p>
+<p style="position:absolute;top:416px;left:473px;white-space:nowrap" class="ft02">\n</p>
+<p style="position:absolute;top:419px;left:488px;white-space:nowrap" class="ft03">估算心率</p>
+<p style="position:absolute;top:416px;left:551px;white-space:nowrap" class="ft02">: %.1f bpm', estimated_hr_bpm);</p>
+<p style="position:absolute;top:446px;left:108px;white-space:nowrap" class="ft04">end<br/></br>figure;<br/></br>plot((0:length(signal_for_hr_est)-1)/Fs, signal_for_hr_est);<br/></br>hold on;<br/></br>if ~isempty(r_peaks_loc_indices)</p>
+<p style="position:absolute;top:596px;left:124px;white-space:nowrap" class="ft02">plot(r_peaks_loc_indices/Fs, r_peaks_amp_vals, 'rv', 'MarkerFaceColor', 'r', 'MarkerSize', 6);</p>
+<p style="position:absolute;top:626px;left:108px;white-space:nowrap" class="ft04">end<br/></br>title(title_str_hr);<br/></br>xlabel('</p>
+<p style="position:absolute;top:689px;left:154px;white-space:nowrap" class="ft03">时间</p>
+<p style="position:absolute;top:686px;left:190px;white-space:nowrap" class="ft02">(s)');</p>
+<p style="position:absolute;top:716px;left:108px;white-space:nowrap" class="ft02">ylabel('</p>
+<p style="position:absolute;top:718px;left:154px;white-space:nowrap" class="ft03">幅值</p>
+<p style="position:absolute;top:716px;left:186px;white-space:nowrap" class="ft02">');</p>
+<p style="position:absolute;top:746px;left:108px;white-space:nowrap" class="ft02">if ~isempty(r_peaks_loc_indices)</p>
+<p style="position:absolute;top:776px;left:124px;white-space:nowrap" class="ft02">legend('</p>
+<p style="position:absolute;top:779px;left:174px;white-space:nowrap" class="ft03">滤波后的</p>
+<p style="position:absolute;top:776px;left:241px;white-space:nowrap" class="ft02">ECG', '</p>
+<p style="position:absolute;top:779px;left:286px;white-space:nowrap" class="ft03">检测到的</p>
+<p style="position:absolute;top:776px;left:353px;white-space:nowrap" class="ft02">R</p>
+<p style="position:absolute;top:779px;left:366px;white-space:nowrap" class="ft03">峰</p>
+<p style="position:absolute;top:776px;left:382px;white-space:nowrap" class="ft02">');</p>
+<p style="position:absolute;top:806px;left:108px;white-space:nowrap" class="ft02">else</p>
+<p style="position:absolute;top:836px;left:124px;white-space:nowrap" class="ft02">legend('</p>
+<p style="position:absolute;top:839px;left:174px;white-space:nowrap" class="ft03">滤波后的</p>
+<p style="position:absolute;top:836px;left:241px;white-space:nowrap" class="ft02">ECG');</p>
+<p style="position:absolute;top:866px;left:108px;white-space:nowrap" class="ft04">end<br/></br>grid on;<br/></br>hold off;</p>
+<p style="position:absolute;top:986px;left:108px;white-space:nowrap" class="ft02">disp('</p>
+<p style="position:absolute;top:988px;left:142px;white-space:nowrap" class="ft03">任务</p>
+<p style="position:absolute;top:986px;left:178px;white-space:nowrap" class="ft02">6</p>
+<p style="position:absolute;top:988px;left:189px;white-space:nowrap" class="ft03">完成：心率估算完毕。</p>
+<p style="position:absolute;top:986px;left:346px;white-space:nowrap" class="ft02">');</p>
+</div>
+</section></div></section><p class="report-bottom-nav"><a href="../index.html#projects">← 返回项目列表</a></p></main></div></body></html>
