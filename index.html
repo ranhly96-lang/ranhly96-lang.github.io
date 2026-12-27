@@ -1,108 +1,23 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="林芝叶的学术个人主页：具身智能、机器人视觉感知、嵌入式实时控制与数字信号处理。">
-  <title data-i18n="siteTitle">林芝叶 · 学术主页</title>
-  <link rel="stylesheet" href="assets/styles.css">
-</head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="#about">林芝叶</a>
-    <nav class="nav" aria-label="Primary navigation">
-      <a href="#about" data-i18n="navAbout">关于我</a>
-      <a href="#news" data-i18n="navNews">最新动态</a>
-      <a href="#education" data-i18n="navEducation">教育经历</a>
-      <a href="#directions" data-i18n="navDirections">研究方向</a>
-      <a href="#projects" data-i18n="navProjects">项目</a>
-      <a href="#notes" data-i18n="navNotes">研究记录</a>
-      <a href="assets/cv.pdf" data-i18n="navCv">简历</a>
-    </nav>
-    <div class="languages" aria-label="Language switcher">
-      <button data-lang="en" class="active">EN</button>
-      <button data-lang="ja">日本語</button>
-      <button data-lang="zh">中文</button>
-    </div>
-  </header>
-
-  <div class="layout">
-    <aside class="sidebar">
-      <img class="avatar" src="assets/avatar.jpg" alt="林芝叶头像">
-      <h1>林芝叶</h1>
-      <p data-i18n="degree">重庆大学机器人工程专业<br>本科四年级学生</p>
-      <p class="side-label" data-i18n="interestsLabel">研究兴趣：</p>
-      <p data-i18n="interests">具身智能、机器人视觉感知、<br>嵌入式实时控制、数字信号处理</p>
-      <div class="side-rule"></div>
-      <div class="contact-links">
-        <a href="mailto:2468272355@qq.com">✉ <span>Email</span></a>
-        <a href="https://github.com/ranhly96-lang" target="_blank" rel="noreferrer">◉ <span>GitHub</span></a>
-        <a href="assets/cv.pdf">▣ <span data-i18n="downloadCv">下载 CV</span></a>
-      </div>
-      <p class="location">重庆大学 · 机器人工程<br>Chongqing, China</p>
-    </aside>
-
-    <main class="content">
-      <section id="about" class="section first-section">
-        <h2 data-i18n="aboutTitle">关于我</h2>
-        <p data-i18n="aboutP1">我是重庆大学机器人工程专业的大四学生，研究兴趣集中于具身智能、机器人视觉感知、嵌入式实时控制与数字信号处理，关注传感器、计算与执行机构如何在资源受限的平台上实现协同工作。</p>
-        <p data-i18n="aboutP2">目前，我正在围绕机器人操作学习、嵌入式机器人控制和实时信号处理开展项目实践与研究探索。</p>
-      </section>
-
-      <section id="news" class="section">
-        <h2 data-i18n="newsTitle">最新动态</h2>
-        <ul class="timeline">
-          <li><time>2026.08</time><span data-i18n="news1">开始整理日本修士申请方向与目标研究室。</span></li>
-          <li><time>2026.07</time><span data-i18n="news2">开展机器人视觉感知与操作策略学习相关研究探索。</span></li>
-          <li><time>2026.06</time><span data-i18n="news3">完成嵌入式实时信号采集与数字信号处理项目整理。</span></li>
-        </ul>
-      </section>
-
-      <section id="education" class="section">
-        <h2 data-i18n="educationTitle">教育经历</h2>
-        <div class="education-item">
-          <span class="accent-line"></span>
-          <div><a class="institution" href="https://www.cqu.edu.cn/" target="_blank" rel="noreferrer">重庆大学</a>
-          <p data-i18n="major">机器人工程专业 · 本科</p><small data-i18n="studyYears">2023.9 — 2027.6（预计）</small></div>
-        </div>
-      </section>
-
-      <section id="directions" class="section">
-        <h2 data-i18n="directionsTitle">研究方向</h2>
-        <div class="direction-list">
-          <a href="#projects" data-i18n="direction1">机器人视觉感知与操作策略学习</a>
-          <a href="#projects" data-i18n="direction2">嵌入式机器人实时感知与运动控制</a>
-          <a href="#projects" data-i18n="direction3">嵌入式实时信号处理与数字闭环控制</a>
-        </div>
-      </section>
-
-      <section id="projects" class="section">
-        <h2 data-i18n="projectsTitle">项目</h2>
-        <div class="project-list">
-          <a class="project" href="projects/robomd.html"><span class="project-year">Ongoing</span><span><strong data-i18n="project0Title">机械臂抓取算法研究 / RoboMD 改进</strong><small data-i18n="project0Desc">具身智能、机器人操作策略与失败案例分析。</small></span></a>
-          <a class="project" href="projects/vision-distance.html"><span class="project-year">Award</span><span><strong data-i18n="project4Title">机器人视觉识别与单目测距</strong><small data-i18n="project4Desc">YOLOv5、动态目标检测与单目距离估计；国家级二等奖。</small></span></a>
-          <a class="project" href="projects/cleaning-robot.html"><span class="project-year">2026</span><span><strong data-i18n="project1Title">基于 STM32 的智能扫地机器人</strong><small data-i18n="project1Desc">多传感器感知、PID运动控制与安全行为优先级。</small></span></a>
-          <a class="project" href="projects/robot-vision.html"><span class="project-year">2025</span><span><strong data-i18n="project3Title">机器人视觉与机械臂综合实践</strong><small data-i18n="project3Desc">OpenMV视觉、机械臂运动学、抓取与轨迹控制。</small></span></a>
-          <a class="project" href="projects/ecg-processing.html"><span class="project-year">2026</span><span><strong data-i18n="project2Title">心电信号采集与数字处理系统</strong><small data-i18n="project2Desc">ADS1292、STM32、SPI/DRDY、FFT与数字滤波。</small></span></a>
-          <a class="project" href="projects/signal-analyzer.html"><span class="project-year">2025</span><span><strong data-i18n="project5Title">STM32 周期信号测量仪与正弦信号发生器</strong><small data-i18n="project5Desc">ADC+DMA、CMSIS-DSP FFT、DAC+DMA与LCD显示。</small></span></a>
-          <a class="project" href="#notes"><span class="project-year">Ongoing</span><span><strong data-i18n="exploration2Title">示教学习与 Diffusion Policy</strong><small data-i18n="exploration2Desc">Research in Progress · 需要进一步补充可复现实验材料</small></span></a>
-          <a class="project" href="#projects"><span class="project-year">Early</span><span><strong data-i18n="otherProject1Title">FPGA + 51 单片机八路红外循迹小车</strong><small data-i18n="otherProject1Desc">FPGA vs MCU · VHDL · PWM · Sensor-to-Actuator Control</small></span></a>
-          <a class="project" href="#projects"><span class="project-year">Control</span><span><strong data-i18n="otherProject2Title">STM32 + BUCK 自动调光数字控制系统</strong><small data-i18n="otherProject2Desc">Digital Feedback Control · PWM · ADC/DMA</small></span></a>
-          <a class="project" href="projects/auto-dimming-lamp.html"><span class="project-year">Control</span><span><strong data-i18n="otherProject6Title">STM32 自动调光台灯</strong><small data-i18n="otherProject6Desc">ADC/DMA · PWM · 数字反馈控制 · 渐变调光</small></span></a>
-          <a class="project" href="#projects"><span class="project-year">Engineering</span><span><strong data-i18n="otherProject3Title">QEA 电动水翼船 / 双电机差速控制系统</strong><small data-i18n="otherProject3Desc">MATLAB · Arduino · PWM · ESC · System Integration</small></span></a>
-          <a class="project" href="#projects"><span class="project-year">Modeling</span><span><strong data-i18n="otherProject4Title">Wailing Bowl 声学与流固耦合研究</strong><small data-i18n="otherProject4Desc">Modeling · COMSOL · MATLAB · Signal Analysis</small></span></a>
-          <a class="project" href="#projects"><span class="project-year">Modeling</span><span><strong data-i18n="otherProject5Title">Stirling Engine 建模、仿真与原型设计</strong><small data-i18n="otherProject5Desc">MATLAB · ANSYS · ADAMS-Simulink · Prototype</small></span></a>
-        </div>
-      </section>
-
-      <section id="notes" class="section">
-        <h2 data-i18n="notesTitle">研究记录</h2>
-        <p class="muted" data-i18n="notesText">这里将整理论文研读、RoboMD / OpenVLA 探索和后续研究计划。</p>
-      </section>
-
-      <footer>© Lin Zhiye · <span data-i18n="updated">Last updated 2026</span></footer>
-    </main>
-  </div>
-  <script src="assets/site.js"></script>
-</body>
-</html>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>林芝叶 · Zhiye Lin</title><meta name="description" content="林芝叶，重庆大学机器人工程本科生。Zhiye Lin — robot learning, policy evaluation and embedded control at Chongqing University.">
+<link rel="stylesheet" href="assets/profile.css">
+<script>
+const langs=['zh-CN','en','ja']
+function choose(code){
+ const lang=langs.includes(code)?code:'en'
+ document.documentElement.lang=lang
+ document.title={'zh-CN':'林芝叶 · 机器人研究',en:'Zhiye Lin · Robotics',ja:'林芝葉 · ロボティクス'}[lang]
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.value===lang))
+ try{localStorage.setItem('site-lang',lang==='zh-CN'?'zh':lang)}catch{}
+}
+let initial=navigator.language.split('-')[0]
+try{initial=localStorage.getItem('site-lang')||initial}catch{}
+choose(initial==='zh'?'zh-CN':initial)
+</script>
+<body id="about"><header><div class="wrap"><a class="brand" href="#about">Zhiye Lin</a><nav><a href="#about"><span lang="zh-CN">简介</span><span lang="en">Profile</span><span lang="ja">紹介</span></a><a href="#research"><span lang="zh-CN">研究</span><span lang="en">Research</span><span lang="ja">研究</span></a><a href="#projects"><span lang="zh-CN">项目</span><span lang="en">Projects</span><span lang="ja">開発</span></a><a href="#awards"><span lang="zh-CN">荣誉</span><span lang="en">Awards</span><span lang="ja">受賞</span></a></nav><div class="switch"><button value="zh-CN" onclick="choose(this.value)">中文</button><button value="en" onclick="choose(this.value)">EN</button><button value="ja" onclick="choose(this.value)">日本語</button></div></div></header><main class="wrap"><div class="hero"><div><label>CHONGQING UNIVERSITY &nbsp; / &nbsp; ROBOTICS</label>
+<h1><span lang="zh-CN">林芝叶 <i>Zhiye Lin</i></span><span lang="en">Zhiye Lin <i>林芝叶</i></span><span lang="ja">林芝葉 <i>Zhiye Lin</i></span></h1>
+<strong><span lang="zh-CN">重庆大学 · 国家卓越工程师学院 · 机器人工程本科生</span><span lang="en">B.Eng. candidate in Robotics Engineering · National Elite Institute of Engineering</span><span lang="ja">重慶大学 国家卓越工程師学院 ロボティクス専攻</span></strong>
+<p><span lang="zh-CN">我研究机器人如何从示范中学习，以及如何在有限的测试预算下发现并解释策略失效。我也关注自主系统的可靠性，以及运动控制与嵌入式系统的集成。</span><span lang="en">I study how robots learn from demonstrations and how to find and diagnose policy failures with a limited test budget. I also work on dependable autonomous systems, motion control and embedded integration.</span><span lang="ja">ロボットの模倣学習と、限られたテスト予算で方策の失敗を発見・診断する手法を研究しています。自律システムの信頼性、運動制御と組込みシステムの統合にも関心があります。</span></p>
+<div class="links"><a href="assets/cv.pdf"><span lang="zh-CN">英文简历</span><span lang="en">CV</span><span lang="ja">英語履歴書</span> ↗</a><a href="mailto:ranhly96@gmail.com">ranhly96@gmail.com</a><a href="https://github.com/ranhly96-lang">GitHub ↗</a></div></div><img src="assets/avatar.jpg" alt="Zhiye Lin"></div><section id="research"><h2><span lang="zh-CN">科研经历</span><span lang="en">Research</span><span lang="ja">研究活動</span></h2><article><div><label><span lang="zh-CN">01 &nbsp; / &nbsp; 本科毕业设计 · 进行中</span><span lang="en">01 &nbsp; / &nbsp; Undergraduate thesis · Ongoing</span><span lang="ja">01 &nbsp; / &nbsp; 卒業研究・進行中</span></label><h3><a href="projects/backgraft-plus/index.html"><span lang="zh-CN">长尾机器人操作中的跨任务示范迁移</span><span lang="en">Cross-task demonstration adaptation for long-tailed manipulation</span><span lang="ja">ロングテール操作タスク間の実演データ転用</span></a></h3><p><span lang="zh-CN">我开发了 BackGraft+，将数据充足任务的接近轨迹与目标接触位姿对齐，为 7 个数据稀缺任务生成了 42 条经仿真验证的示范。在 LIBERO-Core-10 上使用 MiniVLA，对 6 种训练条件共评估 3,000 回合。单种子实验中，总体成功率从 50.0% 提升至 56.2%。</span><span lang="en">I developed BackGraft+ to align approach trajectories from data-rich tasks with target contact poses. This yielded 42 simulation-validated demonstrations for seven data-scarce tasks. Across six MiniVLA training conditions, I evaluated 3,000 episodes on LIBERO-Core-10. In a single-seed comparison, overall success rose from 50.0% to 56.2%.</span><span lang="ja">BackGraft+ を開発し、別タスクの接近軌道を目標の接触姿勢に合わせ、7 タスクに対して検証済みの実演を 42 件生成しました。LIBERO-Core-10 で MiniVLA を用い、6 条件で計 3,000 回評価しました。単一シードで全体成功率が 50.0% から 56.2% に向上しました。</span></p><div class="actions"><a href="projects/backgraft-plus/index.html"><span lang="zh-CN">研究详情</span><span lang="en">Project details</span><span lang="ja">研究の詳細</span> →</a><a class="git" href="https://github.com/ranhly96-lang/ranhly96-lang.github.io/tree/main/projects/backgraft-plus">GitHub ↗</a></div></div>
+<figure><figcaption><span lang="zh-CN">尾部任务成功率 · 单种子</span><span lang="en">Tail-task success · One seed</span><span lang="ja">少数タスク成功率・単一シード</span></figcaption><small><span lang="zh-CN">长尾基线</span><span lang="en">Long-tailed baseline</span><span lang="ja">ベースライン</span></small><div class="bar"><em style="width:66.66666666666666%"></em><b>40.0%</b></div><small>BackGraft+</small><div class="bar"><em style="width:80.5%"></em><b>48.3%</b></div></figure></article><article><div><label><span lang="zh-CN">02 &nbsp; / &nbsp; 本科研究</span><span lang="en">02 &nbsp; / &nbsp; Undergraduate research</span><span lang="ja">02 &nbsp; / &nbsp; 学部研究</span></label><h3><span lang="zh-CN">机器人策略失效搜索与时序诊断</span><span lang="en">Robot policy failure search and temporal diagnosis</span><span lang="ja">ロボット方策の失敗探索と時系列診断</span></h3><p><span lang="zh-CN">失效次数更多，是否意味着覆盖了更多问题？我在 robomimic 上建立闭环评估流程，设计跨测试诊断记忆，根据新颖性、不确定性和冗余度选择测试。在 CAN 任务的 3 组配对随机种子实验中，诊断覆盖率–预算曲线下面积提高约 7.8%。</span><span lang="en">Does finding more failures reveal more distinct problems? I built a closed-loop evaluation pipeline on robomimic and designed a cross-test diagnostic memory to select tests by novelty, uncertainty and redundancy. On CAN, the area under the diagnostic coverage–budget curve improved by about 7.8% across three paired seeds.</span><span lang="ja">失敗件数と診断範囲の関係を調べるため、robomimic で閉ループ評価系を構築しました。テスト間で診断履歴を共有し、新規性、不確実性、冗長性から次のテストを選択します。CAN の 3 組の対応シードで診断カバレッジ対予算の曲線下面積が約 7.8% 向上しました。</span></p></div>
+<figure><figcaption><span lang="zh-CN">达到各自最终覆盖率 90% 的平均步数</span><span lang="en">Mean steps to 90% of each method’s final coverage</span><span lang="ja">各手法の最終カバレッジの 90% に達する平均ステップ数</span></figcaption><small><span lang="zh-CN">基线</span><span lang="en">Baseline</span><span lang="ja">ベースライン</span></small><div class="bar"><em style="width:96.14285714285714%"></em><b>673</b></div><small><span lang="zh-CN">跨测试诊断记忆</span><span lang="en">Cross-test memory</span><span lang="ja">テスト間診断メモリ</span></small><div class="bar"><em style="width:34.42857142857143%"></em><b>241</b></div></figure><a class="note" href="https://ranhly96-lang.github.io/projects/robomd.html"><span lang="zh-CN">早期 RoboMD 研究记录</span><span lang="en">Earlier RoboMD notes</span><span lang="ja">RoboMD の初期研究記録</span> ↗</a></article></section><section id="projects"><h2><span lang="zh-CN">工程项目</span><span lang="en">Engineering projects</span><span lang="ja">開発プロジェクト</span></h2><div class="row"><strong><a href="https://ranhly96-lang.github.io/projects/cleaning-robot.html"><span lang="zh-CN">智能扫地机器人</span><span lang="en">Robotic vacuum</span><span lang="ja">掃除ロボット</span> ↗</a></strong><div><span lang="zh-CN">STM32F405 多传感器融合、PID 电机控制、沿墙行驶与防跌落。</span><span lang="en">Integrated infrared, encoder and gyro inputs with PID motor control, wall following and cliff detection on STM32F405.</span><span lang="ja">STM32F405 でセンサー統合、PID 制御、壁沿い走行と落下検知を実装。</span></div></div><div class="row"><strong><a href="https://ranhly96-lang.github.io/projects/robot-vision.html"><span lang="zh-CN">移动机器人与机械臂</span><span lang="en">Mobile manipulator</span><span lang="ja">移動マニピュレータ</span> ↗</a></strong><div><span lang="zh-CN">麦克纳姆轮平台、OpenMV 颜色识别、机械臂正逆运动学与书写轨迹。</span><span lang="en">Worked on OpenMV color recognition, arm kinematics and handwriting paths on a Mecanum platform.</span><span lang="ja">メカナム台車で OpenMV 色認識、アームの運動学と筆記軌道を担当。</span></div></div><div class="row"><strong><a href="https://ranhly96-lang.github.io/projects/auto-dimming-lamp.html"><span lang="zh-CN">自动调光台灯</span><span lang="en">Adaptive lamp</span><span lang="ja">自動調光照明</span> ↗</a></strong><div><span lang="zh-CN">STM32 闭环调光，实测精度 ±0.1 V，调节时间小于 1 秒。</span><span lang="en">Built an STM32 feedback controller with ±0.1 V accuracy and settling time under one second.</span><span lang="ja">STM32 閉ループ制御で精度 ±0.1 V、整定時間 1 秒未満を達成。</span></div></div><div class="row"><strong><span lang="zh-CN">八路传感器循迹车</span><span lang="en">Eight-sensor line follower</span><span lang="ja">ライントレーサー</span></strong><div><span lang="zh-CN">对比 FPGA 并行逻辑与 MCU 顺序控制，参与状态机设计和验证。</span><span lang="en">Compared FPGA and MCU control and helped design and verify the motor control state machine.</span><span lang="ja">FPGA と MCU の制御を比較し、状態機械の設計と検証に参加。</span></div></div><div class="row"><strong><a href="https://ranhly96-lang.github.io/projects/ecg-processing.html"><span lang="zh-CN">心电信号处理</span><span lang="en">ECG processing</span><span lang="ja">心電図処理</span> ↗</a></strong><div>ADS1292 · STM32 · FFT</div></div><div class="row"><strong><a href="https://ranhly96-lang.github.io/projects/signal-analyzer.html"><span lang="zh-CN">信号测量与生成</span><span lang="en">Signal analyzer</span><span lang="ja">信号計測</span> ↗</a></strong><div>ADC/DMA · CMSIS-DSP · DAC</div></div></section><section id="awards"><h2><span lang="zh-CN">竞赛荣誉</span><span lang="en">Selected awards</span><span lang="ja">受賞歴</span></h2><div class="row"><strong><a href="https://ranhly96-lang.github.io/projects/vision-distance.html"><span lang="zh-CN">全国二等奖</span><span lang="en">National second prize</span><span lang="ja">全国二等賞</span> ↗</a></strong><div><span lang="zh-CN">中国大学生工程实践与创新能力大赛 · 智能救援，YOLOv5 单目检测与测距</span><span lang="en">China University Students Engineering Training Competition · Intelligent Rescue, monocular detection and ranging with YOLOv5</span><span lang="ja">中国大学生工学実践大会・知能救助部門、YOLOv5 による単眼検出と測距</span></div></div><div class="row"><strong><span lang="zh-CN">重庆赛区二等奖</span><span lang="en">Chongqing second prize</span><span lang="ja">重慶地区二等賞</span></strong><div><span lang="zh-CN">全国大学生数学建模竞赛</span><span lang="en">China Undergraduate Mathematical Contest in Modeling</span><span lang="ja">中国大学生数学モデリングコンテスト</span></div></div><div class="row"><strong><span lang="zh-CN">重庆大学校级奖项</span><span lang="en">University awards</span><span lang="ja">学内表彰</span></strong><div><span lang="zh-CN">大学生创新大赛银奖 · VEX 机器人大赛二等奖</span><span lang="en">Silver in the Student Innovation Competition · Second prize in VEX Robotics</span><span lang="ja">大学生イノベーション大会銀賞・VEX ロボット大会二等賞</span></div></div></section><section id="education"><h2><span lang="zh-CN">教育与技能</span><span lang="en">Education and skills</span><span lang="ja">学歴とスキル</span></h2><div class="row"><strong>2023.09 – 2027.06</strong><div><span lang="zh-CN">重庆大学 · 机器人工程（预计毕业）</span><span lang="en">Chongqing University · B.Eng. in Robotics Engineering (expected)</span><span lang="ja">重慶大学・ロボティクス専攻（卒業予定）</span></div></div><div class="row"><strong><span lang="zh-CN">技术栈</span><span lang="en">Technical skills</span><span lang="ja">技術</span></strong><div>C/C++ · Python · MATLAB · VHDL · STM32 · OpenMV · PI/PID · FFT</div></div><div class="row"><strong><span lang="zh-CN">语言</span><span lang="en">Languages</span><span lang="ja">語学</span></strong><div>TOEFL iBT 100 · JLPT N2 (112) · CET-4 / CET-6</div></div><div class="row"><strong>GPA</strong><div>3.55 / 4.00</div></div></section><footer>© Zhiye Lin <a href="#about">↑ <span lang="zh-CN">回到顶部</span><span lang="en">Back to top</span><span lang="ja">トップへ</span></a></footer></main><script>choose(document.documentElement.lang)</script><script>if(location.protocol==='file:')document.querySelector('.git').href='https://github.com/ranhly96-lang/ranhly96-lang.github.io'</script></body></html>
