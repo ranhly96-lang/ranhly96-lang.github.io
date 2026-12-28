@@ -1,316 +1,152 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STM32-Based Intelligent Cleaning Robot · Lin Zhiye</title><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/report.css"><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><link rel="stylesheet" href="../assets/cleaning-report-translation.css"><script defer src="../assets/cleaning-report-translation.js"></script><link rel="stylesheet" href="../assets/project-nav.css"></head><body><header class="topbar"><a class="brand" href="../index.html">Lin Zhiye</a><nav class="nav"><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a></nav><div class="languages"><a href="../index.html">Home</a></div><nav class="report-language" aria-label="Language"><a href="cleaning-robot-en.html" class="active">EN</a><a href="cleaning-robot-ja.html">日本語</a><a href="cleaning-robot.html">中文</a></nav></header><main class="project-page"><p class="eyebrow">SELECTED PROJECT · 2026</p><h1>STM32-Based Intelligent Cleaning Robot</h1><p class="lead">An embedded robotic system integrating environmental sensing, control decisions, motion execution, and state feedback.</p><h2>Project Overview</h2><p>Using an STM32F405RGT6 as the lower-level controller, the system integrates infrared sensors, a gyroscope, and encoders for obstacle avoidance, wall following, cliff protection, differential drive, and PC cooperation.</p><h2>My Responsibilities</h2><ul><li>STM32 low-level drivers and embedded control software</li><li>Sensor-data processing, infrared obstacle avoidance, and wall-following control</li><li>PID motion control, software integration, and debugging</li><li>Coordination with the PC for path and motion-command parsing, state feedback, and safety control</li></ul><h2>Technical Keywords</h2><p class="tags">STM32 · Multi-sensor Perception · PID · PWM · Encoders · Gyroscope · Differential Drive · Safety Behavior Priority</p>
-<section class="project-resources" aria-labelledby="project-resources-title"><div class="project-resource-heading"><div><p class="resource-kicker">PROJECT RESOURCES</p><h2 id="project-resources-title">Code and Demonstration</h2></div><a class="repo-button" href="https://github.com/ranhly96-lang/stm32-smart-sweeping-robot" target="_blank" rel="noreferrer">View GitHub Source ↗</a></div><p class="resource-intro">PCB design, embedded control, PC-side path planning, and a full-system demonstration from the microcircuit course project.</p><div class="video-grid single-video"><figure class="project-video"><video controls preload="metadata" src="../assets/project-media/cleaning-robot-demo-full.mp4"></video><figcaption>Demonstration video: complete cleaning-robot course project process (about 101 seconds)</figcaption></figure></div></section>
-<section class="embedded-report" aria-labelledby="micro-report-title"><p class="resource-kicker">REPORT CONTENT</p><h2 id="micro-report-title">微电路课程设计报告：正文内容</h2><p class="embedded-report-intro">以下为《微电路报告(1).docx》去除封面后的完整正文、技术图片、公式图像和项目记录。</p><p><a class="report-docx-link" href="../assets/reports/microcircuit-report.docx" download>下载原始 DOCX 报告</a></p><div class="embedded-report-content"><h1 class="unnumbered" id="项目概述">1.项目概述</h1>
-<p>本项目的设计目标是开发一款基于STM32单片机的智能扫地机器人，实现自主环境感知与清扫、避障以及远程控制自动规划路径等功能。这一设计旨在构建一个集<strong>感知</strong>、<strong>决策</strong>、<strong>执行</strong>于一体的嵌入式控制系统，以体现微电子系统设计的完整性和工程化思维。机器人以STM32单片机作为核心控制器，辅以电脑作为上位机进行高级运算，整合多个传感器、执行电机和通信模块，形成闭环的控制架构。系统核心架构中，STM32负责传感器数据采集、实时控制决策和电机驱动执行，从而实现计算单元与外围电路的高效协同工作。传感器感知层融合了红外测距传感器、陀螺仪等，实现对环境中障碍物和高度落差的实时检测；通过信号调理电路将模拟信号精准转换为数字量供MCU处理，保证了感知信息的可靠性。决策层在单片机资源有限的情况下，将较复杂的路径规划与高级避障逻辑交由上位机（电脑）实现，例如采用A*算法进行路径规划，从而在实时性、稳定性和内存开销之间取得平衡。执行层通过H桥驱动电路控制机器人上的直流电机，包括行走轮电机以及清扫用的滚刷、边刷电机，精确实现启停、转向等动作，实现从控制指令到物理清扫行为的闭环执行，完成机电一体化设计。</p>
-<p><img
-src="../assets/microcircuit-media/image3.png"
-loading="lazy" style="width:2.20625in;height:2.35417in" /></p>
-<p>图1.1 海尔扫地机器人</p>
-<p>在功能方面，智能扫地机器人具备以下主要功能，详细演示见<a
-href="https://www.bilibili.com/video/BV1rekTBhE1a/">https://www.bilibili.com/video/BV1rekTBhE1a/</a>：</p>
-<p>（1）自主避障清扫：利用前置红外传感器实时探测前方障碍物，一旦接近障碍立即减速并转向绕行，避免碰撞，保障清扫路线的顺畅。</p>
-<p>（2）沿墙清扫：通过侧边红外传感器测量机器人与墙壁的距离，并结合陀螺仪姿态数据，控制双轮差速以使机器人沿墙壁边缘平行移动，实现贴墙清扫而不撞墙或偏离。</p>
-<p>（3）防跌落保护：底部安装红外悬崖传感器，持续朝地面发射红外光并检测反射信号。当探测到前方有台阶或空洞导致红外无反射时，机器人会立即停止前进并后退或转向，防止跌落损坏。</p>
-<p>（4）远程遥控与监控：集成低功耗蓝牙模块，实现与上位机的无线通信。用户可通过电脑端上位机界面发送启动/停止及方向控制指令，遥控机器人的运动状态和清扫模式，并实时接收机器人的状态反馈（如电池电量、工作模式、故障信息），实现人机交互功能提升。</p>
-<p>（5）清扫执行机制：驱动系统带动机器人进行地面清扫。两个驱动轮的差速控制实现机器人的直线行驶和原地转向，底部安装的滚刷和侧边刷电机负责将灰尘垃圾聚拢吸入，实现基本的地面清洁功能。通过陀螺仪反馈实现精确的直线行驶和转弯控制，保证清扫轨迹的覆盖均匀和重复率最低。</p>
-<h1 class="unnumbered" id="设计详述"><strong>2.设计详述</strong></h1>
-<p>本部分详细说明智能扫地机器人的设计实现，包括硬件电路与嵌入式软件架构各模块的设计思路和协同工作方式。</p>
-<h2 class="unnumbered" id="pcb设计">2.1 PCB设计</h2>
-<p>本项目的PCB以 STM32
-为核心，兼顾多路传感器采集、双轮与清扫机构驱动、蜂鸣器/水泵/风扇等执行器控制，并提供蓝牙/陀螺仪/上位机通信与调试接口，从而减少外接模块与飞线，提升可靠性与工程化程度。</p>
-<h4 class="unnumbered" id="整体功能与pcb层面的需求">2.1.1
-整体功能与PCB层面的需求</h4>
-<p>首先在设计前，本项目先从硬件约束出发，将此PCB的关键需求归纳为三类：</p>
-<p>供电分级与抗干扰：系统同时存在“电机大电流开关噪声”和“MCU/传感器弱信号”，因此供电必须分层（VBAT/VIN
-→ 12V → 5V → 3.3V），并通过去耦/滤波/回流路径控制，尽量把高 di/dt
-回路限制在电源与驱动局部区域，避免噪声灌入数字与模拟地。</p>
-<p>功率驱动的安全裕量：底盘行走电机与滚刷/边刷电机属于频繁启停、堵转风险较高的负载，选择的需要H桥驱动需要具备过流/限流能力，并通过电流采样电阻配合设置限流阈值，以提升系统鲁棒性。</p>
-<p>接口标准化与可调试性：整机需要引出电机端子、编码器接口、红外阵列接口、通信接口（陀螺仪/蓝牙/上位机串口）、以及SWD调试口与BOOT/RESET电路，来保证“能烧录、能定位问题、能扩展”。</p>
-<h4 class="unnumbered" id="各模块的具体电路设计方案">2.1.2
-各模块的具体电路设计方案</h4>
-<p>在pcb关键设计需求的基础上，结合各模块功能需要，本项目实现了以下pcb模块的设计：</p>
-<p><strong>（1）电源系统：VIN→12V→5V→3.3V 分级供电 +
-去耦滤波</strong></p>
-<p>VIN→12V（降压）：本项目采用 LM2596 系列的开关降压方案作为 VIN 到 12V
-的开关降压器件，用于提供风扇等 12V
-负载的电源轨和进一步的降压需要，并合理使用电感、肖特基二极管、电容来保证稳定优秀的降压输出。总体上按典型
-Buck 拓扑完整落地：用33µH 电感（L2）作为储能元件、用 1N5824
-肖特基二极管提供关断续流通路，并配置了输入/输出端的大电解电容（680µF、220µF）用于降低纹波与改善负载瞬态。</p>
-<p><img
-src="../assets/microcircuit-media/image4.png"
-loading="lazy" style="width:3.28472in;height:2.55139in" /></p>
-<p>图2.1.1 VIN→12V回路</p>
-<p>12V→5V（主5V电源）：目前原理图中 12V→5V 采用 TPS54331 作为系统主 5V
-Buck，并已实现“可稳定闭环”的关键网络：功率级包含外接电感与肖特基二极管，输出端配置了
-µF 级储能电容+0.1µF 高频旁路；在控制环路上，FB 分压电阻用于设定 5V
-目标值，且已加入 COMP/补偿相关的 RC
-网络以保证环路稳定；另外器件自带的逐周期限流、频率折返、热关断等保护能力，成功在原理图层面实现了“带保护的主电源”基本工程属性，可覆盖电机驱动逻辑、红外发射、蜂鸣器/水泵等负载的供电需求。</p>
-<p><img
-src="../assets/microcircuit-media/image5.png"
-loading="lazy" style="width:3.76389in;height:2.42292in" /></p>
-<p>图2.1.2 12V→5V回路</p>
-<p>5V→3.3V（数字低噪声电源）：目前原理图中 5V→3.3V 采用 AMS1117-3.3
-LDO，并配套LDO 稳定工作所需的输入/输出旁路电容（包含 0.1µF 高频去耦与 µF
-级储能电容），同时还加入了 3.3V 指示灯便于上电自检；</p>
-<p><img
-src="../assets/microcircuit-media/image6.png"
-loading="lazy" style="width:4.42708in;height:2.13194in" /></p>
-<p>图2.1.3 5V→3V回路</p>
-<p>MCU 去耦与内部LDO电容：STM32F4 需要在VDD/VDDA
-附近就近去耦（100nF阵列+适当大电容），以抑制数字开关噪声。为此，原理图中专门使用了包括多颗
-100nF 的电源滤波阵列，符合常规硬件开发建议。</p>
-<p><img
-src="../assets/microcircuit-media/image7.png"
-loading="lazy" style="width:2.95208in;height:1.425in" /></p>
-<p>图2.1.4 5V→电源滤波</p>
-<p><strong>（2）主控：晶振、复位/启动、SWD</strong></p>
-<p>主控：以STM32F405RGT6 为核心，外接 8MHz 主晶振与 32.768kHz RTC
-晶振，满足系统时钟与低功耗计时需求。</p>
-<p><img
-src="../assets/microcircuit-media/image8.png"
-loading="lazy" style="width:4.39444in;height:1.91528in" /></p>
-<p>图2.1.5 5V→晶振</p>
-<p>启动/复位：BOOT0/BOOT1 与 RESET
-电路采用按键+小电容去抖，保证上电启动模式可控、复位可靠。</p>
-<p><img
-src="../assets/microcircuit-media/image9.png"
-loading="lazy" style="width:4.16528in;height:2.06806in" /></p>
-<p>图2.1.6 5V→启动/复位</p>
-<p>调试口：SWDIO/SWCLK 独立引出，配合板载指示灯（USER
-LED）与关键状态灯，便于“下载-单步-观测”。</p>
-<p><img
-src="../assets/microcircuit-media/image10.png"
-loading="lazy" style="width:2.01667in;height:1.67014in" /></p>
-<p>图2.1.7 调试口</p>
-<p><strong>（3）运动系统：双路行走电机 H 桥驱动 +
-编码器接口</strong></p>
-<p>电机驱动：两路行走电机使用 DRV8870 驱动（每路一颗），由 MCU 输出
-IN1/IN2 或 PWM 控制方向和速度。DRV8870
-的典型优势是集成H桥并带电流调节与保护机制，适合小型机器人直流电机的正反转与调速控制。</p>
-<p><img
-src="../assets/microcircuit-media/image11.png"
-loading="lazy" style="width:4.76458in;height:2.62222in" /></p>
-<p>图2.1.8 5V→电机驱动</p>
-<p>电流采样/限流：电路里配了低阻采样电阻（mΩ级）到 ISEN/VREF
-相关引脚路径，用于设定电流限制与过流保护阈值，这能显著降低堵转/卡滞时对电源与板子的冲击。</p>
-<p>编码器接口：行走电机编码器 A/B 相通过端子引出并接入
-MCU，便于实现闭环速度控制与里程计。</p>
-<p><strong>（4）清扫执行：滚刷/边刷/水泵/风扇/蜂鸣器的低边MOS驱动</strong></p>
-<p>MOS 驱动拓扑：清扫电机、水泵、蜂鸣器等采用
-N沟道MOS低边开关典型做法：MCU输出PWM/IO控制栅极，MOS负责电流开断，负载另一端接到+5V或+12V。</p>
-<p><img
-src="../assets/microcircuit-media/image12.png"
-loading="lazy" style="width:3.02083in;height:1.96597in" /></p>
-<p>图2.1.9 5V→电机驱动</p>
-<p><strong>（5）传感器与红外阵列：前/侧/下
-多路红外发射与接收</strong></p>
-<p>红外发射：红外LED通过串联限流电阻来设定发射电流，调整红外射线强度。</p>
-<p>红外接收/接口：配合三极管（S8050）实现了红外信号的接收。</p>
-<p><img
-src="../assets/microcircuit-media/image13.png"
-loading="lazy" style="width:4.59792in;height:3.21528in" /></p>
-<p>图2.1.10 红外发射、接收</p>
-<p>光电门： 使用ST150(ZD)配合上拉电阻输出数字电平，用于避障触发。</p>
-<p><img
-src="../assets/microcircuit-media/image14.png"
-loading="lazy" style="width:4.5625in;height:3.28125in" /></p>
-<p>图2.1.11光电门</p>
-<p><strong>（6）通信与扩展：WiFi、蓝牙/串口接口</strong></p>
-<p>从mcu引出了陀螺仪模块接口，以及上位机蓝牙通信（串口）接口，满足“上位机参与规划、下位机负责实时执行”的总体架构需求。</p>
-<h4 class="unnumbered" id="pcb-布局与布线实现">2.1.3 PCB
-布局与布线实现</h4>
-<p>在原理图设计的基础上，本项目进行了合理的pcb功能分区与布局。</p>
-<p><img
-src="../assets/microcircuit-media/image15.png"
-loading="lazy" style="width:4.85972in;height:5.27917in" />、</p>
-<p>图2.1.12 pcb布局</p>
-<p>功能分区：功率区 / 控制区 / 接口区</p>
-<p>功率区：开关电源（VIN→12、12→5）与电机驱动、MOS开关等高电流器件集中在板的相对边缘与接口附近，让大电流尽量“短路径到端子”。</p>
-<p>控制区：STM32
-放在板中心附近，四周围绕晶振、BOOT/RESET、VCAP、电源去耦，形成紧凑的“最小系统岛”。</p>
-<p>接口区：电机端子、传感器排针、通信排针沿板边排布，利于走线与装配，也减少飞线跨越敏感区。</p>
-<p>开关电源布局：最小化高 di/dt 回路与 SW 节点面积。Buck
-的输入环路（输入电容—芯片—二极管/开关管—回到电容）是最“热”的高 di/dt
-回路，所以所以在布局上以短、宽、就地闭合为标准；SW节点属于高 dv/dt
-区域，所以布局上面积尽量小并远离敏感信号线。</p>
-<p>大电流走线：宽线/铺铜 +
-回流路径明确。电机供电、12V/5V主电源等走线加宽并铺铜，同时用多过孔并联降低过孔电阻与电感；地回流基本走整面地铜，关键器件（驱动/电源）的GND脚优先就近落地到地平面。</p>
-<p>数字与模拟/弱信号隔离。传感器输入尽量做到了短，避开 SW
-节点与电机PWM线，同时在接口附近做简单RC滤波/上拉，配合软件去抖与阈值判定，提高了抗干扰能力。MCU
-周边去耦电容靠近 VDD/VDDA 引脚放置，VCAP 电容靠近 VCAP
-引脚放置，确保内部稳压稳定。</p>
-<p>可调试性与可维护性</p>
-<p>SWD、BOOT、RESET、指示灯集中在“调试区域”，避免被电机线/结构件遮挡。</p>
-<p>综上，本PCB采用“分级供电 + 功率/控制分区 +
-关键回路最小化”的工程化设计思路，实现了合理、稳定、高效的pcb布局。</p>
-<h2 class="unnumbered" id="嵌入式架构-1">2.2嵌入式架构</h2>
-<p>嵌入式控制程序采用模块化架构设计，各源文件分别承担不同功能，协同实现机器人的总体控制。主控制器选用STM32系列单片机，主程序文件
-main.c
-负责系统初始化和主循环调度：包括时钟和中断配置、各外设驱动初始化（GPIO、ADC、PWM、UART等）、各功能模块的初始化，以及进入主循环读取传感器数据并根据控制逻辑调用相应模块功能。代码采用多文件分层结构以增强可维护性和扩展性。主要模块如下：</p>
-<p>（1）电机控制模块
-(motor_control.c)：该模块封装了对驱动电机的控制接口，包括底盘两侧行走轮电机和清扫滚刷电机的PWM驱动控制。通过STM32的定时器产生PWM信号，经H桥驱动芯片放大后控制直流电机的正反转和速度，实现机器人移动和清扫动作的精确控制[3]。模块内实现了基本的闭环控制策略，例如利用编码器或陀螺仪反馈进行PID调节，以确保两轮转速一致实现直线行驶，或在转弯时达到目标角度。特别地，在沿墙清扫模式下，motor_control模块会根据侧边红外传感器反馈调整左右轮转速差，以保持与墙壁的固定距离；在原地旋转时则结合陀螺仪角速度信息修正转向角度偏差，提升运动控制的稳定性和精准度。</p>
-<p>（2）传感与避障模块：传感器相关的代码分散在各自模块，如红外传感器处理
-(ir_sensor.c)、陀螺仪处理 (gyro.c)
-等。通过ADC采集红外接收器模拟量，或通过I²C/SPI读取陀螺仪角速度与加速度数据，这些模块提供环境感知的基础数据。避障与沿墙逻辑则由主程序根据各传感器数据综合实现：主循环中不断采集前方红外测距传感器数值判断前方障碍距离，采集侧边红外判断与墙距离，采集下方红外判断地面是否存在台阶空洞，同时读取陀螺仪检测姿态角度变化。</p>
-<p>程序采用多传感器融合与优先级决策机制：跌落检测优先级最高，一旦下方红外传感器触发悬空报警，立即中止当前动作并后退；碰撞避障次之，当前方距离传感器检测到障碍过近且持续一定时间，触发避障流程（减速停机并选择方向转弯绕过障碍）；沿墙控制优先级最低，在无跌落和前方障碍威胁时，若处于沿墙模式则根据侧边红外测距值偏差微调运动方向。这种优先级控制确保了机器人能够在复杂环境下先保证安全（防跌落和避免碰撞），再兼顾清扫效率（沿墙贴边覆盖）。避障控制具体策略包括：当检测到前方有障碍时，先停止前进，然后根据障碍相对于机器人的位置选择原地左转或右转一定角度（例如90度或随机角度）重新寻找前进方向；沿墙控制策略包括当距离墙壁过远时略向墙方向转动，当距离过近时略向远离墙方向转动，始终将侧边距离维持在设定阈值附近。同时，结合陀螺仪航向角信息修正沿墙过程中的偏航，确保机器人长时间沿墙行驶时其机身始终与墙面平行[6]。</p>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>STM32-Based Intelligent Cleaning Robot · Lin Zhiye</title><link href="../assets/styles.css" rel="stylesheet"/><link href="../assets/report.css" rel="stylesheet"/><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><link href="../assets/cleaning-report-translation.css" rel="stylesheet"/><link href="../assets/project-nav.css" rel="stylesheet"/><link href="../assets/full-report.css" rel="stylesheet"/></head><body><header class="topbar"><a class="brand" href="../index.html">Lin Zhiye</a><nav class="nav"><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a></nav><div class="languages"><a href="../index.html">Home</a></div><nav aria-label="Language" class="report-language"><a class="active" href="cleaning-robot-en.html">EN</a><a href="cleaning-robot-ja.html">日本語</a><a href="cleaning-robot.html">中文</a></nav></header><main class="project-page"><p class="eyebrow">SELECTED PROJECT · 2026</p><h1>STM32-Based Intelligent Cleaning Robot</h1><p class="lead">An embedded robotic system integrating environmental sensing, control decisions, motion execution, and state feedback.</p><h2>Project Overview</h2><p>Using an STM32F405RGT6 as the lower-level controller, the system integrates infrared sensors, a gyroscope, and encoders for obstacle avoidance, wall following, cliff protection, differential drive, and PC cooperation.</p><h2>My Responsibilities</h2><ul><li>STM32 low-level drivers and embedded control software</li><li>Sensor-data processing, infrared obstacle avoidance, and wall-following control</li><li>PID motion control, software integration, and debugging</li><li>Coordination with the PC for path and motion-command parsing, state feedback, and safety control</li></ul><h2>Technical Keywords</h2><p class="tags">STM32 · Multi-sensor Perception · PID · PWM · Encoders · Gyroscope · Differential Drive · Safety Behavior Priority</p>
+<section aria-labelledby="project-resources-title" class="project-resources"><div class="project-resource-heading"><div><p class="resource-kicker">PROJECT RESOURCES</p><h2 id="project-resources-title">Code and Demonstration</h2></div><a class="repo-button" href="https://github.com/ranhly96-lang/stm32-smart-sweeping-robot" rel="noreferrer" target="_blank">View GitHub Source ↗</a></div><p class="resource-intro">PCB design, embedded control, PC-side path planning, and a full-system demonstration from the microcircuit course project.</p><div class="video-grid single-video"><figure class="project-video"><video controls="" preload="metadata" src="../assets/project-media/cleaning-robot-demo-full.mp4"></video><figcaption>Demonstration video: complete cleaning-robot course project process (about 101 seconds)</figcaption></figure></div></section>
+<section aria-labelledby="micro-report-title" class="embedded-report"><p class="resource-kicker">REPORT CONTENT</p><h2 id="micro-report-title">Microcircuit design · Full course report</h2><p class="embedded-report-intro">English translation of the report body. Original figures and equations follow the source order.</p><p><a class="report-docx-link" download="" href="../assets/reports/microcircuit-report.docx">Download the original Chinese report (DOCX)</a></p><div class="embedded-report-content cleaning-translated-report full-text"><h1 class="unnumbered" id="part-6">1. Project Overview</h1>
+<p>The design goal of this project is to develop an intelligent robot vacuum based on an STM32 microcontroller to achieve functions such as autonomous environment sensing and cleaning, obstacle avoidance, and remote control of automatic path planning. This design aims to build an embedded control system that integrates perception, decision-making, and execution to reflect the integrity and engineering thinking of microelectronic system design. The robot uses STM32 microcontroller as the core controller, supplemented by a computer as the host PC for advanced computing, integrating multiple sensors, execution motors and communication modules to form a closed-loop control architecture. In the core architecture of the system, STM32 is responsible for sensor data collection, real-time control decision-making and motor drive execution, thereby achieving efficient collaborative work between the computing unit and peripheral circuits. The sensor perception layer integrates infrared ranging sensors, gyroscopes, etc. to realize real-time detection of obstacles and height differences in the environment; the signal conditioning circuit accurately converts analog signals into digital quantities for MCU processing, ensuring the reliability of sensory information. When the microcontroller resources are limited, the decision-making layer transfers more complex path planning and advanced obstacle avoidance logic to the host PC (computer) for implementation. For example, the A* algorithm is used for path planning to achieve a balance between real-time performance, stability and memory overhead. The execution layer controls the DC motor on the robot through the H-bridge drive circuit, including the walking wheel motor and the roller brush and side brush motor for cleaning, to accurately realize actions such as start, stop, and steering, and to achieve closed-loop execution from control instructions to physical cleaning behavior, completing the mechatronics design.</p>
+<p><img alt="Figure 1.1 Haier robot vacuum" loading="lazy" src="../assets/microcircuit-media/image3.png" style="width:2.20625in;height:2.35417in"/></p>
+<p class="caption">Figure 1.1 Haier robot vacuum</p>
+<p>In terms of functions, the smart robot vacuum has the following main functions. For detailed demonstrations, see https://www.bilibili.com/video/BV1rekTBhE1a/:</p>
+<p>(1) Autonomous obstacle avoidance cleaning: Use front-mounted infrared sensors to detect obstacles ahead in real time. Once approaching an obstacle, it will immediately slow down and steer around to avoid collisions and ensure a smooth cleaning route.</p>
+<p><strong>(2) Wall-following cleaning:</strong> The distance between the robot and the wall is measured by the side infrared sensor, and combined with gyroscope attitude data, the two-wheel differential is controlled to make the robot move parallel to the edge of the wall to achieve wall-following cleaning without hitting the wall or deviating.</p>
+<p><strong>(3) Cliff detection:</strong> An infrared cliff sensor is installed at the bottom, which continuously emits infrared light toward the ground and detects reflected signals. When it detects that there are steps or holes ahead, resulting in no infrared reflection, the robot will immediately stop moving forward and retreat or turn to prevent damage from falling.</p>
+<p><strong>(4) Remote control and monitoring:</strong> Integrate low-power Bluetooth module to achieve wireless communication with the host PC. Users can send start/stop and direction control instructions through the host PC interface, remotely control the robot's motion status and cleaning mode, and receive real-time status feedback from the robot (such as battery power, working mode, fault information) to improve human-computer interaction functions.</p>
+<p><strong>(5) Cleaning execution mechanism:</strong> The drive system drives the robot to clean the floor. The differential control of the two drive wheels enables the robot to travel straight and turn on the spot. The roller brush and side brush motors installed at the bottom are responsible for gathering and inhaling dust and garbage to achieve basic floor cleaning functions. Precise straight-line driving and turning control are achieved through gyro feedback, ensuring uniform coverage of the cleaning trajectory and the lowest repetition rate.</p>
+<h1 class="unnumbered" id="part-7">2. Design details</h1>
+<p>This section details the design and implementation of the intelligent robot vacuum, including the design ideas and collaborative working methods of each module of the hardware circuit and embedded software architecture.</p>
+<h2 class="unnumbered" id="part-8">2.1 PCB design</h2>
+<p>The PCB of this project takes STM32 as the core, taking into account multi-channel sensor acquisition, dual-wheel and cleaning mechanism drive, buzzer/water pump/fan and other actuator control, and provides Bluetooth/gyro/host PC communication and debugging interfaces, thereby reducing external modules and flying wires, and improving reliability and engineering.</p>
+<h4 class="unnumbered" id="part-9">2.1.1 Overall functions and PCB level requirements</h4>
+<p>First of all, before designing, this project starts from the hardware constraints and summarizes the key requirements of this PCB into three categories:</p>
+<p>Power supply classification and anti-interference: The system has both "motor high current switching noise" and "MCU/sensor weak signal", so the power supply must be layered (VBAT/VIN → 12V → 5V → 3.3V), and through decoupling/filtering/return path control, try to limit the high di/dt loop to the local area of ​​the power supply and drive to avoid noise from being poured into the digital and analog grounds.</p>
+<p><strong>Safety margin of power drive:</strong> Chassis travel motors and roller brush/side brush motors are loads with frequent starts and stops and a high risk of stalling. The selected H-bridge drive needs to have over-current/current-limiting capabilities, and the current-limiting threshold is set through a current sampling resistor to improve system robustness.</p>
+<p>Interface standardization and debuggability: The whole machine needs to lead to motor terminals, encoder interface, infrared array interface, communication interface (gyro/Bluetooth/host PC serial port), as well as SWD debugging port and BOOT/RESET circuit to ensure that "it can be programmed, can locate problems, and can be expanded."</p>
+<h4 class="unnumbered" id="part-10">2.1.2 Specific circuit design scheme of each module</h4>
+<p>Based on the key PCB design requirements and combined with the functional needs of each module, this project implemented the design of the following PCB modules:</p>
+<p><strong>(1) Power supply system:</strong> VIN→12V→5V→3.3V graded power supply + decoupling filtering</p>
+<p><strong>VIN → 12V (step-down):</strong> This project uses the LM2596 series switching step-down solution as a switching step-down device from VIN to 12V to provide the power rail for 12V loads such as fans and further step-down needs. Inductors, Schottky diodes, and capacitors are rationally used to ensure stable and excellent step-down output. Generally speaking, it is completely implemented according to the typical Buck topology: a 33µH inductor (L2) is used as the energy storage component, a 1N5824 Schottky diode is used to provide a turn-off freewheeling path, and large electrolytic capacitors (680µF, 220µF) at the input/output are configured to reduce ripple and improve load transients.</p>
+<p><img alt="Figure 2.1.1 VIN→12V circuit" loading="lazy" src="../assets/microcircuit-media/image4.png" style="width:3.28472in;height:2.55139in"/></p>
+<p class="caption">Figure 2.1.1 VIN→12V circuit</p>
+<p><strong>12V→5V (main 5V power supply):</strong> In the current schematic diagram, 12V→5V uses TPS54331 as the main 5V Buck of the system, and has realized the key network of "stable closed loop": the power stage includes an external inductor and a Schottky diode, and the output is configured with a µF-level energy storage capacitor + 0.1µF high-frequency bypass; on the control loop, the FB divider resistor is used to set the 5V target value, and has been added COMP/compensation related RC network to ensure loop stability; in addition, the device comes with cycle-by-cycle current limiting, frequency foldback, thermal shutdown and other protection capabilities, successfully realizing the basic engineering attributes of "protected main power supply" at the schematic level, which can cover the power supply needs of loads such as motor drive logic, infrared transmitter, buzzer/water pump.</p>
+<p><img alt="Figure 2.1.2 12V→5V circuit" loading="lazy" src="../assets/microcircuit-media/image5.png" style="width:3.76389in;height:2.42292in"/></p>
+<p class="caption">Figure 2.1.2 12V→5V circuit</p>
+<p><strong>5V→3.3V (digital low-noise power supply):</strong> In the current schematic diagram, 5V→3.3V uses AMS1117-3.3 LDO, and is equipped with the input/output bypass capacitors required for the stable operation of the LDO (including 0.1µF high-frequency decoupling and µF-level energy storage capacitors). A 3.3V indicator light is also added to facilitate power-on self-test;</p>
+<p><img alt="Figure 2.1.3 5V→3V circuit" loading="lazy" src="../assets/microcircuit-media/image6.png" style="width:4.42708in;height:2.13194in"/></p>
+<p class="caption">Figure 2.1.3 5V→3V circuit</p>
+<p>MCU decoupling and internal LDO capacitor: STM32F4 needs to be decoupled nearby VDD/VDDA (100nF array + appropriate large capacitor) to suppress digital switching noise. To this end, a power supply filter array including multiple 100nF cells is specifically used in the schematic diagram, which is in line with conventional hardware development recommendations.</p>
+<p><img alt="Figure 2.1.4 5V→Power supply filtering" loading="lazy" src="../assets/microcircuit-media/image7.png" style="width:2.95208in;height:1.425in"/></p>
+<p class="caption">Figure 2.1.4 5V→Power supply filtering</p>
+<p><strong>(2) Main control:</strong> crystal oscillator, reset/start, SWD</p>
+<p><strong>Main control:</strong> With STM32F405RGT6 as the core, external 8MHz main crystal oscillator and 32.768kHz RTC crystal oscillator meet the system clock and low-power timing requirements.</p>
+<p><img alt="Figure 2.1.5 5V → crystal oscillator" loading="lazy" src="../assets/microcircuit-media/image8.png" style="width:4.39444in;height:1.91528in"/></p>
+<p class="caption">Figure 2.1.5 5V → crystal oscillator</p>
+<p><strong>Start/reset:</strong> BOOT0/BOOT1 and RESET circuits use buttons + small capacitors to debounce to ensure that the power-on startup mode is controllable and reset is reliable.</p>
+<p><img alt="Figure 2.1.6 5V→Start/Reset" loading="lazy" src="../assets/microcircuit-media/image9.png" style="width:4.16528in;height:2.06806in"/></p>
+<p class="caption">Figure 2.1.6 5V→Start/Reset</p>
+<p><strong>Debug port:</strong> SWDIO/SWCLK are independently derived, and combined with the onboard indicator light (USER LED) and key status light, facilitate "download-single-step-observation".</p>
+<p><img alt="Figure 2.1.7 Debug port" loading="lazy" src="../assets/microcircuit-media/image10.png" style="width:2.01667in;height:1.67014in"/></p>
+<p class="caption">Figure 2.1.7 Debug port</p>
+<p><strong>(3) Motion system:</strong> dual-channel traveling motor H-bridge drive + encoder interface</p>
+<p><strong>Motor drive:</strong> Two walking motors are driven by DRV8870 (one for each channel), and the direction and speed are controlled by MCU output IN1/IN2 or PWM. The typical advantage of DRV8870 is the integrated H-bridge with current regulation and protection mechanism, which is suitable for forward and reverse rotation and speed control of small robot DC motors.</p>
+<p><img alt="Figure 2.1.8 5V→motor drive" loading="lazy" src="../assets/microcircuit-media/image11.png" style="width:4.76458in;height:2.62222in"/></p>
+<p class="caption">Figure 2.1.8 5V→motor drive</p>
+<p><strong>Current sampling/current limiting:</strong> The circuit is equipped with a low-resistance sampling resistor (mΩ level) to the ISEN/VREF related pin path to set the current limit and over-current protection threshold. This can significantly reduce the impact on the power supply and board when stalling/stuck.</p>
+<p><strong>Encoder interface:</strong> The A/B phase of the walking motor encoder is led out through the terminal and connected to the MCU to facilitate closed-loop speed control and odometer.</p>
+<p><strong>(4) Cleaning execution:</strong> low-side MOS driver of roller brush/side brush/water pump/fan/buzzer</p>
+<p><strong>MOS drive topology:</strong> Cleaning motors, water pumps, buzzers, etc. use N-channel MOS low-side switches. Typical approach: MCU outputs PWM/IO control gate, MOS is responsible for current interruption, and the other end of the load is connected to +5V or +12V.</p>
+<p><img alt="Figure 2.1.9 5V→motor drive" loading="lazy" src="../assets/microcircuit-media/image12.png" style="width:3.02083in;height:1.96597in"/></p>
+<p class="caption">Figure 2.1.9 5V→motor drive</p>
+<p><strong>(5) Sensors and infrared arrays:</strong> front/side/bottom multi-channel infrared transmitting and receiving</p>
+<p><strong>Infrared emission:</strong> Infrared LED sets the emission current and adjusts the intensity of infrared rays by connecting a current-limiting resistor in series.</p>
+<p><strong>Infrared reception/interface:</strong> Cooperate with the triode (S8050) to realize the reception of infrared signals.</p>
+<p><img alt="Figure 2.1.10 Infrared transmission and reception" loading="lazy" src="../assets/microcircuit-media/image13.png" style="width:4.59792in;height:3.21528in"/></p>
+<p class="caption">Figure 2.1.10 Infrared transmission and reception</p>
+<p><strong>Photogate:</strong> Use ST150(ZD) with pull-up resistor to output digital level for obstacle avoidance triggering.</p>
+<p><img alt="Figure 2.1.11 Photoelectric gate" loading="lazy" src="../assets/microcircuit-media/image14.png" style="width:4.5625in;height:3.28125in"/></p>
+<p class="caption">Figure 2.1.11 Photoelectric gate</p>
+<p><strong>(6) Communication and expansion:</strong> WiFi, Bluetooth/serial interface</p>
+<p>The gyroscope module interface and the host PC Bluetooth communication (serial port) interface are introduced from the MCU to meet the overall architectural requirements of "the host PC participates in planning and the embedded controller is responsible for real-time execution".</p>
+<h4 class="unnumbered" id="part-11">2.1.3 PCB layout and routing implementation</h4>
+<p>Based on the schematic design, this project carried out reasonable pcb functional partitioning and layout.</p>
+<p><img alt="Figure 2.1.12 PCB layout" loading="lazy" src="../assets/microcircuit-media/image15.png" style="width:4.85972in;height:5.27917in"/>、</p>
+<p class="caption">Figure 2.1.12 PCB layout</p>
+<p><strong>Functional partition:</strong> power area/control area/interface area</p>
+<p><strong>Power area:</strong> Switching power supplies (VIN→12, 12→5), motor drives, MOS switches and other high-current devices are concentrated on the opposite edges of the board and near the interface, so that the large current can "short the path to the terminal".</p>
+<p><strong>Control area:</strong> STM32 is placed near the center of the board, surrounded by crystal oscillator, BOOT/RESET, VCAP, and power supply decoupling, forming a compact "minimum system island".</p>
+<p><strong>Interface area:</strong> Motor terminals, sensor pin headers, and communication pin headers are arranged along the edge of the board, which facilitates wiring and assembly and reduces flying wires crossing sensitive areas.</p>
+<p><strong>Switching power supply layout:</strong> Minimize high di/dt loop and SW node area. Buck's input loop (input capacitor - chip - diode/switch tube - return capacitor) is the "hottest" high di/dt loop, so the layout is short, wide, and closed in place as the standard; the SW node belongs to the high dv/dt area, so the layout area should be as small as possible and away from sensitive signal lines.</p>
+<p><strong>High current trace:</strong> wide trace/copper + clear return path. Widen the motor power supply, 12V/5V main power supply and other traces and lay copper, and use multiple vias in parallel to reduce the via resistance and inductance; the ground return flow basically runs through the entire surface of ground copper, and the GND pin of the key device (driver/power supply) is prioritized to be grounded to the ground plane nearby.</p>
+<p>Digital and analog/weak signal isolation. The sensor input is kept as short as possible to avoid the SW node and motor PWM line. At the same time, simple RC filtering/pull-up is performed near the interface, and the software debounce and threshold determination are used to improve the anti-interference ability. The decoupling capacitors around the MCU are placed close to the VDD/VDDA pins, and the VCAP capacitors are placed close to the VCAP pins to ensure stable internal voltage stabilization.</p>
+<p>Debuggability and maintainability</p>
+<p>SWD, BOOT, RESET, and indicator lights are concentrated in the "debugging area" to avoid being blocked by motor wires/structural parts.</p>
+<p>In summary, this PCB adopts the engineering design idea of ​​"graded power supply + power/control partitioning + minimization of key loops" to achieve a reasonable, stable and efficient PCB layout.</p>
+<h2 class="unnumbered" id="part-12">2.2 Embedded architecture</h2>
+<p>The embedded control program adopts a modular architecture design, and each source file assumes different functions to collaboratively realize the overall control of the robot. The main controller is an STM32 series microcontroller. The main program file main.c is responsible for system initialization and main loop scheduling: including clock and interrupt configuration, initialization of each peripheral driver (GPIO, ADC, PWM, UART, etc.), initialization of each functional module, and entering the main loop to read sensor data and call the corresponding module functions according to the control logic. The code adopts a multi-file hierarchical structure to enhance maintainability and scalability. The main modules are as follows:</p>
+<p>(1) Motor control module (motor_control.c): This module encapsulates the control interface for the drive motor, including PWM drive control of the walking wheel motors on both sides of the chassis and the cleaning roller brush motor. The PWM signal is generated by the STM32 timer and amplified by the H-bridge driver chip to control the forward and reverse rotation and speed of the DC motor to achieve precise control of the robot's movement and cleaning actions [3]. Basic closed-loop control strategies are implemented in the module, such as using encoder or gyroscope feedback for PID adjustment to ensure that the two wheel speeds are consistent to achieve straight driving, or to reach the target angle when turning. In particular, in the wall-following cleaning mode, the motor_control module will adjust the left and right wheel speed difference based on the side infrared sensor feedback to maintain a fixed distance from the wall; when rotating in place, it will correct the steering angle deviation based on the gyroscope angular velocity information to improve the stability and accuracy of motion control.</p>
+<p>(2) Sensing and obstacle avoidance module: Sensor-related codes are scattered in respective modules, such as infrared sensor processing (ir_sensor.c), gyroscope processing (gyro.c), etc. Collecting infrared receiver analog quantities through ADC, or reading gyroscope angular velocity and acceleration data through I²C/SPI, these modules provide basic data for environmental perception. The logic of obstacle avoidance and wall following is comprehensively implemented by the main program based on the data of each sensor: in the main loop, the value of the front infrared ranging sensor is continuously collected to determine the distance to the obstacle in front, the side infrared is collected to determine the distance to the wall, the lower infrared is collected to determine whether there is a step cavity on the ground, and the gyroscope is read at the same time to detect changes in attitude angle.</p>
+<p>The program adopts a multi-sensor fusion and priority decision-making mechanism: drop detection has the highest priority. Once the lower infrared sensor triggers a suspended alarm, the current action will be stopped immediately and the vehicle will retreat; collision and obstacle avoidance will be secondary. When the distance sensor ahead detects that the obstacle is too close and continues for a certain period of time, the obstacle avoidance process will be triggered (slow down to stop and choose a direction to turn around the obstacle); wall following control has the lowest priority. When there is no threat of fall or front obstacle, if in the wall following mode, the movement direction will be fine-tuned based on the side infrared ranging value deviation. This priority control ensures that the robot can first ensure safety (cliff detection and collision avoidance) in complex environments, and then take into account cleaning efficiency (wall following edge coverage). The specific strategy of obstacle avoidance control includes: when an obstacle is detected in front, stop moving forward first, and then choose to turn left or right on the spot at a certain angle (such as 90 degrees or a random angle) according to the position of the obstacle relative to the robot to find the direction of travel again; the wall following control strategy includes turning slightly toward the wall when it is too far away from the wall, and turning slightly away from the wall when the distance is too close, always maintaining the side distance near the set threshold. At the same time, the gyroscope heading angle information is combined to correct the yaw during wall following, ensuring that the robot's body is always parallel to the wall when wall following for a long time [6].</p>
 <ol start="3" type="1">
-<li><p>蓝牙通信模块
-(bluetooth.c)：该模块负责机器人与上位机（PC）的无线通信对接。硬件上使用低功耗蓝牙模块，通过USART接口与STM32连接。软件上实现了通信协议用于接收和发送指令数据。例如，上位机可以发送遥控命令（启动、停止、方向控制）或路径点信息，蓝牙模块接收后触发相应的控制流程；STM32也会通过蓝牙定时上报机器人状态（电池电量、当前模式、位置或故障）供上位机显示[7]。通信协议设计了校验和应答机制以确保数据传输可靠无误[10]。当上位机下发路径规划指令时（例如规划出一系列导航路径点），bluetooth.c
-模块接收解析后，将路径点队列传递给主程序的运动控制逻辑，主程序据此调用motor_control逐段行驶；在此过程中通过蓝牙反馈执行进度或异常情况。整个嵌入式架构各模块通过全局变量或消息队列等方式共享必要状态信息，例如当前传感器状态标志位、目标运动状态等，实现软硬件各部分的紧密协同。</p></li>
+<li><p>Bluetooth communication module (bluetooth.c): This module is responsible for the wireless communication docking between the robot and the host PC (PC). The hardware uses a low-power Bluetooth module and is connected to STM32 through the USART interface. The communication protocol is implemented in software for receiving and sending instruction data. For example, the host PC can send remote control commands (start, stop, direction control) or waypoint information, and the Bluetooth module triggers the corresponding control process after receiving it; STM32 will also regularly report the robot status (battery power, current mode, location or fault) through Bluetooth for the host PC to display [7]. The communication protocol is designed with a checksum response mechanism to ensure reliable data transmission [10]. When the host PC issues a path planning instruction (for example, planning a series of navigation path points), the bluetooth.c module receives the analysis and passes the path point queue to the motion control logic of the main program. The main program calls motor_control accordingly to drive step by step; during this process, the execution progress or abnormal conditions are fed back through Bluetooth. Each module of the entire embedded architecture shares necessary status information, such as current sensor status flags, target motion status, etc., through global variables or message queues to achieve close collaboration between software and hardware parts.</p></li>
 </ol>
-<h2 class="unnumbered" id="上位机功能">2.3 上位机功能</h2>
-<h4 class="unnumbered" id="算法实现">2.3.1 算法实现</h4>
-<p>上位机软件的核心在于其基于 Python 与 PyQt5
-开发的路径规划与运动控制算法。为了实现高效的全屋覆盖，系统采用了改进的弓字形覆盖规划算法。在规划初期，上位机首先通过
-Shapely
-几何库对主区域多边形进行合法化处理，并执行障碍物膨胀逻辑。考虑到机器人具备半径
-<img
-src="../assets/microcircuit-media/image16.png"
-loading="lazy" style="width:0.15625in;height:0.25in" alt="latexmath" />
-的物理体积，系统将所有障碍物轮廓向外膨胀距离 <img
-src="../assets/microcircuit-media/image18.png"
-loading="lazy" style="width:0.16667in;height:0.25in" alt="latexmath" />，其中 <img
-src="../assets/microcircuit-media/image20.png"
-loading="lazy" style="width:1.65625in;height:0.30208in"
-alt="latexmath" />，同时将主区域边界向内收缩相同距离，从而计算出绝对安全的自由空间。</p>
-<p>在自由空间内，算法自动计算 0 至
-180°的候选扫描角度，选取旋转后包围盒高度最小的方向作为最佳扫描角度，以减少转向次数并提升效率。随后，系统采用扫描线切片算法，按照固定的步长（通常为机器人直径）生成平行线段池，并根据
-Y 轴坐标将其聚类为不同的子区域。针对子区域间的过渡，系统集成了多尺度 A*
-搜索算法，在遇到 U
-型陷阱或复杂障碍导致直线不可达时，能够自动规避障碍物并寻找代价最低的连通路径。最终，通过共线优化与平滑处理，算法输出一系列高精度的
-waypoint 序列，并旋转回原始坐标系供控制器执行。</p>
-<h4 class="unnumbered" id="算法测试">2.3.2 算法测试</h4>
-<p>为验证路径规划算法的稳健性，在上位机仿真环境中构建了多种复杂的地形场景进行压力测试。在
-U
-字型地形测试中，算法成功识别出被细窄墙面分割的对称子区域，解决了早期调试中出现的“穿墙直连”与“无序跳跃”问题。针对模拟真实的室内多房间平面图，上位机展示了强大的全局调度能力，能够合理分配各个房间的清扫顺序，并实现
-100% 的障碍物绕开率与全屋覆盖率。</p>
-<p><img
-src="../assets/microcircuit-media/image22.png"
-loading="lazy" style="width:3.73108in;height:3.03954in" /></p>
-<p>图2.3.1 U字型</p>
-<p><img
-src="../assets/microcircuit-media/image23.png"
-loading="lazy" style="width:3.73909in;height:3.03952in" /></p>
-<p>图2.3.2 模拟真实室内平面</p>
-<p><img
-src="../assets/microcircuit-media/image24.png"
-loading="lazy" style="width:3.20833in;height:2.91667in" /></p>
-<p>图2.3.3 综合测试参考</p>
-<p><img
-src="../assets/microcircuit-media/image25.png"
-loading="lazy" style="width:3.47847in;height:2.75208in"
-alt="post_object_image_3675474207" /></p>
-<p>图2.3.4 综合测试结果</p>
-<p>在调试过程中，针对典型的失败案例进行了深度分析。例如，针对“行优先”连接导致的死板路径（图2.3.5）——即机器人在障碍物两侧频繁斜向穿越的现象，通过引入基于距离反馈的贪婪连接策略与
-A*
-避障逻辑进行了有效修正。此外，为了解决短线段导致的机器人频繁启停抖动问题，系统增加了“毛刺”过滤机制，丢弃长度小于
-<img
-src="../assets/microcircuit-media/image26.png"
-loading="lazy" style="width:0.375in;height:0.29167in" alt="latexmath" />
-的微小线段，显著提升了物理执行过程中的平顺性。</p>
-<p><img
-src="../assets/microcircuit-media/image28.png"
-loading="lazy" style="width:2.5987in;height:1.6126in"
-alt="post_object_image_224736110" /></p>
-<p>图2.3.5 失败案例1</p>
-<h4 class="unnumbered" id="通讯">2.3.3 通讯</h4>
-<p>上位机与下位机 STM32
-控制器之间通过低功耗蓝牙（BLE）或串口模块进行双向数据交互。通讯链路采用了定制化的
-Wheeltec 协议帧格式，每帧数据由 7 个字节组成，包含 0xA5 与 0x5A
-的双字节帧头、16 位有符号线速度、16 位有符号角速度以及 8
-位校验和。线速度单位设定为 cm/s，角速度分辨率精确至
-0.1°/s，通过比例因子缩放后进行大端序传输 。</p>
-<p>在实际运行中，上位机作为控制中心，周期性地向下位机发送运动指令，确保控制系统的实时响应。为了防止指令丢失或误执行，协议设计中集成了和校验机制，下位机仅在校验通过后才更新
-PWM
-驱动信号。同时，系统支持双向状态回传，机器人实时的位姿坐标、里程、电量及故障信息能够动态反馈至上位机界面，为闭环控制与状态监控奠定了可靠的物理基础。</p>
-<h4 class="unnumbered" id="界面">2.3.4 界面</h4>
-<p>系统界面基于 PyQt5
-框架构建，遵循模块化与工程化的设计思维，集成了可视化地图、状态监控面板与控制台（见图2.3.6）。界面的核心区域为基于
-QGraphicsView
-的地图控件，能够以厘米级精度实时渲染房间边界、障碍物位置、规划路径以及机器人的运动轨迹。机器人图标根据下位机回传的陀螺仪数据进行动态旋转，直观展示当前姿态。</p>
-<p>左侧的状态面板实时显示机器人的 X/Y
-坐标、朝向角、线/角速度、剩余电量及运行里程。控制面板则提供了多种交互模式，用户可以通过
-WASD 键盘进行手动遥控，也可以通过 UI
-输入框实时更新运动参数。此外，界面还包含日志输出窗口，用于显示串口连接状态及算法运行过程中的调试信息，极大地方便了开发过程中的故障排查。</p>
-<h4 class="unnumbered" id="创新功能">2.3.5 创新功能</h4>
-<p><strong>个性化选区清扫</strong></p>
-<p>用户可以通过“粗略模式”（图2.3.6）手动一笔划定清扫范围，或通过“精准模式”（图2.3.7）利用键盘控制机器人示教运行，准确复现边缘路径，系统随后会自动将用户定义的区域作为有效清扫域进行局部规划。</p>
-<p><img
-src="../assets/microcircuit-media/image29.png"
-loading="lazy" style="width:3.96736in;height:3.22222in" /></p>
-<p>图2.3.6 粗略模式</p>
-<p><img
-src="../assets/microcircuit-media/image30.png"
-loading="lazy" style="width:3.91565in;height:3.4104in"
-alt="post_object_image_3631792486" /></p>
-<p>图2.3.6 精准模式</p>
-<p><strong>运行记录管理和运行历史分析</strong></p>
-<p>上位机能够自动将每次作业的轨迹点序列序列化为 JSON
-文件存储于本地。历史对话框支持轨迹预览、里程统计以及基于数据的经济效益分析，例如系统能计算出机器人为用户节省的清洁成本（按时薪折算）及剩余预期寿命，提升了产品的实用价值。</p>
-<p><img
-src="../assets/microcircuit-media/image31.png"
-loading="lazy" style="width:5.71944in;height:3.27083in"
-alt="post_object_image_356416254" /></p>
-<p>图2.3.6 运行记录管理和运行历史分析</p>
-<p><strong>选点召唤</strong></p>
-<p>在已有地图的环境下，用户只需在上位机界面选中目标点，黄色十字准星即会锁定该位置。机器人会基于已感知的障碍物分布，利用
-A*
-算法实时规划出一条从当前位置到目标点的最优路径并自动行驶前往，实现了真正的人机智能协同交互。</p>
-<p><img
-src="../assets/microcircuit-media/image32.png"
-loading="lazy" style="width:4.38542in;height:3.9375in"
-alt="post_object_image_2881648924" /></p>
-<p>图2.3.6 选点召唤</p>
-<h1 id="开发过程"><strong>开发过程</strong></h1>
-<p>项目于 2025 年 10 月正式启动，并于 2026 年 1 月 6
-日完成结项。整个开发过程从第 9 周持续到第 17
-周，期间按照预定计划分阶段完成了硬件调试、驱动开发、传感器集成、算法实现、通信联调、系统测试和最终集成验收等工作。以下按周次顺序概述项目的开发过程及关键任务：</p>
-<p>第 9 周：
-本周主要围绕硬件基础功能的搭建与验证展开。我们首先焊接了定制 PCB
-板上的所有元器件，并重点验证了电源管理电路的功能，以确保电路板能够稳定输出所需电压，满足各模块供电需求。在完成硬件组装后，团队编写并烧录了
-MCU 最小系统的测试固件（点亮 LED
-等简单程序），借此确认主控微控制器上电复位、时钟等最小系统模块工作正常。同时，还对调试接口（如
-JTAG/SWD 或
-UART）的连接与功能进行了检查，确保后续能够通过调试接口下载代码和监控程序运行状态。通过第9周的工作，硬件平台初步搭建完成，为之后的软件开发和系统调试奠定了基础。</p>
-<p>第 10 周：
-本周进入运动驱动部分的开发。团队调试了驱动轮电机的控制，通过 PWM
-信号实现对行走轮电机转速的调节，并验证了正反转方向控制的可靠性，确保机器人能够前进和后退自如。同时，编写了边刷和主刷电机的驱动代码，将对清扫滚刷和边刷电机的控制封装成底层驱动库函数，便于后续调用。在整合各电机驱动后，项目组实现了底盘的基础移动指令，包括前进、后退以及原地转向等动作，并进行了初步测试。经过第10周的开发，机器人具备了基本的运动能力，能够按照指令完成简单的移动，为后续加入导航与清扫逻辑提供了保障。</p>
-<p>第 11 周：
-本周重点开发环境传感器模块并获取有效数据。我们编写并调试了所有关键环境传感器的驱动程序，包括碰撞传感器（检测前方障碍碰撞）、跌落传感器（红外悬崖传感器，用于检测台阶或空洞）以及朝向地面的红外传感器（用于检测地面材质和距离）。为了提高传感数据的可靠性，建立了数据采集的滤波机制，对传感器的原始读数进行了去抖动和噪声滤除处理，确保获取平稳准确的环境信息。此外，将各传感器数据实时接入主控系统，并进行必要的阈值和偏差校准，使主控能够准确识别碰撞、悬空等状态。通过第11周的工作，机器人具备了基本的环境感知能力，传感器数据能够稳定地供给主控，为实现避障和清扫策略提供了依据。</p>
-<p>第 12 周：
-本周开始整合核心功能并实现基础清扫逻辑。我们首先开发了基础清扫模式：让机器人以随机行走的方式在区域内移动，并利用前述碰撞传感器和红外传感器触发基本的避障逻辑。一旦检测到前方有障碍物或边缘悬空，机器人便能及时停止、转向，从而避开障碍继续前进。在此基础上实现了沿墙清扫功能——通过侧边传感器检测墙壁位置，控制机器人贴沿墙壁行驶，以清扫房间边缘区域。这一功能确保了房间边角不被遗漏。与此同时，软件架构方面也有所完善：建立了清晰的功能模块划分，并引入版本管理，对代码按功能（运动控制、传感器处理、决策逻辑等）进行模块化组织。这种模块化设计提高了软件的可维护性和扩展性，为后续增加高级功能打下良好基础。</p>
-<p>第 13 周：
-本周着重实现高级算法，以提高清扫效率和覆盖率。团队在机器人已有随机和沿墙清扫基础上，引入了更高效的覆盖路径规划策略，弓字形清扫即让机器人按照弓字形路径往返行进，类似人字拖式地在房间内来回走直线覆盖区域。通过实现这些规划算法，机器人能够更系统地覆盖清扫区域，减少遗漏，提高清洁覆盖率。除了路径规划，我们还进一步优化了避障逻辑，使机器人在执行规划路线时能够更智能地绕开障碍，减少无效的重复清扫路线，并避免陷入狭小死角无法脱困的情况。</p>
-<p>第 14 周：
-本周进入人机交互与远程控制功能的开发和调试阶段。我们调试了无线通信模块，设计并实现了主控与上位机之间的通信协议。通过该蓝牙模块，机器人能够与一台上位机电脑或手机
-App
-建立数据连接，实现指令和状态信息的双向传输。在软件方面，团队开发了上位机遥控接口或移动
-App，使用户可以通过图形界面远程控制扫地机器人（启动、暂停、定点清扫等），并实时查看机器人的状态信息。同时，我们调试了机器人本体上的各类人机交互提示装置，包括指示灯、蜂鸣器以及语音提示模块，确保机器人在工作时能够以灯光、声音等方式直观反馈状态。</p>
-<p>第 15 周：
-本周重点进行系统稳定性测试与性能优化。我们对机器人进行了全功能的长时间运行测试，即让设备连续运行至少
-3–5
-个小时，以检验整机在长时间工作下的稳定性和电池续航能力。通过此项测试，项目组评估了电池寿命是否满足设计要求，并观察了长时间运转过程中系统硬件（如电机、板载芯片）的温升情况，确保不存在过热隐患。此外，团队进行了详细的功耗测试，分别测量机器人在待机、运动、清扫等不同工作模式下的电流、电压变化，并据此对电机驱动和控制算法进行了优化调整，尽量降低系统空闲时的待机功耗以及活动清扫时的平均功耗，从而延长续航时间。针对测试中暴露出的软件
-Bug
-或性能问题，开发人员及时进行了分析和修复，尤其优先解决了影响核心功能和稳定性的高优先级
-Bug。</p>
-<p>第 16 周：
-本周进入最终集成和收尾阶段。我们对软硬件以及机器人结构进行了最后的统筹集成，将所有子系统组装成型，全面检验机器人整体功能和外观细节。例如，团队确认了整机外壳和布局与电路、传感器、驱动模块的兼容性，确保所有接口（充电插口、开关按键等）以及内部接线连接正确牢固，整机结构紧凑美观。在完成硬件组装后，团队进行了最终性能指标的测试，包括测量机器人单位面积清扫时间、清扫覆盖率以及运行噪声等关键参数，核对这些指标是否达到设计要求和课程项目的指标规范。与此同时，项目相关的技术文档开始整理和撰写。此外，我们准备了演示所需的材料，如汇报
-PPT、现场演示讲解提纲，以及功能展示的视频剪辑等，为最终答辩和验收做好充足准备。</p>
-<p>第 17 周：
-本周聚焦于最终演示的演练和项目验收。为了确保在验收汇报时机器人能够顺利展示所有功能，项目组进行了多次完整的演示彩排，反复演练机器人清扫、自主导航、避障和远程控制等功能的展示流程，及时调整演示顺序和讲解要点，确保现场演示连贯流畅、不出纰漏在
-2026 年 1 月 6
-日，课程项目迎来了验收环节。经现场测试和审查，项目顺利通过验收，标志着本智能扫地机器人课程项目圆满完成。</p>
-<h1 id="思考反思与学习">思考、反思与学习</h1>
-<p>项目完成后，我们在电路系统设计和嵌入式调试方面都有许多收获和感悟：</p>
-<p><strong>（1）设计闭环</strong>：本项目实现了从电路原理图设计、PCB布局布线到焊接装配、系统调试的完整闭环开发流程。通过亲自走完这一全流程，我们验证了微电路系统设计在机电一体化项目中的工程可行性，并体会到每个环节紧密相连、相互影响的重要性。从方案制定到硬件实现再到软件调优，我们学会了在设计阶段就考虑后续环节的需求与约束，使设计更具有前瞻性和完整性。</p>
-<p><strong>（2）系统集成</strong>：我们成功将传感器接口、电机驱动、电源管理与STM32主控等模块高度集成于同一电路板上，硬件系统能够稳定运行并支撑复杂控制逻辑的实现。这种高集成度设计提高了系统可靠性（减少了模块间连线，提高信号质量），也锻炼了我们的电路版图设计能力。在调试过程中我们认识到，硬件和软件的集成调试是验证设计正确性的关键步骤：只有当各子模块在真实环境下一起运行且互相兼容，整个系统才能达到预期功能。因此，我们特别重视系统级的测试与验证，不断优化模块接口和协作逻辑，最终实现了软硬件的无缝衔接。</p>
-<p><strong>（3）问题解决</strong>：在开发过程中遇到的诸多问题成为宝贵的学习契机。我组在调试中克服了数据丢失、噪声干扰、通信失败等一系列典型电路与控制问题。例如，针对电源噪声和电机干扰导致的传感数据不稳定问题，我们采用了硬件滤波、电源去耦和信号隔离等技术手段，有效提升了系统鲁棒性；针对蓝牙通信偶发中断的问题，我们引入通信协议的校验和重传机制保证指令下发可靠；对于路径规划算法中出现的逻辑漏洞，我们通过查阅文献和集体讨论，不断调整算法并反复实地测试验证，逐步解决了规划与避障策略中的瑕疵。这些<strong>难题的逐一攻克</strong>不仅提高了项目质量，更让我们积累了宝贵的实战经验和故障排查方法论，总结出遇到问题时冷静分析、分模块定位、及时复盘改进的有效工作流程。</p>
-<p><strong>（4）能力提升</strong>：通过本次课程项目，我们在团队合作中各自的技术能力都得到了显著提升。一方面，我们掌握了从EDA软件到实际加工的专业工具使用，例如学会了利用嘉立创PCB在线平台进行打板，以及熟练使用示波器、万用表等仪器辅助硬件调试。另一方面，我们具备了独立完成嵌入式系统软硬件<strong>开发</strong>的能力：既能进行硬件电路设计与焊接搭建，又能编写底层驱动和控制算法，将理论付诸实践。更重要的是，在项目中将课堂所学的嵌入式理论知识应用于解决实际工程问题，实现了理论与实践的紧密结合，我们的综合技术水平和工程素养都有了大幅度的提高。回顾整个开发历程，小组每位成员不仅收获了知识与技能，更深刻体会到电子系统设计要注重系统性思维、注重细节调试。</p>
-<h1 class="unnumbered"
-id="小组成员分工与贡献情况">5.小组成员分工与贡献情况</h1>
+<h2 class="unnumbered" id="part-13">2.3 host PC function</h2>
+<h4 class="unnumbered" id="part-14">2.3.1 Algorithm implementation</h4>
+<p>The core of the host PC software lies in its path planning and motion control algorithms developed based on Python and PyQt5. In order to achieve efficient whole-house coverage, the system uses an improved arcuate coverage planning algorithm. In the early stages of planning, the host PC first legalizes the main area polygons through the Shapely geometry library and executes the obstacle expansion logic. Considering that the robot has a physical volume of radius <img alt="Equation" class="inline-math" loading="lazy" src="../assets/microcircuit-media/image16.png" style="width:0.15625in;height:0.25in"/>, the system expands all obstacle contours outward by a distance <img alt="Equation" class="inline-math" loading="lazy" src="../assets/microcircuit-media/image18.png" style="width:0.16667in;height:0.25in"/>, where <img alt="Equation" class="inline-math" loading="lazy" src="../assets/microcircuit-media/image20.png" style="width:1.65625in;height:0.30208in"/>, while shrinking the main area boundary inward by the same distance, thereby calculating an absolutely safe free space.</p>
+<p>In free space, the algorithm automatically calculates candidate scanning angles from 0 to 180°, and selects the direction with the smallest bounding box height after rotation as the optimal scanning angle to reduce the number of turns and improve efficiency. The system then uses a scan line slicing algorithm to generate a pool of parallel line segments at a fixed step size (usually the robot diameter) and clusters them into different sub-regions based on Y-axis coordinates. For the transition between sub-regions, the system integrates a multi-scale A* search algorithm, which can automatically avoid obstacles and find the lowest-cost connection path when encountering U-shaped traps or complex obstacles that make a straight line unreachable. Finally, through collinear optimization and smoothing processing, the algorithm outputs a series of high-precision waypoint sequences and rotates them back to the original coordinate system for controller execution.</p>
+<h4 class="unnumbered" id="part-15">2.3.2 Algorithm testing</h4>
+<p>In order to verify the robustness of the path planning algorithm, a variety of complex terrain scenarios were constructed in the host PC simulation environment for stress testing. In the U-shaped terrain test, the algorithm successfully identified symmetrical sub-areas divided by narrow walls, solving the problems of "direct connection through walls" and "disordered jumping" that occurred in early debugging. In order to simulate a real indoor multi-room floor plan, the host PC demonstrates powerful global scheduling capabilities, which can reasonably allocate the cleaning sequence of each room and achieve 100% obstacle avoidance rate and full house coverage.</p>
+<p><img alt="Figure 2.3.1 U-shaped" loading="lazy" src="../assets/microcircuit-media/image22.png" style="width:3.73108in;height:3.03954in"/></p>
+<p class="caption">Figure 2.3.1 U-shaped</p>
+<p><img alt="Figure 2.3.2 Simulating the real indoor plane" loading="lazy" src="../assets/microcircuit-media/image23.png" style="width:3.73909in;height:3.03952in"/></p>
+<p class="caption">Figure 2.3.2 Simulating the real indoor plane</p>
+<p><img alt="Figure 2.3.3 Comprehensive test reference" loading="lazy" src="../assets/microcircuit-media/image24.png" style="width:3.20833in;height:2.91667in"/></p>
+<p class="caption">Figure 2.3.3 Comprehensive test reference</p>
+<p><img alt="Figure 2.3.4 Comprehensive test results" loading="lazy" src="../assets/microcircuit-media/image25.png" style="width:3.47847in;height:2.75208in"/></p>
+<p class="caption">Figure 2.3.4 Comprehensive test results</p>
+<p>During the debugging process, an in-depth analysis of typical failure cases was conducted. For example, in view of the rigid path caused by "row-first" connection (Figure 2.3.5) - that is, the phenomenon that the robot frequently crosses diagonally on both sides of the obstacle, the greedy connection strategy based on distance feedback and the A* obstacle avoidance logic were effectively corrected. In addition, in order to solve the problem of frequent start-stop jitter of the robot caused by short line segments, the system adds a "burr" filtering mechanism to discard tiny line segments with a length less than <img alt="Equation" class="inline-math" loading="lazy" src="../assets/microcircuit-media/image26.png" style="width:0.375in;height:0.29167in"/>, which significantly improves the smoothness of the physical execution process.</p>
+<p><img alt="Figure 2.3.5 Failure case 1" loading="lazy" src="../assets/microcircuit-media/image28.png" style="width:2.5987in;height:1.6126in"/></p>
+<p class="caption">Figure 2.3.5 Failure case 1</p>
+<h4 class="unnumbered" id="part-16">2.3.3 Communication</h4>
+<p>Two-way data exchange occurs between the host PC and the embedded controller STM32 controller through Bluetooth Low Energy (BLE) or serial port module. The communication link adopts a customized Wheeltec protocol frame format. Each frame of data consists of 7 bytes, including double-byte frame headers of 0xA5 and 0x5A, 16-bit signed linear velocity, 16-bit signed angular velocity, and 8-bit checksum. The linear velocity unit is set to cm/s, and the angular velocity resolution is accurate to 0.1°/s. It is scaled by a scale factor and transmitted in big-endian order.</p>
+<p>In actual operation, the host PC serves as the control center and periodically sends motion instructions to the embedded controller to ensure real-time response of the control system. In order to prevent instructions from being lost or incorrectly executed, a sum verification mechanism is integrated into the protocol design. The embedded controller only updates the PWM drive signal after the verification passes. At the same time, the system supports two-way status return. The robot's real-time pose coordinates, mileage, power and fault information can be dynamically fed back to the host PC interface, laying a reliable physical foundation for closed-loop control and status monitoring.</p>
+<h4 class="unnumbered" id="part-17">2.3.4 Interface</h4>
+<p>The system interface is built based on the PyQt5 framework, follows the design thinking of modularity and engineering, and integrates visual maps, status monitoring panels and consoles (see Figure 2.3.6). The core area of ​​the interface is a map control based on QGraphicsView, which can render room boundaries, obstacle locations, planned paths, and robot motion trajectories in real time with centimeter-level accuracy. The robot icon dynamically rotates based on the gyroscope data returned by the embedded controller to visually display the current posture.</p>
+<p>The status panel on the left displays the robot's X/Y coordinates, heading angle, linear/angular speed, remaining power, and operating mileage in real time. The control panel provides a variety of interactive modes. Users can perform manual remote control through the WASD keyboard, or update motion parameters in real time through the UI input box. In addition, the interface also includes a log output window, which is used to display the serial port connection status and debugging information during algorithm running, which greatly facilitates troubleshooting during the development process.</p>
+<h4 class="unnumbered" id="part-18">2.3.5 Innovative functions</h4>
+<p>Personalized selection cleaning</p>
+<p>Users can manually define the cleaning range through "rough mode" (Figure 2.3.6), or use the keyboard to control the robot's teaching operation through "precision mode" (Figure 2.3.7) to accurately reproduce the edge path. The system will then automatically use the user-defined area as an effective cleaning area for local planning.</p>
+<p><img alt="Figure 2.3.6 Coarse mode" loading="lazy" src="../assets/microcircuit-media/image29.png" style="width:3.96736in;height:3.22222in"/></p>
+<p class="caption">Figure 2.3.6 Coarse mode</p>
+<p><img alt="Figure 2.3.6 Precision mode" loading="lazy" src="../assets/microcircuit-media/image30.png" style="width:3.91565in;height:3.4104in"/></p>
+<p class="caption">Figure 2.3.6 Precision mode</p>
+<p>Operation record management and operation history analysis</p>
+<p>The host PC can automatically serialize the trajectory point sequence of each job into a JSON file and store it locally. The history dialog box supports trajectory preview, mileage statistics and data-based economic benefit analysis. For example, the system can calculate the cleaning costs (converted based on hourly wages) and remaining life expectancy saved by the robot for the user, which enhances the practical value of the product.</p>
+<p><img alt="Figure 2.3.6 Operation record management and operation history analysis" loading="lazy" src="../assets/microcircuit-media/image31.png" style="width:5.71944in;height:3.27083in"/></p>
+<p class="caption">Figure 2.3.6 Operation record management and operation history analysis</p>
+<p>Select a point to summon</p>
+<p>In an environment where there is an existing map, the user only needs to select the target point on the host PC interface, and the yellow crosshair will lock the position. Based on the distribution of perceived obstacles, the robot uses the A* algorithm to plan an optimal path from the current location to the target point in real time and automatically drives there, realizing true human-machine intelligent collaborative interaction.</p>
+<p><img alt="Figure 2.3.6 Select point to summon" loading="lazy" src="../assets/microcircuit-media/image32.png" style="width:4.38542in;height:3.9375in"/></p>
+<p class="caption">Figure 2.3.6 Select point to summon</p>
+<h1 id="part-19">3. Development process</h1>
+<p>The project was officially launched in October 2025 and completed on January 6, 2026. The entire development process lasted from week 9 to week 17, during which hardware debugging, driver development, sensor integration, algorithm implementation, communication joint debugging, system testing and final integration acceptance were completed in stages according to the scheduled plan. The following is an overview of the project development process and key tasks in weekly order:</p>
+<p><strong>Week 9:</strong> This week mainly focuses on the construction and verification of basic hardware functions. We first soldered all the components on the custom PCB board, and focused on verifying the function of the power management circuit to ensure that the circuit board could stably output the required voltage to meet the power supply needs of each module. After completing the hardware assembly, the team wrote and burned the test firmware of the MCU's minimum system (simple programs such as lighting up LEDs) to confirm that the main microcontroller power-on reset, clock and other minimum system modules are working properly. At the same time, the connection and function of the debugging interface (such as JTAG/SWD or UART) were also checked to ensure that the code can be downloaded and the program running status can be monitored through the debugging interface. Through the 9th week of work, the initial construction of the hardware platform was completed, laying the foundation for subsequent software development and system debugging.</p>
+<p><strong>Week 10:</strong> This week gets into the development of the motion driver component. The team debugged the control of the driving wheel motor, adjusted the speed of the walking wheel motor through PWM signals, and verified the reliability of forward and reverse direction control to ensure that the robot can move forward and backward freely. At the same time, the driver codes for the side brush and main brush motors were written, and the control of the cleaning roller brush and side brush motors were encapsulated into underlying driver library functions for easy subsequent calls. After integrating each motor drive, the project team realized the basic movement instructions of the chassis, including forward, backward, and in-situ steering, and conducted preliminary tests. After the 10th week of development, the robot has basic movement capabilities and can complete simple movements according to instructions, which provides guarantee for subsequent addition of navigation and cleaning logic.</p>
+<p><strong>Week 11:</strong> This week focuses on developing environmental sensor modules and obtaining valid data. We wrote and debugged drivers for all key environmental sensors, including the collision sensor (which detects collisions with obstacles ahead), the drop sensor (an infrared cliff sensor that detects steps or holes), and the ground-facing infrared sensor that detects ground material and distance. In order to improve the reliability of sensing data, a filtering mechanism for data collection was established, and the original readings of the sensors were debounced and noise filtered to ensure smooth and accurate environmental information. In addition, each sensor data is connected to the main control system in real time, and necessary thresholds and deviations are calibrated so that the main control can accurately identify collision, suspension and other states. Through the 11th week of work, the robot has basic environmental perception capabilities, and sensor data can be stably supplied to the main control, providing a basis for implementing obstacle avoidance and cleaning strategies.</p>
+<p><strong>Week 12:</strong> This week begins integrating core functionality and implementing basic cleaning logic. We first developed a basic cleaning mode: let the robot move in the area in a random walking manner, and use the aforementioned collision sensor and infrared sensor to trigger basic obstacle avoidance logic. Once it detects an obstacle or hanging edge in front of it, the robot can stop and turn in time to avoid the obstacle and continue moving forward. On this basis, the wall-following cleaning function is implemented - detecting the position of the wall through side sensors and controlling the robot to drive along the wall following to clean the edge area of ​​the room. This feature ensures that no corners of the room are missed. At the same time, the software architecture has also been improved: a clear functional module division has been established, version management has been introduced, and the code has been modularly organized by function (motion control, sensor processing, decision-making logic, etc.). This modular design improves the maintainability and scalability of the software and lays a good foundation for the subsequent addition of advanced functions.</p>
+<p><strong>Week 13:</strong> This week focuses on implementing advanced algorithms to improve cleaning efficiency and coverage. Based on the robot's existing random and wall-following cleaning, the team introduced a more efficient coverage path planning strategy. The bow-shaped cleaning allows the robot to travel back and forth along the bow-shaped path, similar to flip-flops walking back and forth in the room to cover the area in a straight line. By implementing these planning algorithms, robots can cover cleaning areas more systematically, reducing omissions and improving cleaning coverage. In addition to path planning, we have further optimized the obstacle avoidance logic so that the robot can more intelligently avoid obstacles when executing the planned route, reduce ineffective repeated cleaning routes, and avoid getting stuck in a tight blind spot and unable to escape.</p>
+<p><strong>Week 14:</strong> This week enters the development and debugging phase of human-computer interaction and remote control functions. We debugged the wireless communication module and designed and implemented the communication protocol between the main control and the host PC. Through this Bluetooth module, the robot can establish a data connection with a host PC or mobile app to realize two-way transmission of instructions and status information. In terms of software, the team developed a host PC remote control interface or mobile App, which allows users to remotely control the robot vacuum (start, pause, fixed-point cleaning, etc.) through a graphical interface, and view the robot's status information in real time. At the same time, we debugged various human-computer interaction prompt devices on the robot body, including indicator lights, buzzers, and voice prompt modules, to ensure that the robot can intuitively feedback its status through lights, sounds, etc. when working.</p>
+<p><strong>Week 15:</strong> This week focuses on system stability testing and performance optimization. We conducted a full-function long-term running test on the robot, that is, letting the device run continuously for at least 3–5 hours to verify the stability and battery life of the entire machine under long-term operation. Through this test, the project team evaluated whether the battery life met the design requirements and observed the temperature rise of the system hardware (such as motors and onboard chips) during long-term operation to ensure that there was no overheating hazard. In addition, the team conducted detailed power consumption tests to measure the current and voltage changes of the robot in different working modes such as standby, motion, and cleaning, and optimized and adjusted the motor drive and control algorithms accordingly to minimize the standby power consumption when the system is idle and the average power consumption during active cleaning, thereby extending battery life. For software bugs or performance issues exposed during testing, developers promptly analyzed and repaired them, giving priority to solving high-priority bugs that affected core functions and stability.</p>
+<p><strong>Week 16:</strong> This week begins the final integration and closing phase. We made the final overall synthesis of the software, hardware and robot structure, assembled all subsystems, and comprehensively inspected the overall function and appearance details of the robot. For example, the team confirmed the compatibility of the entire machine's shell and layout with circuits, sensors, and drive modules, ensuring that all interfaces (charging sockets, switch buttons, etc.) and internal wiring connections are correct and firm, and that the entire machine's structure is compact and beautiful. After completing the hardware assembly, the team conducted final performance index testing, including measuring key parameters such as the robot's cleaning time per unit area, cleaning coverage, and operating noise, to check whether these indicators met the design requirements and the index specifications of the course project. At the same time, the technical documents related to the project began to be organized and written. In addition, we have prepared the materials required for the demonstration, such as report PPT, on-site demonstration outline, and video clips of functional demonstrations, etc., to fully prepare for the final defense and acceptance.</p>
+<p><strong>Week 17:</strong> This week focuses on walk-through of the final demonstration and project acceptance. In order to ensure that the robot can successfully demonstrate all functions during the acceptance report, the project team conducted multiple complete demonstration rehearsals, repeatedly practicing the display process of robot cleaning, autonomous navigation, obstacle avoidance, remote control and other functions, and promptly adjusted the demonstration sequence and explanation points to ensure that the on-site demonstration was coherent, smooth and error-free. On January 6, 2026, the course project ushered in the acceptance phase. After on-site testing and review, the project successfully passed acceptance, marking the successful completion of this intelligent robot vacuum course project.</p>
+<h1 id="part-20">4. Reflections and lessons learned</h1>
+<p>After the project was completed, we gained a lot of insights in circuit system design and embedded debugging:</p>
+<p><strong>(1) Design closed loop:</strong> This project realizes a complete closed-loop development process from circuit schematic design, PCB layout and wiring to welding assembly and system debugging. By personally going through this entire process, we have verified the engineering feasibility of microcircuit system design in mechatronics projects, and realized the importance of each link being closely connected and influencing each other. From solution formulation to hardware implementation to software tuning, we have learned to consider the needs and constraints of subsequent links in the design stage, making the design more forward-looking and complete.</p>
+<p><strong>(2) System integration:</strong> We have successfully integrated the sensor interface, motor drive, power management and STM32 main control modules on the same circuit board. The hardware system can run stably and support the implementation of complex control logic. This highly integrated design improves system reliability (reduces connections between modules and improves signal quality), and also exercises our circuit layout design capabilities. During the debugging process, we realized that integrated debugging of hardware and software is a key step to verify the correctness of the design: only when each sub-module runs together in a real environment and is compatible with each other, can the entire system achieve the expected function. Therefore, we pay special attention to system-level testing and verification, continuously optimize module interfaces and collaboration logic, and ultimately achieve seamless connection between software and hardware.</p>
+<p><strong>(3) Problem solving:</strong> Many problems encountered during the development process become valuable learning opportunities. Our team overcame a series of typical circuit and control problems such as data loss, noise interference, and communication failure during debugging. For example, to deal with the unstable sensing data caused by power supply noise and motor interference, we have adopted hardware filtering, power supply decoupling and signal isolation and other technical means to effectively improve the system robustness; to deal with the problem of occasional interruptions in Bluetooth communication, we have introduced a verification and retransmission mechanism of the communication protocol to ensure reliable command issuance; for logical loopholes in the path planning algorithm, we have reviewed the literature and collective discussions, constantly adjusted the algorithm and repeatedly tested and verified it in the field, gradually solving the flaws in the planning and obstacle avoidance strategy. Overcoming these problems one by one not only improved the quality of the project, but also allowed us to accumulate valuable practical experience and troubleshooting methodology, and summarized an effective work process of calm analysis, module positioning, and timely review and improvement when encountering problems.</p>
+<p><strong>(4) Ability improvement:</strong> Through this course project, our respective technical abilities have been significantly improved in teamwork. On the one hand, we have mastered the use of professional tools from EDA software to actual processing. For example, we have learned to use the Jialichuang PCB online platform for board making, and are proficient in using oscilloscopes, multimeters and other instruments to assist in hardware debugging. On the other hand, we have the ability to independently complete the development of embedded system software and hardware: we can not only design and weld the hardware circuit, but also write the underlying driver and control algorithms to put theory into practice. More importantly, in the project, the embedded theoretical knowledge learned in the classroom was applied to solve actual engineering problems, achieving a close integration of theory and practice. Our comprehensive technical level and engineering literacy have been greatly improved. Looking back on the entire development process, each member of the team not only gained knowledge and skills, but also deeply realized that electronic system design should focus on systematic thinking and detail debugging.</p>
+<h1 class="unnumbered" id="part-21">5. Team roles and contributions</h1>
 <ul>
-<li><p><strong>赵彦杰</strong>：负责硬件部分的设计与调试工作，包括电路原理图和PCB设计、电源管理模块实现以及电机驱动电路的搭建与调试。在项目过程中完成了电路板的设计制作和硬件性能优化，确保了系统硬件平台的稳定可靠。</p></li>
-<li><p><strong>林芝叶</strong>：负责嵌入式控制程序的开发，实现STM32单片机上的各项控制逻辑。主要编写了底层驱动代码和传感器数据处理程序，设计并优化了红外避障和沿墙清扫算法，引入PID控制提高运动控制精度，同时调试了整个嵌入式软件系统以保证各模块协同工作。</p></li>
-<li><p><strong>刘晓</strong>：负责上位机功能的开发，提出创新功能方案，包括路径规划算法的实现、蓝牙通信协议的编写以及上位机控制界面的编写等。通过电脑端软件实现对机器人的远程控制和监控，并运用算法规划高效的清扫路径，提高了机器人的智能化水平和人机交互体验。</p></li>
+<li><p><strong>Zhao Yanjie:</strong> Responsible for the design and debugging of the hardware part, including circuit schematic and PCB design, power management module implementation, and motor drive circuit construction and debugging. During the project, the design and production of the circuit board and hardware performance optimization were completed to ensure the stability and reliability of the system hardware platform.</p></li>
+<li><p><strong>Zhiye Lin:</strong> Responsible for the development of embedded control programs and implementing various control logics on the STM32 microcontroller. He mainly wrote the underlying driver code and sensor data processing program, designed and optimized the infrared obstacle avoidance and wall-following cleaning algorithm, introduced PID control to improve motion control accuracy, and debugged the entire embedded software system to ensure that each module worked together.</p></li>
+<li><p><strong>Liu Xiao:</strong> Responsible for the development of host PC functions and proposing innovative functional solutions, including the implementation of path planning algorithms, the writing of Bluetooth communication protocols, and the writing of host PC control interfaces. Remote control and monitoring of the robot are realized through computer-side software, and algorithms are used to plan efficient cleaning paths, which improves the robot's intelligence level and human-computer interaction experience.</p></li>
 </ul>
 </div></section><p><a href="../index.html#projects">← Back to projects</a></p></main><script src="../assets/project-nav.js"></script></body></html>
