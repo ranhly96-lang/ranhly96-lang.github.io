@@ -67,34 +67,34 @@
   <section class="translation-intro">
     <p class="translation-status"><strong>日本語技術報告版。</strong> 本ページは、原報告に基づいて技術本文を日本語で再構成した閲覧版です。数式、数値、表、図、ソースコードの論理は保持します。中国語の原ページは中国語版で参照できます。</p>
     <h2 id="abstract">要旨</h2>
-    <p>本課題では、ECG の取得、処理、解析、表示を統合したシステムを対象とする。MATLAB で原始 ECG データのスペクトルを観察し、ベースラインドリフト、DC 成分、商用周波数干渉、高周波筋電ノイズを分析する。0 Hz 近傍の抑圧には一次 IIR DC-notch filter、50 Hz 以上の抑圧には Parks-McClellan 法による FIR low-pass filter を用いる。処理後の信号は 320 × 240 TFT 表示に合わせて線形スケーリングし、Pan-Tompkins の基本的考え方に基づいて R-peak と心拍数を推定する。</p>
+    <p>本課題では、ECG の取得、処理、解析、表示を統合したシステムを対象とする。MATLAB で原始 ECG データのスペクトルを観察し、ベースラインドリフト、DC 成分、商用周波数干渉、高周波筋電ノイズを分析する。0 Hz 近傍の抑圧には一次 IIR 直流ノッチフィルタ、50 Hz 以上の抑圧には Parks-McClellan 法による FIR ローパスフィルタ を用いる。処理後の信号は 320 × 240 TFT 表示に合わせて線形スケーリングし、Pan-Tompkins の基本的考え方に基づいて R 波ピーク と心拍数を推定する。</p>
     <p>組込み系では、ADS1292 を生体電位用アナログフロントエンドとして用い、SPI により STM32 と通信する。報告書は波形表示、PC 側解析、シリアル通信、および MCU 側処理の構成を説明する。以下の記述は原報告の内容を忠実に反映したものであり、原資料を超える性能実証を意味しない。</p>
     <h2 id="ch1">1 ECG 信号の解析と処理</h2>
     <h3 id="requirements">1.1 要求分析</h3>
     <h4>1.1.1 背景と意義</h4><p>ECG は心拍周期ごとの心臓電気活動を体表面で観測した信号である。報告書では、商用周波数干渉、筋電ノイズ、呼吸または電極の揺れに起因するベースラインドリフト、サンプリング時の DC 成分を主要な妨害要因として扱う。目的は、これらを抑圧して明瞭な波形を得て、心拍数などの生理パラメータを推定することである。</p>
-    <h4>1.1.2 主な課題と技術指標</h4><ol><li>原始 ECG データのスペクトルを解析する。</li><li>0 Hz で 30 dB 以上の減衰を持つ DC-notch filter を設計する。</li><li>35 Hz 以内の ECG 成分を保持し、阻止帯域で 40 dB 以上、遷移帯域 10 Hz 以下の FIR low-pass filter を設計する。</li><li>320 × 240 表示のために時系列のダイナミックレンジを約 120 に制限する。</li><li>各フィルタ前後のスペクトルを Hz 軸で比較する。</li><li>処理後 ECG から心拍数を推定する。</li></ol>
-    <h3 id="scheme">1.2 全体方式</h3><p>処理フローは、SPI による ECG データ取得、時間波形と FFT スペクトルの観察、IIR DC-notch filter による DC/ベースラインドリフト除去、Parks-McClellan FIR low-pass filter による商用周波数・高周波ノイズ除去、各段階のスペクトル比較、表示用線形スケーリング、連続 R-peak の RR 間隔による心拍数推定である。</p>
+    <h4>1.1.2 主な課題と技術指標</h4><ol><li>原始 ECG データのスペクトルを解析する。</li><li>0 Hz で 30 dB 以上の減衰を持つ 直流ノッチフィルタ を設計する。</li><li>35 Hz 以内の ECG 成分を保持し、阻止帯域で 40 dB 以上、遷移帯域 10 Hz 以下の FIR ローパスフィルタ を設計する。</li><li>320 × 240 表示のために時系列のダイナミックレンジを約 120 に制限する。</li><li>各フィルタ前後のスペクトルを Hz 軸で比較する。</li><li>処理後 ECG から心拍数を推定する。</li></ol>
+    <h3 id="scheme">1.2 全体方式</h3><p>処理フローは、SPI による ECG データ取得、時間波形と FFT スペクトルの観察、IIR 直流ノッチフィルタ による DC/ベースラインドリフト除去、Parks-McClellan FIR ローパスフィルタ による商用周波数・高周波ノイズ除去、各段階のスペクトル比較、表示用線形スケーリング、連続 R 波ピーク の RR 間隔による心拍数推定である。</p>
     <h3 id="modules">1.3 モジュール設計と検証</h3>
-    <h4>1.3.1 原始 ECG のスペクトル解析</h4><p>DFT/FFT により時系列を周波数領域へ変換する。スペクトルリーク低減のため Hamming window を適用し、周波数軸は \(f_k=kF_s/N\) で求める。報告書では 4096 点の ECG を対象に、低周波/DC 成分、35 Hz 以下の有効成分、50 Hz の商用周波数成分、高周波ノイズを観察する。</p>
+    <h4>1.3.1 原始 ECG のスペクトル解析</h4><p>DFT/FFT により時系列を周波数領域へ変換する。スペクトルリーク低減のため ハミング窓 を適用し、周波数軸は \(f_k=kF_s/N\) で求める。報告書では 4096 点の ECG を対象に、低周波/DC 成分、35 Hz 以下の有効成分、50 Hz の商用周波数成分、高周波ノイズを観察する。</p>
     ${figures([[6, '図1 原始 ECG 波形（原資料）。'], [7, '図2 原始 ECG のスペクトル解析（原資料）。']])}
-    <h4 id="notch">1.3.2 Digital DC-Notch Filter</h4><p>DC-notch filter はベースラインドリフトと DC オフセットを抑圧し、隣接する低周波 ECG 成分への影響を小さくすることを目的とする。伝達関数は \(H(z)=(1-z^{-1})/(1-az^{-1})\) と表され、z = 1 のゼロで DC 減衰を作り、a がノッチ幅を制御する。原報告の指標は 0 Hz で 30 dB 以上の減衰である。</p>
-    <h4 id="fir">1.3.3 FIR Digital Low-Pass Filter</h4><p>FIR low-pass filter は Parks-McClellan の等リップル法で設計する。通過帯域端は 35 Hz、阻止帯域開始は 45 Hz、遷移帯域は 10 Hz、阻止帯域減衰は少なくとも 40 dB とする。次数は Kaiser/Fred Harris の経験式で見積もり、MATLAB の <code>firpmord</code> と <code>firpm</code> で調整する。出力は \(y[n]=\sum_{k=0}^{N}h[k]x[n-k]\) である。</p>
+    <h4 id="notch">1.3.2 デジタル直流ノッチフィルタ</h4><p>直流ノッチフィルタ はベースラインドリフトと DC オフセットを抑圧し、隣接する低周波 ECG 成分への影響を小さくすることを目的とする。伝達関数は \(H(z)=(1-z^{-1})/(1-az^{-1})\) と表され、z = 1 のゼロで DC 減衰を作り、a がノッチ幅を制御する。原報告の指標は 0 Hz で 30 dB 以上の減衰である。</p>
+    <h4 id="fir">1.3.3 FIR デジタルローパスフィルタ</h4><p>FIR ローパスフィルタ は Parks-McClellan の等リップル法で設計する。通過帯域端は 35 Hz、阻止帯域開始は 45 Hz、遷移帯域は 10 Hz、阻止帯域減衰は少なくとも 40 dB とする。次数は Kaiser/Fred Harris の経験式で見積もり、MATLAB の <code>firpmord</code> と <code>firpm</code> で調整する。出力は \(y[n]=\sum_{k=0}^{N}h[k]x[n-k]\) である。</p>
     <table><thead><tr><th>項目</th><th>設計目標</th><th>報告された選定値/結果</th></tr></thead><tbody><tr><td>通過帯域端</td><td>≤ 35 Hz</td><td>35 Hz</td></tr><tr><td>阻止帯域開始</td><td>通過帯域端 + ≤ 10 Hz</td><td>45 Hz</td></tr><tr><td>遷移帯域幅</td><td>≤ 10 Hz</td><td>10 Hz</td></tr><tr><td>阻止帯域減衰</td><td>≥ 40 dB</td><td>42 dB</td></tr><tr><td>通過帯域リップル</td><td>&lt; 1 dB</td><td>0.5 dB</td></tr><tr><td>フィルタ次数</td><td>約 90</td><td>90</td></tr><tr><td>サンプリング周波数</td><td>500 Hz</td><td>500 Hz</td></tr></tbody></table>
-    <h4 id="range">1.3.4 ダイナミックレンジ調整</h4><p>Min-Max normalization により、フィルタ後の区間を表示用の範囲へ写像する。<code>min_val</code> と <code>max_val</code> から、\(x_{scaled}=(x-min\_val)/(max\_val-min\_val)\times target\_range\) を計算し、目標レンジを 120 とする。これは表示目的の処理であり、相対的な波形形状は保持される。</p>
-    <h4 id="hr">1.3.5 心拍数推定</h4><p>報告書は Pan-Tompkins の基本系列、すなわち前処理、微分、二乗、移動窓積分、適応閾値、R-peak 位置決定、RR 間隔計算を採用する。Signal Level と Noise Level、適応閾値、T 波識別、search-back を QRS 検出のロバスト化要素として説明する。</p>
-    ${figures([[14, '図5 DC filter 後 ECG（原資料）。'], [17, '図6–8 各フィルタ段階の時間波形（原資料）。'], [18, '図9 ダイナミックレンジ調整後 ECG（原資料）。'], [19, '図10 フィルタ段階間のスペクトル比較（原資料）。']])}
-    <h3 id="test">1.4 統合デバッグと総合試験</h3><h4>1.4.1 フィルタ段階とスペクトル比較</h4><p>原始信号、DC-notch 後、FIR low-pass 後を比較する。報告書では、ノッチ処理後に 0 Hz 近傍の減衰、low-pass 処理後に 45 Hz 以上と 50 Hz 成分の減衰を記述する。スケーリング後の波形は形状を保ったまま TFT 表示範囲に収まる。</p><h4>1.4.2 総合性能評価</h4><p>報告書は平均 RR 間隔 497.5 サンプル（0.995 s）、推定平均心拍数 60.3 bpm を示す。また SNR の定性的改善と次のスペクトル値を示す。これらは原報告の記載値であり、本ページで独立に再測定した結果ではない。</p>
-    <table><thead><tr><th>指標</th><th>原始信号</th><th>DC-notch 後</th><th>low-pass 後</th></tr></thead><tbody><tr><td>0 Hz 近傍の振幅</td><td>-10 dB</td><td>&lt; -50 dB</td><td>&lt; -50 dB</td></tr><tr><td>50 Hz の振幅</td><td>-20 dB</td><td>-20 dB</td><td>&lt; -60 dB</td></tr><tr><td>100 Hz 超の平均ノイズ電力</td><td>-30 dB</td><td>-30 dB</td><td>&lt; -70 dB</td></tr><tr><td>SNR（定性）</td><td>低い</td><td>改善</td><td>大きく改善</td></tr></tbody></table>
-    <p>原報告は、ノッチ係数と FIR 次数の選定への感度、および低 SNR や複雑な不整脈条件での R-peak の見逃し・誤検出の可能性を限界として挙げる。</p>
+    <h4 id="range">1.3.4 ダイナミックレンジ調整</h4><p>最小最大正規化 により、フィルタ後の区間を表示用の範囲へ写像する。<code>min_val</code> と <code>max_val</code> から、\(x_{scaled}=(x-min\_val)/(max\_val-min\_val)\times target\_range\) を計算し、目標レンジを 120 とする。これは表示目的の処理であり、相対的な波形形状は保持される。</p>
+    <h4 id="hr">1.3.5 心拍数推定</h4><p>報告書は Pan-Tompkins の基本系列、すなわち前処理、微分、二乗、移動窓積分、適応閾値、R 波ピーク 位置決定、RR 間隔計算を採用する。信号レベル と ノイズレベル、適応閾値、T 波識別、遡及探索 を QRS 検出のロバスト化要素として説明する。</p>
+    ${figures([[14, '図5 直流フィルタ 後 ECG（原資料）。'], [17, '図6–8 各フィルタ段階の時間波形（原資料）。'], [18, '図9 ダイナミックレンジ調整後 ECG（原資料）。'], [19, '図10 フィルタ段階間のスペクトル比較（原資料）。']])}
+    <h3 id="test">1.4 統合デバッグと総合試験</h3><h4>1.4.1 フィルタ段階とスペクトル比較</h4><p>原始信号、直流ノッチ 後、FIR ローパス 後を比較する。報告書では、ノッチ処理後に 0 Hz 近傍の減衰、ローパス 処理後に 45 Hz 以上と 50 Hz 成分の減衰を記述する。スケーリング後の波形は形状を保ったまま TFT 表示範囲に収まる。</p><h4>1.4.2 総合性能評価</h4><p>報告書は平均 RR 間隔 497.5 サンプル（0.995 s）、推定平均心拍数 60.3 bpm を示す。また SNR の定性的改善と次のスペクトル値を示す。これらは原報告の記載値であり、本ページで独立に再測定した結果ではない。</p>
+    <table><thead><tr><th>指標</th><th>原始信号</th><th>直流ノッチ 後</th><th>ローパス 後</th></tr></thead><tbody><tr><td>0 Hz 近傍の振幅</td><td>-10 dB</td><td>&lt; -50 dB</td><td>&lt; -50 dB</td></tr><tr><td>50 Hz の振幅</td><td>-20 dB</td><td>-20 dB</td><td>&lt; -60 dB</td></tr><tr><td>100 Hz 超の平均ノイズ電力</td><td>-30 dB</td><td>-30 dB</td><td>&lt; -70 dB</td></tr><tr><td>SNR（定性）</td><td>低い</td><td>改善</td><td>大きく改善</td></tr></tbody></table>
+    <p>原報告は、ノッチ係数と FIR 次数の選定への感度、および低 SNR や複雑な不整脈条件での R 波ピーク の見逃し・誤検出の可能性を限界として挙げる。</p>
     <h2 id="ch2">2 ADS1292 と MCU に基づく ECG 取得・処理システム</h2>
-    <h3>2.1 要求</h3><p>ADS1292 を用いた取得、PC への安定転送、PC 側の時間/周波数解析とノイズ低減、MCU 側のノイズ低減と心拍抽出、TFT での波形/BPM 表示を要件とする。技術指標は DC 抑圧 30 dB 以上、35 Hz の low-pass cutoff、遷移帯域 10 Hz 以下、阻止帯域減衰 40 dB 以上、心拍誤差 10% 以下である。</p>
-    <h3>2.2 全体設計</h3><h4>2.2.1 ハードウェア</h4><p>ADS1292 は、低ノイズ PGA 2 チャネル、24-bit Delta-Sigma ADC 2 チャネル、可変ゲインとデータレート、RLD/lead-off、SPI、内部基準/発振器、テスト信号を備えるアナログフロントエンドとして記述される。MCU は SPI により ADS1292 を設定・読出しし、データ処理または転送、TFT 駆動、UART-to-USB を介した PC 通信を担う。</p>
-    <h4>2.2.2 ソフトウェア構成と 2.2.3 データフロー</h4><p>ファームウェアは ADS1292 の SPI/DRDY driver、バッファリングと前処理、digital filter、R-peak/RR 処理、TFT 描画、serial communication、および main loop または RTOS scheduling 層から構成される。PC 側 MATLAB は serial data を受信・解析・保存し、波形、FFT、PSD、filter 解析を行う。データフローは electrodes → ADS1292 → SPI/DRDY → STM32 → TFT および/または UART → PC である。</p>
+    <h3>2.1 要求</h3><p>ADS1292 を用いた取得、PC への安定転送、PC 側の時間/周波数解析とノイズ低減、MCU 側のノイズ低減と心拍抽出、TFT での波形/BPM 表示を要件とする。技術指標は DC 抑圧 30 dB 以上、35 Hz の ローパスの遮断周波数、遷移帯域 10 Hz 以下、阻止帯域減衰 40 dB 以上、心拍誤差 10% 以下である。</p>
+    <h3>2.2 全体設計</h3><h4>2.2.1 ハードウェア</h4><p>ADS1292 は、低ノイズ PGA 2 チャネル、24-bit Delta-Sigma ADC 2 チャネル、可変ゲインとデータレート、RLD/電極外れ検出、SPI、内部基準/発振器、テスト信号を備えるアナログフロントエンドとして記述される。MCU は SPI により ADS1292 を設定・読出しし、データ処理または転送、TFT 駆動、UART-to-USB を介した PC 通信を担う。</p>
+    <h4>2.2.2 ソフトウェア構成と 2.2.3 データフロー</h4><p>ファームウェアは ADS1292 の SPI/DRDY ドライバ、バッファリングと前処理、デジタルフィルタ、R 波ピーク/RR 処理、TFT 描画、シリアル通信、および メインループ または RTOS のスケジューリング 層から構成される。PC 側 MATLAB は シリアルデータ を受信・解析・保存し、波形、FFT、PSD、フィルタ 解析を行う。データフローは 電極 → ADS1292 → SPI/DRDY → STM32 → TFT および/または UART → PC である。</p>
     ${figures([[23, 'ハードウェア/システム説明（原資料）。'], [24, 'ソフトウェア構成とデータフロー（原資料）。'], [25, 'モジュール設計説明（原資料）。']])}
-    <h3>2.3 モジュール設計と検証</h3><p><strong>ADS1292 取得と PC 転送。</strong> 初期化、register configuration、DRDY 応答読み出し、data framing、serial transfer を扱う。<strong>PC 側解析。</strong> MATLAB により波形、FFT、windowing、スペクトル解析を行う。<strong>PC 側ノイズ低減と心拍抽出。</strong> notch/FIR filtering と R-peak/heart-rate 解析を説明する。</p><p><strong>MCU 側ノイズ低減と心拍抽出。</strong> 報告書は fixed-point 指向の処理、適応閾値、dynamic refractory period、search-back を含む実装目標を示す。この部分は、PC 側検証と MCU runtime verification を区別して原資料に基づき解釈する必要がある。<strong>TFT module。</strong> 処理波形を pixel coordinate へ写像し、BPM を文字として表示する。<strong>その他の検討。</strong> 低/高心拍、T-wave 干渉、最近の RR 平均に基づく dynamic refractory period、1.66 × RR_avg 後の search-back を論じる。</p>
+    <h3>2.3 モジュール設計と検証</h3><p><strong>ADS1292 取得と PC 転送。</strong> 初期化、レジスタ設定、DRDY 応答読み出し、データのフレーム化、シリアル転送 を扱う。<strong>PC 側解析。</strong> MATLAB により波形、FFT、窓関数処理、スペクトル解析を行う。<strong>PC 側ノイズ低減と心拍抽出。</strong> ノッチおよび FIR フィルタ処理 と R 波ピークと心拍数 解析を説明する。</p><p><strong>MCU 側ノイズ低減と心拍抽出。</strong> 報告書は 固定小数点 指向の処理、適応閾値、可変不応期、遡及探索 を含む実装目標を示す。この部分は、PC 側検証と MCU 実行時の検証 を区別して原資料に基づき解釈する必要がある。<strong>TFT モジュール。</strong> 処理波形を 画素座標 へ写像し、BPM を文字として表示する。<strong>その他の検討。</strong> 低/高心拍、T 波 干渉、最近の RR 平均に基づく 可変不応期、1.66 × RR_avg 後の 遡及探索 を論じる。</p>
     <h2 id="results">3 成果展示</h2><h3>3.1 ECG シミュレータ出力</h3><p>原資料の図は 40、50、60、70 BPM のシミュレータ ECG を示す。</p>${figures([[30, '図12 40 BPM のシミュレータ ECG（原資料）。'], [31, '図13–14 50/60 BPM のシミュレータ ECG（原資料）。'], [32, '図15 70 BPM のシミュレータ ECG（原資料）。'], [33, '図16 人体 ECG 測定（原資料）。']])}
-    <h3>3.2 人体 ECG 測定</h3><p>報告書は人体 ECG 測定結果を原図として掲載する。</p><h3>3.3 まとめ</h3><p>報告書は、アナログフロントエンド取得、組込み処理、PC 側解析を接続する実践として本課題をまとめる。IIR/FIR filter の MATLAB 設計・検証、ADS1292 と STM32 による取得、表示、通信を主要内容とし、成果と限界は原資料の証拠区分に従って解釈する。</p>
-    <h2 id="appendix">付録：MATLAB ソースコード</h2><p>原付録には、raw data の読出し、Hamming-window FFT、<code>a_notch = 0.992</code> の DC-notch filter、Parks-McClellan FIR 設計、表示用スケーリング、スペクトル比較、<code>findpeaks</code> による心拍推定の MATLAB code が含まれる。ソースコードは中国語原報告およびダウンロード PDF に保持され、本日本語版ではコード自体を変更しない。</p>
+    <h3>3.2 人体 ECG 測定</h3><p>報告書は人体 ECG 測定結果を原図として掲載する。</p><h3>3.3 まとめ</h3><p>報告書は、アナログフロントエンド取得、組込み処理、PC 側解析を接続する実践として本課題をまとめる。IIR/FIR フィルタ の MATLAB 設計・検証、ADS1292 と STM32 による取得、表示、通信を主要内容とし、成果と限界は原資料の証拠区分に従って解釈する。</p>
+    <h2 id="appendix">付録：MATLAB ソースコード</h2><p>原付録には、生データ の読出し、ハミング窓を用いた FFT、<code>a_notch = 0.992</code> の 直流ノッチフィルタ、Parks-McClellan FIR 設計、表示用スケーリング、スペクトル比較、<code>findpeaks</code> による心拍推定の MATLAB コード が含まれる。ソースコードは中国語原報告およびダウンロード PDF に保持され、本日本語版ではコード自体を変更しない。</p>
   </section>`;
 
   const zh = `
@@ -154,18 +154,19 @@
     report.appendChild(sourceDetails);
   }
 
-  // Make the existing sidebar point to the reconstructed reading edition
-  // rather than to hidden/source-layout page anchors wherever a matching
-  // translated section is available.
-  const tocMap = {
-    'ecg-page-3': 'abstract', 'ecg-page-4': 'ch1', 'ecg-page-5': 'requirements',
-    'ecg-page-6': 'scheme', 'ecg-page-7': 'modules', 'ecg-page-8': 'notch',
-    'ecg-page-12': 'fir', 'ecg-page-14': 'range', 'ecg-page-15': 'hr',
-    'ecg-page-16': 'test', 'ecg-page-19': 'ch2', 'ecg-page-20': 'ch2',
-    'ecg-page-23': 'ch2', 'ecg-page-29': 'results', 'ecg-page-34': 'appendix'
-  };
-  document.querySelectorAll('.report-sidebar a[href^="#ecg-page-"]').forEach((link) => {
-    const id = link.getAttribute('href').slice(1);
-    if (tocMap[id]) link.setAttribute('href', `#${tocMap[id]}`);
-  });
+  // Build the outline from the visible edition, not the original page numbers.
+  const toc = document.querySelector('.report-sidebar details ul');
+  if (toc) {
+    toc.replaceChildren();
+    translation.querySelectorAll('h2,h3,h4').forEach((heading, index) => {
+      if (!heading.id) heading.id = 'ecg-section-' + index;
+      const li = document.createElement('li');
+      li.className = 'toc-depth-' + (Number(heading.tagName[1]) - 2);
+      const link = document.createElement('a');
+      link.href = '#' + heading.id;
+      link.textContent = heading.textContent;
+      li.append(link);
+      toc.append(li);
+    });
+  }
 })();
