@@ -1,384 +1,331 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="「ロボット技術」授業レポート本文2～26ページのウェブ版">
-  <title>移動ロボットとロボットアームの総合実践 · 林芝叶</title>
-  <link rel="stylesheet" href="../assets/styles.css">
-  <link rel="stylesheet" href="../assets/report.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-<link rel="stylesheet" href="../assets/project-nav.css"></head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="「ロボット技術」授業レポート本文2～26ページのウェブ版" name="description"/>
+<title>移動ロボットとロボットアームの総合実践 · 林芝叶</title>
+<link href="../assets/styles.css" rel="stylesheet"/>
+<link href="../assets/report.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link href="../assets/project-nav.css" rel="stylesheet"/></head>
 <body>
-  <header class="topbar report-topbar">
-    <a class="brand" href="../index.html">林芝叶</a>
-    <nav class="nav">
-      <a href="../index.html#about">プロフィール</a>
-      <a href="../index.html#projects">プロジェクト</a>
-    </nav>
-    <nav class="report-language" aria-label="言語"><a href="robot-vision-en.html">EN</a><a href="robot-vision-ja.html" class="active" aria-current="page">日本語</a><a href="robot-vision.html">中文</a></nav>
-  </header>
-
-  <div class="report-shell">
-    <aside class="report-sidebar" aria-label="レポート目次">
-      <p class="report-kicker">レポート本文 · 原文ページ 2–26</p>
-      <a class="report-home-link" href="../index.html#projects">← プロジェクト一覧へ戻る</a>
-      <details open>
-        <summary>レポート目次</summary>
-        <ul>
-        <li><a href="#一移動ロボットの概説"
-        id="toc-一移動ロボットの概説">一、移動ロボットの概説</a>
-        <ul>
-        <li><a href="#1-移動ロボットの応用分野に関する整理と分析"
-        id="toc-1-移動ロボットの応用分野に関する整理と分析">1.
+<header class="topbar report-topbar">
+<a class="brand" href="../index.html">林芝叶</a>
+<nav class="nav">
+<a href="../index.html#about">プロフィール</a>
+<a href="../index.html#projects">プロジェクト</a>
+</nav>
+<nav aria-label="言語" class="report-language"><a href="robot-vision-en.html">EN</a><a aria-current="page" class="active" href="robot-vision-ja.html">日本語</a><a href="robot-vision.html">中文</a></nav>
+</header>
+<div class="report-shell">
+<aside aria-label="レポート目次" class="report-sidebar">
+<p class="report-kicker">レポート本文 · 原文ページ 2–26</p>
+<a class="report-home-link" href="../index.html#projects">← プロジェクト一覧へ戻る</a>
+<details open="">
+<summary>レポート目次</summary>
+<ul>
+<li><a href="#一移動ロボットの概説" id="toc-一移動ロボットの概説">一、移動ロボットの概説</a>
+<ul>
+<li><a href="#1-移動ロボットの応用分野に関する整理と分析" id="toc-1-移動ロボットの応用分野に関する整理と分析">1.
         移動ロボットの応用分野に関する整理と分析</a></li>
-        <li><a href="#2-移動ロボットに共通する技術のまとめ"
-        id="toc-2-移動ロボットに共通する技術のまとめ">2.
+<li><a href="#2-移動ロボットに共通する技術のまとめ" id="toc-2-移動ロボットに共通する技術のまとめ">2.
         移動ロボットに共通する技術のまとめ</a></li>
-        </ul></li>
-        <li><a href="#二移動ロボット制御技術の分析"
-        id="toc-二移動ロボット制御技術の分析">二、移動ロボット制御技術の分析</a>
-        <ul>
-        <li><a href="#1-移動台車の分析" id="toc-1-移動台車の分析">1.
+</ul></li>
+<li><a href="#二移動ロボット制御技術の分析" id="toc-二移動ロボット制御技術の分析">二、移動ロボット制御技術の分析</a>
+<ul>
+<li><a href="#1-移動台車の分析" id="toc-1-移動台車の分析">1.
         移動台車の分析</a></li>
-        <li><a href="#2-モータ特性の分析" id="toc-2-モータ特性の分析">2.
+<li><a href="#2-モータ特性の分析" id="toc-2-モータ特性の分析">2.
         モータ特性の分析</a></li>
-        <li><a href="#3-モータ制御方策および-pid-特性の分析"
-        id="toc-3-モータ制御方策および-pid-特性の分析">3.
+<li><a href="#3-モータ制御方策および-pid-特性の分析" id="toc-3-モータ制御方策および-pid-特性の分析">3.
         モータ制御方策および PID 特性の分析</a></li>
-        <li><a href="#4-組込み制御システムの整理と分析"
-        id="toc-4-組込み制御システムの整理と分析">4.
+<li><a href="#4-組込み制御システムの整理と分析" id="toc-4-組込み制御システムの整理と分析">4.
         組込み制御システムの整理と分析</a></li>
-        <li><a href="#5-センサシステムの整理と分析"
-        id="toc-5-センサシステムの整理と分析">5.
+<li><a href="#5-センサシステムの整理と分析" id="toc-5-センサシステムの整理と分析">5.
         センサシステムの整理と分析</a></li>
-        </ul></li>
-        <li><a href="#三アクチュエータの分析"
-        id="toc-三アクチュエータの分析">三、アクチュエータの分析</a>
-        <ul>
-        <li><a href="#1-ロボットアームの構造分析"
-        id="toc-1-ロボットアームの構造分析">1.
+</ul></li>
+<li><a href="#三アクチュエータの分析" id="toc-三アクチュエータの分析">三、アクチュエータの分析</a>
+<ul>
+<li><a href="#1-ロボットアームの構造分析" id="toc-1-ロボットアームの構造分析">1.
         ロボットアームの構造分析</a></li>
-        <li><a href="#2-ロボットアームの順運動学モデル"
-        id="toc-2-ロボットアームの順運動学モデル">2.
+<li><a href="#2-ロボットアームの順運動学モデル" id="toc-2-ロボットアームの順運動学モデル">2.
         ロボットアームの順運動学モデル</a></li>
-        <li><a href="#3-ロボットアームの逆運動学"
-        id="toc-3-ロボットアームの逆運動学">3.
+<li><a href="#3-ロボットアームの逆運動学" id="toc-3-ロボットアームの逆運動学">3.
         ロボットアームの逆運動学</a></li>
-        </ul></li>
-        <li><a href="#四総合実践レポート"
-        id="toc-四総合実践レポート">四、総合実践レポート</a>
-        <ul>
-        <li><a href="#1-タスク分解" id="toc-1-タスク分解">1.
+</ul></li>
+<li><a href="#四総合実践レポート" id="toc-四総合実践レポート">四、総合実践レポート</a>
+<ul>
+<li><a href="#1-タスク分解" id="toc-1-タスク分解">1.
         タスク分解</a></li>
-        <li><a href="#2-役割分担" id="toc-2-役割分担">2.
+<li><a href="#2-役割分担" id="toc-2-役割分担">2.
         役割分担</a></li>
-        <li><a href="#3-実装過程" id="toc-3-実装過程">3.
+<li><a href="#3-実装過程" id="toc-3-実装過程">3.
         実装過程</a></li>
-        <li><a href="#4-所感" id="toc-4-所感">4. 所感</a></li>
-        </ul></li>
-        </ul>
-      </details>
-      <a class="report-download-side" href="../assets/reports/robotics-course-report.pdf" target="_blank" rel="noreferrer">元の PDF をダウンロード</a>
-    </aside>
-
-    <main class="project-page report-full">
-      <section class="project-resources" aria-labelledby="project-resources-title">
-        <div class="project-resource-heading"><div><p class="resource-kicker">プロジェクト資料</p><h2 id="project-resources-title">コードとデモ動画</h2></div><a class="repo-button" href="https://github.com/ranhly96-lang/robot-basic" target="_blank" rel="noreferrer">GitHub ソースコード ↗</a></div>
-        <p class="resource-intro">本プロジェクトの Arduino および OpenMV プログラムは公開リポジトリに整理しています。以下の動画では、視覚認識、移動台車、ロボットアームの統合動作を示しています。</p>
-        <div class="video-grid"><figure class="project-video"><video controls preload="metadata" src="../assets/project-media/demo-short.mp4"></video><figcaption>デモ動画：総合実践の一場面</figcaption></figure><figure class="project-video"><video controls preload="metadata" src="../assets/project-media/demo-full.mp4"></video><figcaption>デモ動画：プロジェクト全体（約 5 分）</figcaption></figure></div>
-      </section>
-      <h2 id="一移動ロボットの概説">一、移動ロボットの概説</h2>
-      <h3 id="1-移動ロボットの応用分野に関する整理と分析">1.
+<li><a href="#4-所感" id="toc-4-所感">4. 所感</a></li>
+</ul></li>
+</ul>
+</details>
+<a class="report-download-side" href="../assets/reports/robotics-course-report.pdf" rel="noreferrer" target="_blank">元の PDF をダウンロード</a>
+</aside>
+<main class="project-page report-full">
+<section aria-labelledby="project-resources-title" class="project-resources">
+<div class="project-resource-heading"><div><p class="resource-kicker">プロジェクト資料</p><h2 id="project-resources-title">コードとデモ動画</h2></div><a class="repo-button" href="https://github.com/ranhly96-lang/robot-basic" rel="noreferrer" target="_blank">GitHub ソースコード ↗</a></div>
+<p class="resource-intro">本プロジェクトの Arduino および OpenMV プログラムは公開リポジトリに整理しています。以下の動画では、視覚認識、移動台車、ロボットアームの統合動作を示しています。</p>
+<div class="video-grid"><figure class="project-video"><video controls="" preload="metadata" src="../assets/project-media/demo-short.mp4"></video><figcaption>デモ動画：総合実践の一場面</figcaption></figure><figure class="project-video"><video controls="" preload="metadata" src="../assets/project-media/demo-full.mp4"></video><figcaption>デモ動画：プロジェクト全体（約 5 分）</figcaption></figure></div>
+</section>
+<h2 id="一移動ロボットの概説">一、移動ロボットの概説</h2>
+<h3 id="1-移動ロボットの応用分野に関する整理と分析">1.
       移動ロボットの応用分野に関する整理と分析</h3>
-      <p>技術の発展に伴い、移動ロボットは多くの分野で広く利用され、現代技術に不可欠な存在となっている。移動ロボットの応用分野は、おおむね次のように分類できる。</p>
-      <p>産業分野では、移動ロボットは主に資材搬送、自動生産ライン、在庫管理などに用いられる。例えば、倉庫自動化システムの
-      AGV（無人搬送車）は、物品を効率よく正確に搬送できる。産業用ロボットを自動生産ラインと組み合わせることで、生産効率と精度を向上させ、人為的な誤りを減らすことができる。</p>
-      <p>移動ロボットは、飲食、ホテル、小売などのサービス業でも広く利用されている。例えば、サービスロボットはテーブル清掃や料理の配膳を行うことができ、サービス効率を高めると同時に人件費を削減できる。</p>
-      <p>移動ロボットは、災害後の捜索救助や宇宙探査などの特殊環境でも重要な役割を持つ。例えば、地震救援用の無人ロボットは人が到達しにくい場所に入り、生存者の捜索を支援できる。</p>
-      <p>農業分野では、作物の植え付け、精密施肥、自動収穫などに移動ロボットが利用される。高精度センサと自動制御により、農業生産の効率を高め、人件費を削減し、知能化された管理を実現できる。</p>
-      <p>家庭環境では、掃除ロボットやホームセキュリティロボットなど、家事管理を中心に利用される。家庭利用者の家事負担を軽減し、生活の質を向上させることができる。</p>
-      <h3 id="2-移動ロボットに共通する技術のまとめ">2.
+<p>移動ロボットの主な用途を、以下の五つの分野に分けて紹介する。</p>
+<p>産業分野では、資材の搬送、自動生産ラインへの供給、在庫管理に移動ロボットが使われている。例えば自動倉庫では、無人搬送車（AGV）が荷物を効率よく正確に運ぶ。生産ラインと連携させることで、生産効率と精度が向上し、作業ミスも減少する。</p>
+<p>飲食店、ホテル、小売店では、テーブルの清掃や配膳などにサービスロボットが使われている。作業時間の短縮と人件費の削減が期待できる。</p>
+<p>災害現場での捜索・救助や宇宙探査にも移動ロボットが使われる。地震発生後には、救助隊が立ち入れない場所で無人ロボットが生存者を捜索できる。</p>
+<p>農業分野では、作付け、精密施肥、収穫の自動化に移動ロボットを用いる。高精度センサと自動制御を組み合わせることで、作業効率を高め、人件費を抑えながら、きめ細かな栽培管理が可能になる。</p>
+<p>家庭では、ロボット掃除機や巡回型の防犯ロボットが日常の家事や見守りの負担を軽減する。</p>
+<h3 id="2-移動ロボットに共通する技術のまとめ">2.
       移動ロボットに共通する技術のまとめ</h3>
-      <p>移動ロボットは幅広い分野で利用され、多様な技術を含むが、さまざまな用途に共通して用いられる技術も存在する。</p>
-      <h4 id="1運動制御技術">（1）運動制御技術</h4>
-      <p>運動制御は移動ロボットの中核技術の一つである。その目的は、ロボットが所定の運動タスクを効率よく正確に実行できるようにすることである。代表的な技術には、軌道計画、経路最適化、衝突回避などがある。</p>
-      <h4 id="2センサ技術">（2）センサ技術</h4>
-      <p>センサは、移動ロボットが環境を認識し意思決定を行うための基礎である。一般的なセンサには
+<p>利用環境は異なっても、多くの移動ロボットに共通する基盤技術がある。</p>
+<h4 id="1運動制御技術">（1）運動制御技術</h4>
+<p>運動制御は移動ロボットの中核技術の一つである。その目的は、ロボットが所定の運動タスクを効率よく正確に実行できるようにすることである。代表的な技術には、軌道計画、経路最適化、衝突回避などがある。</p>
+<h4 id="2センサ技術">（2）センサ技術</h4>
+<p>センサは、移動ロボットが環境を認識し意思決定を行うための基礎である。一般的なセンサには
       LiDAR、超音波センサ、赤外線センサ、カメラ、IMU（慣性計測装置）などがある。センサが提供するデータにより、ロボットは環境情報を取得し、ナビゲーションと自己位置推定を行う。</p>
-      <h4 id="3組込みシステム技術">（3）組込みシステム技術</h4>
-      <p>移動ロボットは通常、組込み制御システムによってタスクを実行する。これらのシステムには、高効率かつ安定した動作、リアルタイム処理能力、複数のセンサとアクチュエータの入出力を扱う能力が求められる。</p>
-      <h2
-      id="二移動ロボット制御技術の分析">二、移動ロボット制御技術の分析</h2>
-      <p>本章では、移動台車の分析、モータ特性の分析、モータ制御方策と
+<h4 id="3組込みシステム技術">（3）組込みシステム技術</h4>
+<p>移動ロボットは通常、組込み制御システムによってタスクを実行する。これらのシステムには、高効率かつ安定した動作、リアルタイム処理能力、複数のセンサとアクチュエータの入出力を扱う能力が求められる。</p>
+<h2 id="二移動ロボット制御技術の分析">二、移動ロボット制御技術の分析</h2>
+<p>本章では、移動台車の分析、モータ特性の分析、モータ制御方策と
       PID
       特性の分析、組込み制御システムの整理、センサシステムの整理を扱う。</p>
-      <h3 id="1-移動台車の分析">1. 移動台車の分析</h3>
-      <p>メカナムホイール台車は、全方向駆動を採用する代表的な台車形式である。従来の差動駆動やクローラ駆動と異なり、メカナムホイール台車は任意方向へ独立して移動できるため、高い機動性を備える。特に、高精度と柔軟性を必要とする用途に適している。</p>
-      <h4
-      id="1メカナムホイール台車の特徴">（1）メカナムホイール台車の特徴</h4>
-      <p>メカナムホイールは、車軸そのものを操舵しなくても複数方向へ独立して移動できるように設計された特殊な車輪である。各車輪には複数の傾斜ローラがあり、通常は
-      45 度で配置される。4
-      個のメカナムホイールの回転速度と回転方向を制御することで、ロボットの前進、後退、左右平行移動、旋回を実現できる。</p>
-      <h4 id="2制御方法">（2）制御方法</h4>
-      <p>メカナムホイール台車の運動制御では、モータの速度と方向を正確に調整する必要がある。4
-      個のモータで 4
-      個の車輪を個別に駆動し、それぞれの速度と回転方向を制御することで、任意方向への滑らかな移動を実現する。一般的には、逆運動学に基づいて各車輪の回転速度を計算する。</p>
-      <p>次の変数を定義する。</p>
-      <p><strong>表 1　計算に用いる記号の定義</strong></p>
-      <table>
-      <thead>
-      <tr class="header">
-      <th>記号</th>
-      <th>定義</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr class="odd">
-      <td><span
-      class="math inline"><em>V</em><sub><em>x</em></sub></span></td>
-      <td>x 軸方向の並進速度</td>
-      </tr>
-      <tr class="even">
-      <td><span
-      class="math inline"><em>V</em><sub><em>y</em></sub></span></td>
-      <td>y 軸方向の並進速度</td>
-      </tr>
-      <tr class="odd">
-      <td><span class="math inline"><em>ω</em></span></td>
-      <td>ロボット中心まわりの角速度</td>
-      </tr>
-      <tr class="even">
-      <td><span class="math inline"><em>r</em></span></td>
-      <td>車輪半径</td>
-      </tr>
-      <tr class="odd">
-      <td><span class="math inline"><em>L</em></span></td>
-      <td>台車の長さ</td>
-      </tr>
-      <tr class="even">
-      <td><span class="math inline"><em>W</em></span></td>
-      <td>台車の幅</td>
-      </tr>
-      </tbody>
-      </table>
-      <p>速度の写像関係は次のとおりである。</p>
-      <p>左前輪：</p>
-      <p><span
-      class="math display">$$V_{FL}=\frac{1}{r}\left(V_x-V_y-\omega(L+W)\right)$$</span></p>
-      <p>右前輪：</p>
-      <p><span
-      class="math display">$$V_{FR}=\frac{1}{r}\left(V_x+V_y+\omega(L+W)\right)$$</span></p>
-      <p>左後輪：</p>
-      <p><span
-      class="math display">$$V_{RL}=\frac{1}{r}\left(V_x+V_y-\omega(L+W)\right)$$</span></p>
-      <p>右後輪：</p>
-      <p><span
-      class="math display">$$V_{RR}=\frac{1}{r}\left(V_x-V_y+\omega(L+W)\right)$$</span></p>
-      <p>メカナムホイールの運動形式と、それに対応する車輪速度の関係を次に示す。</p>
-      <p>前進／後退：</p>
-      <p><span
-      class="math display"><em>V</em><sub><em>F</em><em>L</em></sub> = <em>V</em><sub><em>F</em><em>R</em></sub> = <em>V</em><sub><em>R</em><em>L</em></sub> = <em>V</em><sub><em>R</em><em>R</em></sub> = <em>V</em><sub><em>x</em></sub></span></p>
-      <p>左／右平行移動：</p>
-      <p><span
-      class="math display"><em>V</em><sub><em>F</em><em>L</em></sub> =  − <em>V</em><sub><em>R</em><em>L</em></sub>,   <em>V</em><sub><em>F</em><em>R</em></sub> =  − <em>V</em><sub><em>R</em><em>R</em></sub></span></p>
-      <p>時計回り／反時計回りの旋回：</p>
-      <p><span
-      class="math display"><em>V</em><sub><em>F</em><em>L</em></sub> =  − <em>V</em><sub><em>F</em><em>R</em></sub> =  − <em>V</em><sub><em>R</em><em>L</em></sub> = <em>V</em><sub><em>R</em><em>R</em></sub> = <em>ω</em>(<em>L</em>+<em>W</em>)</span></p>
-      <p>斜め方向の平行移動：</p>
-      <p><span
-      class="math display"><em>V</em><sub><em>x</em></sub> = <em>V</em>cos <em>θ</em>,   <em>V</em><sub><em>y</em></sub> = <em>V</em>sin <em>θ</em></span></p>
-      <p><span class="math display">$$V_{FL}=\frac{1}{r}(V_x-V_y),\qquad
+<h3 id="1-移動台車の分析">1. 移動台車の分析</h3>
+<p>メカナムホイール台車は、全方向駆動を採用する代表的な台車形式である。従来の差動駆動やクローラ駆動と異なり、メカナムホイール台車は任意方向へ独立して移動できるため、高い機動性を備える。特に、高精度と柔軟性を必要とする用途に適している。</p>
+<h4 id="1メカナムホイール台車の特徴">（1）メカナムホイール台車の特徴</h4>
+<p>メカナムホイールの外周には、通常 45° の角度でローラーが取り付けられている。車軸の向きを変えずに、4 輪の回転速度と回転方向を個別に制御することで、前後移動、横移動、その場旋回ができる。</p>
+<h4 id="2制御方法">（2）制御方法</h4>
+<p>各車輪を独立したモータで駆動する。任意の方向へ滑らかに移動するには、各輪の回転速度と回転方向を正確に制御する必要がある。通常は台車の目標運動から逆運動学を用いて各輪の回転速度を求める。</p>
+<p>次の変数を定義する。</p>
+<p><strong>表 1　計算に用いる記号の定義</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>記号</th>
+<th>定義</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline"><em>V</em><sub><em>x</em></sub></span></td>
+<td>x 軸方向の並進速度</td>
+</tr>
+<tr class="even">
+<td><span class="math inline"><em>V</em><sub><em>y</em></sub></span></td>
+<td>y 軸方向の並進速度</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline"><em>ω</em></span></td>
+<td>ロボット中心まわりの角速度</td>
+</tr>
+<tr class="even">
+<td><span class="math inline"><em>r</em></span></td>
+<td>車輪半径</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline"><em>L</em></span></td>
+<td>台車の長さ</td>
+</tr>
+<tr class="even">
+<td><span class="math inline"><em>W</em></span></td>
+<td>台車の幅</td>
+</tr>
+</tbody>
+</table>
+<p>速度の写像関係は次のとおりである。</p>
+<p>左前輪：</p>
+<p><span class="math display">$$V_{FL}=\frac{1}{r}\left(V_x-V_y-\omega(L+W)\right)$$</span></p>
+<p>右前輪：</p>
+<p><span class="math display">$$V_{FR}=\frac{1}{r}\left(V_x+V_y+\omega(L+W)\right)$$</span></p>
+<p>左後輪：</p>
+<p><span class="math display">$$V_{RL}=\frac{1}{r}\left(V_x+V_y-\omega(L+W)\right)$$</span></p>
+<p>右後輪：</p>
+<p><span class="math display">$$V_{RR}=\frac{1}{r}\left(V_x-V_y+\omega(L+W)\right)$$</span></p>
+<p>メカナムホイールの運動形式と、それに対応する車輪速度の関係を次に示す。</p>
+<p>前進／後退：</p>
+<p><span class="math display"><em>V</em><sub><em>F</em><em>L</em></sub> = <em>V</em><sub><em>F</em><em>R</em></sub> = <em>V</em><sub><em>R</em><em>L</em></sub> = <em>V</em><sub><em>R</em><em>R</em></sub> = <em>V</em><sub><em>x</em></sub></span></p>
+<p>左／右平行移動：</p>
+<p><span class="math display"><em>V</em><sub><em>F</em><em>L</em></sub> =  − <em>V</em><sub><em>R</em><em>L</em></sub>,   <em>V</em><sub><em>F</em><em>R</em></sub> =  − <em>V</em><sub><em>R</em><em>R</em></sub></span></p>
+<p>時計回り／反時計回りの旋回：</p>
+<p><span class="math display"><em>V</em><sub><em>F</em><em>L</em></sub> =  − <em>V</em><sub><em>F</em><em>R</em></sub> =  − <em>V</em><sub><em>R</em><em>L</em></sub> = <em>V</em><sub><em>R</em><em>R</em></sub> = <em>ω</em>(<em>L</em>+<em>W</em>)</span></p>
+<p>斜め方向の平行移動：</p>
+<p><span class="math display"><em>V</em><sub><em>x</em></sub> = <em>V</em>cos <em>θ</em>,   <em>V</em><sub><em>y</em></sub> = <em>V</em>sin <em>θ</em></span></p>
+<p><span class="math display">$$V_{FL}=\frac{1}{r}(V_x-V_y),\qquad
       V_{FR}=\frac{1}{r}(V_x+V_y)$$</span></p>
-      <p><span class="math display">$$V_{RL}=\frac{1}{r}(V_x+V_y),\qquad
+<p><span class="math display">$$V_{RL}=\frac{1}{r}(V_x+V_y),\qquad
       V_{RR}=\frac{1}{r}(V_x-V_y)$$</span></p>
-      <p>複合運動（旋回＋平行移動）：</p>
-      <p><span
-      class="math display">$$V_{FL}=\frac{1}{r}\left(V_x-V_y-\omega(L+W)\right)$$</span></p>
-      <p><span
-      class="math display">$$V_{FR}=\frac{1}{r}\left(V_x+V_y+\omega(L+W)\right)$$</span></p>
-      <p><span
-      class="math display">$$V_{RL}=\frac{1}{r}\left(V_x+V_y-\omega(L+W)\right)$$</span></p>
-      <p><span
-      class="math display">$$V_{RR}=\frac{1}{r}\left(V_x-V_y+\omega(L+W)\right)$$</span></p>
-      <h3 id="2-モータ特性の分析">2. モータ特性の分析</h3>
-      <p>モータは移動ロボットの駆動システムにおける中核部品であり、一般的な種類として
+<p>複合運動（旋回＋平行移動）：</p>
+<p><span class="math display">$$V_{FL}=\frac{1}{r}\left(V_x-V_y-\omega(L+W)\right)$$</span></p>
+<p><span class="math display">$$V_{FR}=\frac{1}{r}\left(V_x+V_y+\omega(L+W)\right)$$</span></p>
+<p><span class="math display">$$V_{RL}=\frac{1}{r}\left(V_x+V_y-\omega(L+W)\right)$$</span></p>
+<p><span class="math display">$$V_{RR}=\frac{1}{r}\left(V_x-V_y+\omega(L+W)\right)$$</span></p>
+<h3 id="2-モータ特性の分析">2. モータ特性の分析</h3>
+<p>モータは移動ロボットの駆動システムにおける中核部品であり、一般的な種類として
       DC
       モータ、ステッピングモータ、サーボモータがある。モータの選択は、ロボットの運動性能と制御精度に直接影響する。DC
       モータは構造が簡単で制御しやすく、比較的低コストであるため、移動ロボットで最も一般的に用いられる。その回転速度は電圧に比例し、出力トルクは電流に比例する。</p>
-      <figure><img src="../assets/reports/motor-speed-voltage.jpg" alt="回転速度と電圧の関係"><figcaption>図 1　回転速度と電圧の関係</figcaption></figure>
-
-      <h3 id="3-モータ制御方策および-pid-特性の分析">3.
+<figure><img alt="回転速度と電圧の関係" src="../assets/reports/motor-speed-voltage.jpg"/><figcaption>図 1　回転速度と電圧の関係</figcaption></figure>
+<h3 id="3-モータ制御方策および-pid-特性の分析">3.
       モータ制御方策および PID 特性の分析</h3>
-      <p>モータ制御は、移動ロボットの制御技術における重要な要素である。本プロジェクトでは主に
+<p>モータ制御は、移動ロボットの制御技術における重要な要素である。本プロジェクトでは主に
       PID 制御（比例・積分・微分制御）を用いた。PID
       制御は、比例、積分、微分の 3
       つのパラメータを調整してシステム応答を最適化する、広く利用される制御方策である。移動ロボットでは、モータの速度、位置、方向の制御に
       PID が広く用いられ、滑らかな運動と有効な調整を実現できる。</p>
-      <p><strong>表 2　計算に用いる記号の定義</strong></p>
-      <table>
-      <thead>
-      <tr class="header">
-      <th>記号</th>
-      <th>定義</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr class="odd">
-      <td><span class="math inline"><em>u</em>(<em>t</em>)</span></td>
-      <td>制御器出力</td>
-      </tr>
-      <tr class="even">
-      <td><span class="math inline"><em>e</em>(<em>t</em>)</span></td>
-      <td>誤差</td>
-      </tr>
-      <tr class="odd">
-      <td><span
-      class="math inline"><em>K</em><sub><em>p</em></sub></span></td>
-      <td>比例ゲイン</td>
-      </tr>
-      <tr class="even">
-      <td><span
-      class="math inline"><em>K</em><sub><em>i</em></sub></span></td>
-      <td>積分ゲイン</td>
-      </tr>
-      <tr class="odd">
-      <td><span
-      class="math inline"><em>K</em><sub><em>d</em></sub></span></td>
-      <td>微分ゲイン</td>
-      </tr>
-      </tbody>
-      </table>
-      <p>PID 制御器の出力 <span
-      class="math inline"><em>u</em>(<em>t</em>)</span>
+<p><strong>表 2　計算に用いる記号の定義</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>記号</th>
+<th>定義</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline"><em>u</em>(<em>t</em>)</span></td>
+<td>制御器出力</td>
+</tr>
+<tr class="even">
+<td><span class="math inline"><em>e</em>(<em>t</em>)</span></td>
+<td>誤差</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline"><em>K</em><sub><em>p</em></sub></span></td>
+<td>比例ゲイン</td>
+</tr>
+<tr class="even">
+<td><span class="math inline"><em>K</em><sub><em>i</em></sub></span></td>
+<td>積分ゲイン</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline"><em>K</em><sub><em>d</em></sub></span></td>
+<td>微分ゲイン</td>
+</tr>
+</tbody>
+</table>
+<p>PID 制御器の出力 <span class="math inline"><em>u</em>(<em>t</em>)</span>
       は、比例（P）、積分（I）、微分（D）の各項を組み合わせたものである。</p>
-      <p><span class="math display">$$u(t)=K_p e(t)+K_i\int_0^t
+<p><span class="math display">$$u(t)=K_p e(t)+K_i\int_0^t
       e(\tau)\,d\tau+K_d\frac{de(t)}{dt}$$</span></p>
-      <h3 id="4-組込み制御システムの整理と分析">4.
+<h3 id="4-組込み制御システムの整理と分析">4.
       組込み制御システムの整理と分析</h3>
-      <p>移動ロボットの制御システムでは、組込み制御システムがロボットの知能化と自動化を実現する中核となる。組込み技術の発展に伴い、多くの開発者と研究者が
+<p>移動ロボットの制御システムでは、組込み制御システムがロボットの知能化と自動化を実現する中核となる。組込み技術の発展に伴い、多くの開発者と研究者が
       Arduino
       を組込み制御システムの中心プラットフォームとして選択している。Arduino
       はオープンソースで開発しやすく、広いコミュニティの支援を受けられるため、多くの入門・中級プロジェクトで主要な制御プラットフォームとなっている。</p>
-      <h3 id="5-センサシステムの整理と分析">5.
+<h3 id="5-センサシステムの整理と分析">5.
       センサシステムの整理と分析</h3>
-      <p>移動ロボットにおいて、センサシステムは環境認識、ナビゲーション、障害物回避を実現する中核要素である。赤外線センサ、OpenMV
+<p>移動ロボットにおいて、センサシステムは環境認識、ナビゲーション、障害物回避を実現する中核要素である。赤外線センサ、OpenMV
       カメラ、超音波センサなどは、それぞれ異なる機能と利点を持ち、ロボットに異なる種類の認識情報を提供して、自律的な意思決定と運動制御を支援する。</p>
-      <h4 id="1赤外線センサ">（1）赤外線センサ</h4>
-      <p>本プロジェクトでは、赤外線センサを移動ロボットや自動走行車のライン追従に使用し、地面の黒線または白線を検出して経路を追跡する。</p>
-      <p>動作原理：赤外線センサは赤外光を照射し、地面からの反射信号を検出して表面の性質を判断する。黒色は光を吸収し、白色は光を反射するなど、地面材質によって反射強度が異なるため、黒線や白線を認識し、その結果に基づいてロボットまたは車両の移動方向を調整できる。</p>
-      <h4 id="2openmv-カメラ">（2）OpenMV カメラ</h4>
-      <p>OpenMV
+<h4 id="1赤外線センサ">（1）赤外線センサ</h4>
+<p>本プロジェクトでは、赤外線センサを移動ロボットや自動走行車のライン追従に使用し、地面の黒線または白線を検出して経路を追跡する。</p>
+<p>動作原理：赤外線センサは赤外光を照射し、地面からの反射信号を検出して表面の性質を判断する。黒色は光を吸収し、白色は光を反射するなど、地面材質によって反射強度が異なるため、黒線や白線を認識し、その結果に基づいてロボットまたは車両の移動方向を調整できる。</p>
+<h4 id="2openmv-カメラ">（2）OpenMV カメラ</h4>
+<p>OpenMV
       カメラは、画像処理能力を備えた視覚ベースの知能センサであり、比較的複雑な視覚タスクを実行できる。色認識、物体認識、バーコード読み取り、QR
       コード復号などの簡単な画像処理アルゴリズムを動作させられる。小型の画像処理ユニット（通常は
       ARM
       Cortex-M7）を内蔵し、画像の取得、処理、分析を直接行う。内蔵アルゴリズムにより画像分割、エッジ検出、物体認識などを実行し、シリアルまたは
       I2C を介して処理結果を Arduino
       などのマイクロコントローラへ送信して制御に利用できる。</p>
-      <h4 id="3超音波センサ">（3）超音波センサ</h4>
-      <p>本プロジェクトでは、超音波センサを主に距離測定に使用し、とくにロボットの前方または周囲にある障害物を検出する。</p>
-      <p>具体的な方法：センサが超音波信号を発射すると、波は障害物表面で反射され、受信器が反射エコーを受信する。超音波の伝搬速度（約
+<h4 id="3超音波センサ">（3）超音波センサ</h4>
+<p>本プロジェクトでは、超音波センサを主に距離測定に使用し、とくにロボットの前方または周囲にある障害物を検出する。</p>
+<p>具体的な方法：センサが超音波信号を発射すると、波は障害物表面で反射され、受信器が反射エコーを受信する。超音波の伝搬速度（約
       343 m/s）と飛行時間 <span class="math inline"><em>t</em></span>
       から、障害物までの距離 <span class="math inline"><em>d</em></span>
       を次式で計算する。</p>
-      <p><span class="math display">$$d=\frac{v\,t}{2}$$</span></p>
-      <p>Arduino
+<p><span class="math display">$$d=\frac{v\,t}{2}$$</span></p>
+<p>Arduino
       は超音波センサのトリガ信号を制御し、戻ってくるエコー信号を計測して距離を算出する。</p>
-      <h2 id="三アクチュエータの分析">三、アクチュエータの分析</h2>
-      <p>本章では、授業で扱ったロボットアームの伝達方式と寸法に基づき、機構略図を含む構造分析、順運動学モデル、逆運動学の解法を扱う。</p>
-      <h3 id="1-ロボットアームの構造分析">1.
+<h2 id="三アクチュエータの分析">三、アクチュエータの分析</h2>
+<p>本章では、授業で扱ったロボットアームの伝達方式と寸法に基づき、機構略図を含む構造分析、順運動学モデル、逆運動学の解法を扱う。</p>
+<h3 id="1-ロボットアームの構造分析">1.
       ロボットアームの構造分析</h3>
-      <p>ロボットアームは一般的な自動化アクチュエータであり、工業生産、医療、研究などの分野で広く利用される。基本構造は複数のリンクと関節から構成され、異なる伝達方式によって各自由度の運動を実現する。本節では、授業で検討した伝達方式と寸法に基づいて基本構造を分析する。</p>
-      <h4 id="1ロボットアームの構成">（1）ロボットアームの構成</h4>
-      <p>基本構成要素は次のとおりである。</p>
-      <ul>
-      <li>ベース：ロボットアームの固定部分であり、通常は作業台またはロボット本体に取り付けられる。</li>
-      <li>関節：リンクを接続する可動部であり、回転によってリンクの相対位置を変化させる。</li>
-      <li>リンク：異なる関節を接続する剛体構造であり、力を伝達すると同時にロボットアームの作業空間を規定する。</li>
-      <li>エンドエフェクタ：本プロジェクトではグリッパである。</li>
-      </ul>
-      <h4
-      id="2ロボットアームの伝達方式">（2）ロボットアームの伝達方式</h4>
-      <p>ロボットアームは、サーボを主要な駆動要素として使用できる。サーボ内部のモータ、歯車列、制御回路により、各関節を目標角度へ精密に制御する。サーボの伝達方式によって、ロボットアームの運動精度、速度、負荷能力が異なる。</p>
-      <h4 id="3ロボットアーム構造略図">（3）ロボットアーム構造略図</h4>
-      <p>次の構造図は、ベース、関節、リンク、エンドエフェクタの関係を示す。各関節の自由度と運動方式は、それぞれ異なるサーボによって制御できる。</p>
-      <figure><img src="../assets/reports/arm-structure-corrected.jpg" alt="ロボットアーム構造略図"><figcaption>図 2　ロボットアーム構造略図（原図を反時計回りに 90° 回転して補正）</figcaption></figure>
-
-      <h3 id="2-ロボットアームの順運動学モデル">2.
+<p>ロボットアームは一般的な自動化アクチュエータであり、工業生産、医療、研究などの分野で広く利用される。基本構造は複数のリンクと関節から構成され、異なる伝達方式によって各自由度の運動を実現する。本節では、授業で検討した伝達方式と寸法に基づいて基本構造を分析する。</p>
+<h4 id="1ロボットアームの構成">（1）ロボットアームの構成</h4>
+<p>基本構成要素は次のとおりである。</p>
+<ul>
+<li>ベース：ロボットアームの固定部分であり、通常は作業台またはロボット本体に取り付けられる。</li>
+<li>関節：リンクを接続する可動部であり、回転によってリンクの相対位置を変化させる。</li>
+<li>リンク：異なる関節を接続する剛体構造であり、力を伝達すると同時にロボットアームの作業空間を規定する。</li>
+<li>エンドエフェクタ：本プロジェクトではグリッパである。</li>
+</ul>
+<h4 id="2ロボットアームの伝達方式">（2）ロボットアームの伝達方式</h4>
+<p>ロボットアームは、サーボを主要な駆動要素として使用できる。サーボ内部のモータ、歯車列、制御回路により、各関節を目標角度へ精密に制御する。サーボの伝達方式によって、ロボットアームの運動精度、速度、負荷能力が異なる。</p>
+<h4 id="3ロボットアーム構造略図">（3）ロボットアーム構造略図</h4>
+<p>次の構造図は、ベース、関節、リンク、エンドエフェクタの関係を示す。各関節の自由度と運動方式は、それぞれ異なるサーボによって制御できる。</p>
+<figure><img alt="ロボットアーム構造略図" src="../assets/reports/arm-structure-corrected.jpg"/><figcaption>図 2　ロボットアーム構造略図（原図を反時計回りに 90° 回転して補正）</figcaption></figure>
+<h3 id="2-ロボットアームの順運動学モデル">2.
       ロボットアームの順運動学モデル</h3>
-      <p>順運動学とは、ロボットアームの各関節角または変位、すなわち関節入力を与え、エンドエフェクタの位置と姿勢、すなわち出力を求めることである。各リンクの長さと関節角を用いることで、ロボットアーム先端の位置を計算できる。</p>
-      <h4
-      id="1denavithartenbergdhパラメータ表">（1）Denavit–Hartenberg（DH）パラメータ表</h4>
-      <p>DH
+<p>順運動学では、関節角や関節変位から手先の位置と姿勢を求める。回転関節をもつアームでは、リンク長と関節角を用いて手先位置を計算する。</p>
+<h4 id="1denavithartenbergdhパラメータ表">（1）Denavit–Hartenberg（DH）パラメータ表</h4>
+<p>DH
       パラメータ法は、ロボットアームの運動学モデルで一般的に用いられる方法である。隣接する関節間の座標変換行列を定義して、アームの運動を記述する。各関節の変換行列は、リンク長、リンクねじれ角
-      <span class="math inline"><em>α</em></span>、関節角 <span
-      class="math inline"><em>θ</em></span>、関節オフセットという 4 つの
+      <span class="math inline"><em>α</em></span>、関節角 <span class="math inline"><em>θ</em></span>、関節オフセットという 4 つの
       DH パラメータによって決まる。</p>
-      <p><strong>表 3　DH パラメータ表</strong></p>
-      <table>
-      <thead>
-      <tr class="header">
-      <th><span class="math inline"><em>i</em></span></th>
-      <th><span
-      class="math inline"><em>α</em><sub><em>i</em> − 1</sub></span></th>
-      <th><span
-      class="math inline"><em>a</em><sub><em>i</em> − 1</sub></span></th>
-      <th><span
-      class="math inline"><em>d</em><sub><em>i</em></sub></span></th>
-      <th><span
-      class="math inline"><em>θ</em><sub><em>i</em></sub></span></th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr class="odd">
-      <td>1</td>
-      <td>0</td>
-      <td>0</td>
-      <td>0</td>
-      <td><span class="math inline"><em>θ</em><sub>1</sub></span></td>
-      </tr>
-      <tr class="even">
-      <td>2</td>
-      <td><span class="math inline"><em>α</em><sub>1</sub></span></td>
-      <td><span class="math inline"><em>a</em><sub>1</sub></span></td>
-      <td><span class="math inline"><em>d</em><sub>1</sub></span></td>
-      <td><span class="math inline"><em>θ</em><sub>2</sub></span></td>
-      </tr>
-      <tr class="odd">
-      <td>3</td>
-      <td><span class="math inline"><em>α</em><sub>2</sub></span></td>
-      <td><span class="math inline"><em>a</em><sub>2</sub></span></td>
-      <td><span class="math inline"><em>d</em><sub>2</sub></span></td>
-      <td><span class="math inline"><em>θ</em><sub>3</sub></span></td>
-      </tr>
-      <tr class="even">
-      <td>4</td>
-      <td><span class="math inline"><em>α</em><sub>3</sub></span></td>
-      <td><span class="math inline"><em>a</em><sub>3</sub></span></td>
-      <td><span class="math inline"><em>d</em><sub>3</sub></span></td>
-      <td><span class="math inline"><em>θ</em><sub>4</sub></span></td>
-      </tr>
-      <tr class="odd">
-      <td>5</td>
-      <td><span class="math inline"><em>α</em><sub>4</sub></span></td>
-      <td><span class="math inline"><em>a</em><sub>4</sub></span></td>
-      <td><span class="math inline"><em>d</em><sub>4</sub></span></td>
-      <td><span class="math inline"><em>θ</em><sub>5</sub></span></td>
-      </tr>
-      </tbody>
-      </table>
-      <h4 id="2順運動学方程式">（2）順運動学方程式</h4>
-      <p>4
-      自由度のロボットアームを仮定すると、各関節の変換行列を掛け合わせることで、エンドエフェクタの位置と姿勢を計算できる。隣接する各関節間の座標変換行列
-      <span
-      class="math inline"><em>T</em><sub><em>i</em></sub><sup><em>i</em> − 1</sup></span>
-      に対する順運動学式は、次のように導かれる。</p>
-      <p><span class="math inline"><em>n</em></span>
-      個の関節について、第 1 関節から第 <span
-      class="math inline"><em>n</em></span>
+<p><strong>表 3　DH パラメータ表</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><span class="math inline"><em>i</em></span></th>
+<th><span class="math inline"><em>α</em><sub><em>i</em> − 1</sub></span></th>
+<th><span class="math inline"><em>a</em><sub><em>i</em> − 1</sub></span></th>
+<th><span class="math inline"><em>d</em><sub><em>i</em></sub></span></th>
+<th><span class="math inline"><em>θ</em><sub><em>i</em></sub></span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td><span class="math inline"><em>θ</em><sub>1</sub></span></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><span class="math inline"><em>α</em><sub>1</sub></span></td>
+<td><span class="math inline"><em>a</em><sub>1</sub></span></td>
+<td><span class="math inline"><em>d</em><sub>1</sub></span></td>
+<td><span class="math inline"><em>θ</em><sub>2</sub></span></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><span class="math inline"><em>α</em><sub>2</sub></span></td>
+<td><span class="math inline"><em>a</em><sub>2</sub></span></td>
+<td><span class="math inline"><em>d</em><sub>2</sub></span></td>
+<td><span class="math inline"><em>θ</em><sub>3</sub></span></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><span class="math inline"><em>α</em><sub>3</sub></span></td>
+<td><span class="math inline"><em>a</em><sub>3</sub></span></td>
+<td><span class="math inline"><em>d</em><sub>3</sub></span></td>
+<td><span class="math inline"><em>θ</em><sub>4</sub></span></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><span class="math inline"><em>α</em><sub>4</sub></span></td>
+<td><span class="math inline"><em>a</em><sub>4</sub></span></td>
+<td><span class="math inline"><em>d</em><sub>4</sub></span></td>
+<td><span class="math inline"><em>θ</em><sub>5</sub></span></td>
+</tr>
+</tbody>
+</table>
+<h4 id="2順運動学方程式">（2）順運動学方程式</h4>
+<p>4 自由度アームでは、各関節の同次変換行列を基部から順に掛け合わせることで手先の位置と姿勢を求める。 ここで、<span class="math inline"><em>T</em><sub><em>i</em></sub><sup><em>i</em> − 1</sup></span> を隣接する関節座標系間の同次変換行列とすると、順運動学は次のように表せる。</p>
+<p><span class="math inline"><em>n</em></span>
+      個の関節について、第 1 関節から第 <span class="math inline"><em>n</em></span>
       関節までを用いて先端の姿勢を計算する。第 1
       関節の先端姿勢行列は次式で表される。</p>
-      <p><span class="math display">$$
+<p><span class="math display">$$
       T_1^0=\begin{bmatrix}
       \cos\theta_1 &amp; -\sin\theta_1\cos\alpha_0 &amp;
       \sin\theta_1\sin\alpha_0 &amp; a_0\cos\theta_1\\
@@ -388,11 +335,10 @@
       0 &amp; 0 &amp; 0 &amp; 1
       \end{bmatrix}
       $$</span></p>
-      <figure class="source-formula"><img src="../assets/reports/dh-diagram.jpg" alt="原 PDF に埋め込まれた第1関節変換行列"><figcaption>図 3　原 PDF に埋め込まれた第 1 関節変換行列（上部に MathJax で数式を再構成）</figcaption></figure>
-
-      <p>同様に、第 <span class="math inline"><em>i</em></span>
+<figure class="source-formula"><img alt="原 PDF に埋め込まれた第1関節変換行列" src="../assets/reports/dh-diagram.jpg"/><figcaption>図 3　原 PDF に埋め込まれた第 1 関節変換行列（上部に MathJax で数式を再構成）</figcaption></figure>
+<p>同様に、第 <span class="math inline"><em>i</em></span>
       関節の変換行列は次式となる。</p>
-      <p><span class="math display">$$
+<p><span class="math display">$$
       T_i^{i-1}=\begin{bmatrix}
       \cos\theta_i &amp; -\sin\theta_i\cos\alpha_{i-1} &amp;
       \sin\theta_i\sin\alpha_{i-1} &amp; a_{i-1}\cos\theta_i\\
@@ -402,453 +348,415 @@
       0 &amp; 0 &amp; 0 &amp; 1
       \end{bmatrix}
       $$</span></p>
-      <figure class="source-formula"><img src="../assets/reports/dh-transform.jpg" alt="原 PDF に埋め込まれた第 i 関節変換行列"><figcaption>図 4　原 PDF に埋め込まれた第 i 関節変換行列（上部に MathJax で数式を再構成）</figcaption></figure>
-
-      <p>すべての関節変換行列を掛け合わせると、ロボットアーム先端の姿勢行列が得られる。</p>
-      <p><span
-      class="math display"><em>T</em><sub>0</sub><sup><em>n</em></sup> = <em>T</em><sub>0</sub><sup>1</sup><em>T</em><sub>1</sub><sup>2</sup><em>T</em><sub>2</sub><sup>3</sup>⋯<em>T</em><sub><em>n</em> − 1</sub><sup><em>n</em></sup></span></p>
-      <figure class="source-formula"><img src="../assets/reports/dh-chain.jpg" alt="原 PDF に埋め込まれた変換行列の積"><figcaption>図 5　原 PDF に埋め込まれた変換行列の積（上部に MathJax で数式を再構成）</figcaption></figure>
-
-      <p>各変換行列は DH パラメータから計算され、最終結果 <span
-      class="math inline"><em>T</em></span>
+<figure class="source-formula"><img alt="原 PDF に埋め込まれた第 i 関節変換行列" src="../assets/reports/dh-transform.jpg"/><figcaption>図 4　原 PDF に埋め込まれた第 i 関節変換行列（上部に MathJax で数式を再構成）</figcaption></figure>
+<p>各変換行列を順に掛け合わせると、ベース座標系から見た手先の同次変換行列が得られる。</p>
+<p><span class="math display"><em>T</em><sub>0</sub><sup><em>n</em></sup> = <em>T</em><sub>0</sub><sup>1</sup><em>T</em><sub>1</sub><sup>2</sup><em>T</em><sub>2</sub><sup>3</sup>⋯<em>T</em><sub><em>n</em> − 1</sub><sup><em>n</em></sup></span></p>
+<figure class="source-formula"><img alt="原 PDF に埋め込まれた変換行列の積" src="../assets/reports/dh-chain.jpg"/><figcaption>図 5　原 PDF に埋め込まれた変換行列の積（上部に MathJax で数式を再構成）</figcaption></figure>
+<p>各変換行列は DH パラメータから計算され、最終結果 <span class="math inline"><em>T</em></span>
       がエンドエフェクタの位置と姿勢を与える。</p>
-      <h4 id="3先端位置の計算">（3）先端位置の計算</h4>
-      <ul>
-      <li>位置：エンドエフェクタの <span
-      class="math inline"><em>x</em>, <em>y</em>, <em>z</em></span>
+<h4 id="3先端位置の計算">（3）先端位置の計算</h4>
+<ul>
+<li>位置：エンドエフェクタの <span class="math inline"><em>x</em>, <em>y</em>, <em>z</em></span>
       座標は、変換行列の右上部分から取り出すことができる。</li>
-      <li>姿勢：エンドエフェクタの回転行列は、変換行列の左上部分から取り出すことができる。</li>
-      </ul>
-      <h3 id="3-ロボットアームの逆運動学">3.
+<li>姿勢：エンドエフェクタの回転行列は、変換行列の左上部分から取り出すことができる。</li>
+</ul>
+<h3 id="3-ロボットアームの逆運動学">3.
       ロボットアームの逆運動学</h3>
-      <p>逆運動学とは、エンドエフェクタの目標位置と姿勢を与え、各関節角または変位を求める過程である。通常、ロボットはタスク要求から目標位置を与えられ、それに対応する関節位置を逆運動学で計算する必要があるため、逆運動学はロボットアーム制御の重要な問題である。</p>
-      <p>解法：本授業では幾何学的方法を使用した。具体的な手順は次のとおりである。</p>
-      <h4 id="step-1theta_2-の計算">step 1）<span
-      class="math inline"><em>θ</em><sub>2</sub></span> の計算</h4>
-      <p><span class="math display">$$\cos(\angle
+<p>逆運動学では、目標とする手先の位置と姿勢から各関節の角度や変位を求める。作業の目標は通常、手先の位置と姿勢で与えられるため、これを各関節の指令値に変換する逆運動学がアーム制御の要となる。</p>
+<p>本実習では、以下の手順で幾何学的に逆運動学を解いた。</p>
+<h4 id="step-1theta_2-の計算">step 1）<span class="math inline"><em>θ</em><sub>2</sub></span> の計算</h4>
+<p><span class="math display">$$\cos(\angle
       BAC)=\frac{L_{AC}^2+L_2^2-L_3^2}{2L_{AC}L_2}$$</span></p>
-      <p><span class="math display">$$\cos(\angle
+<p><span class="math display">$$\cos(\angle
       CAC')=\frac{L_{C'C}}{L_{AC}}$$</span></p>
-      <p><span class="math inline"><em>θ</em><sub>2</sub></span> が第 1
-      位相、<span
-      class="math inline"><em>θ</em><sub>2</sub> ∈ [0<sup>∘</sup>,90<sup>∘</sup>]</span>
-      にある場合：</p>
-      <p><span
-      class="math display"><em>θ</em><sub>2</sub> = ∠<em>C</em><em>A</em><em>C</em>′ + ∠<em>B</em><em>A</em><em>C</em></span></p>
-      <p><span class="math inline"><em>θ</em><sub>2</sub></span> が第 2
-      位相、<span
-      class="math inline"><em>θ</em><sub>2</sub> ∈ [90<sup>∘</sup>,180<sup>∘</sup>]</span>
-      にある場合：</p>
-      <p><span
-      class="math display"><em>θ</em><sub>2</sub> = 180<sup>∘</sup> − (∠<em>C</em><em>A</em><em>C</em>′−∠<em>B</em><em>A</em><em>C</em>)</span></p>
-      <h4 id="step-2theta_3-の計算">step 2）<span
-      class="math inline"><em>θ</em><sub>3</sub></span> の計算</h4>
-      <p><span
-      class="math display"><em>θ</em><sub>3</sub> = 180<sup>∘</sup> − ∠<em>A</em><em>B</em><em>C</em></span></p>
-      <p><span class="math display">$$\cos(\angle
+<p><span class="math inline"><em>θ</em><sub>2</sub></span> が次の範囲にある場合：<span class="math inline"><em>θ</em><sub>2</sub> ∈ [0<sup>∘</sup>,90<sup>∘</sup>]</span></p>
+<p><span class="math display"><em>θ</em><sub>2</sub> = ∠<em>C</em><em>A</em><em>C</em>′ + ∠<em>B</em><em>A</em><em>C</em></span></p>
+<p><span class="math inline"><em>θ</em><sub>2</sub></span> が次の範囲にある場合：<span class="math inline"><em>θ</em><sub>2</sub> ∈ [90<sup>∘</sup>,180<sup>∘</sup>]</span></p>
+<p><span class="math display"><em>θ</em><sub>2</sub> = 180<sup>∘</sup> − (∠<em>C</em><em>A</em><em>C</em>′−∠<em>B</em><em>A</em><em>C</em>)</span></p>
+<h4 id="step-2theta_3-の計算">step 2）<span class="math inline"><em>θ</em><sub>3</sub></span> の計算</h4>
+<p><span class="math display"><em>θ</em><sub>3</sub> = 180<sup>∘</sup> − ∠<em>A</em><em>B</em><em>C</em></span></p>
+<p><span class="math display">$$\cos(\angle
       ABC)=\frac{L_2^2+L_3^2-L_{BC}^2}{2L_2L_3}$$</span></p>
-      <p>点 C
-      が異なる位相にある場合は、方向に応じて符号を調整する必要がある。</p>
-      <h4 id="step-3theta_4-の計算">step 3）<span
-      class="math inline"><em>θ</em><sub>4</sub></span> の計算</h4>
-      <p><span
-      class="math display"><em>θ</em><sub>4</sub> = 180<sup>∘</sup> − ∠<em>B</em><em>C</em><em>D</em></span></p>
-      <p><span
-      class="math display">$$k_{AB}=\frac{y_B-y_A}{x_B-x_A},\qquad
+<p>点 C が位置する象限と線分の向きに応じて符号を選ぶ。</p>
+<h4 id="step-3theta_4-の計算">step 3）<span class="math inline"><em>θ</em><sub>4</sub></span> の計算</h4>
+<p><span class="math display"><em>θ</em><sub>4</sub> = 180<sup>∘</sup> − ∠<em>B</em><em>C</em><em>D</em></span></p>
+<p><span class="math display">$$k_{AB}=\frac{y_B-y_A}{x_B-x_A},\qquad
       k_{BC}=\frac{y_C-y_B}{x_C-x_B}$$</span></p>
-      <p>以上の逆運動学の手順により、指定された姿勢における各関節角を計算できる。</p>
-      <h2 id="四総合実践レポート">四、総合実践レポート</h2>
-      <h3 id="1-タスク分解">1. タスク分解</h3>
-      <h4
-      id="1ロボットアームと台車の確認">（1）ロボットアームと台車の確認</h4>
-      <p>台車が軌道に沿って滑らかに走行できることを確認し、グリッパが物料を正確に把持できるかを試験する。カメラ、赤外線センサ、超音波センサなどが正常に動作することを確認する。</p>
-      <h4 id="2ライン追従タスク">（2）ライン追従タスク</h4>
-      <p>ロボットが地面の黒線に沿って走行し、経路からずれた場合に自動的に補正できることを確認する。</p>
-      <h4 id="3物料点到達後の停止">（3）物料点到達後の停止</h4>
-      <p>超音波測距によって物料位置を認識し、その位置で停止する。</p>
-      <h4 id="4物料認識タスク">（4）物料認識タスク</h4>
-      <p>OpenMV
+<p>以上の式から、指定した手先の位置と姿勢に対応する各関節角が得られる。</p>
+<h2 id="四総合実践レポート">四、総合実践レポート</h2>
+<h3 id="1-タスク分解">1. タスク分解</h3>
+<h4 id="1ロボットアームと台車の確認">（1）ロボットアームと台車の確認</h4>
+<p>台車が軌道に沿って滑らかに走行できることを確認し、グリッパが物料を正確に把持できるかを試験する。カメラ、赤外線センサ、超音波センサなどが正常に動作することを確認する。</p>
+<h4 id="2ライン追従タスク">（2）ライン追従タスク</h4>
+<p>ロボットが地面の黒線に沿って走行し、経路からずれた場合に自動的に補正できることを確認する。</p>
+<h4 id="3物料点到達後の停止">（3）物料点到達後の停止</h4>
+<p>超音波測距によって物料位置を認識し、その位置で停止する。</p>
+<h4 id="4物料認識タスク">（4）物料認識タスク</h4>
+<p>OpenMV
       カメラで物料の色（赤、青、緑）を認識し、認識した色情報をタスクキューへ保存する。</p>
-      <h4
-      id="5ロボットアームによる物料の把持配置">（5）ロボットアームによる物料の把持／配置</h4>
-      <p>ロボットアームを制御し、物料を正確に把持・配置する。</p>
-      <h4 id="6文字書きタスク">（6）文字書きタスク</h4>
-      <p>最後の物料の色情報（赤、青、緑）を保持し、ロボットアームの文字書きモジュールを制御して、赤なら「十」、青なら「T」、緑なら「二」を筆記台に書く。</p>
-      <p><strong>表 4　タスク分解表</strong></p>
-      <table>
-      <thead>
-      <tr class="header">
-      <th>段階</th>
-      <th>タスク</th>
-      <th>主要技術</th>
-      <th>目標</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr class="odd">
-      <td>準備段階</td>
-      <td>装置の動作状態を確認</td>
-      <td>装置試験、コードのデバッグ</td>
-      <td>装置の正常動作を確保</td>
-      </tr>
-      <tr class="even">
-      <td>ライン追従</td>
-      <td>各物料点までラインを追従</td>
-      <td>ライン認識、偏差調整</td>
-      <td>物料点へ正確に到達</td>
-      </tr>
-      <tr class="odd">
-      <td>物料認識と把持</td>
-      <td>物料色を認識して把持</td>
-      <td>OpenMV 画像処理、ロボットアーム制御</td>
-      <td>物料を正確に認識・把持</td>
-      </tr>
-      <tr class="even">
-      <td>物料搬送と配置</td>
-      <td>対応する物料台へ搬送</td>
-      <td>経路計画、ロボットアーム操作</td>
-      <td>物料を正しく配置</td>
-      </tr>
-      <tr class="odd">
-      <td>文字書き</td>
-      <td>最後の物料色に応じて文字を書く</td>
-      <td>文字書きモジュール制御</td>
-      <td>色に対応する文字を正しく書く</td>
-      </tr>
-      </tbody>
-      </table>
-      <h3 id="2-役割分担">2. 役割分担</h3>
-      <h4 id="1氏名賀詩璐">（1）氏名：賀詩璐</h4>
-      <p>主な担当：</p>
-      <ul>
-      <li>プロジェクト全体の調整と進捗管理を担当し、各タスクを期限内に完了させる。</li>
-      <li>各モジュールの統合とシステムデバッグを担当し、システム全体の協調動作を確保する。</li>
-      <li>タスク実行中の障害切り分けを担当し、システムが故障なく動作するようにする。</li>
-      </ul>
-      <h4 id="2氏名李振興">（2）氏名：李振興</h4>
-      <p>主な担当：</p>
-      <ul>
-      <li>ロボットの軌道に沿ったライン追従を担当し、タスク要求に従って始点から各物料点へ到達できるようにする。</li>
-      <li>PID
+<h4 id="5ロボットアームによる物料の把持配置">（5）ロボットアームによる物料の把持／配置</h4>
+<p>ロボットアームを制御し、物料を正確に把持・配置する。</p>
+<h4 id="6文字書きタスク">（6）文字書きタスク</h4>
+<p>最後の物料の色情報（赤、青、緑）を保持し、ロボットアームの文字書きモジュールを制御して、赤なら「十」、青なら「T」、緑なら「二」を筆記台に書く。</p>
+<p><strong>表 4　タスク分解表</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>段階</th>
+<th>タスク</th>
+<th>主要技術</th>
+<th>目標</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>準備段階</td>
+<td>装置の動作状態を確認</td>
+<td>装置試験、コードのデバッグ</td>
+<td>装置の正常動作を確保</td>
+</tr>
+<tr class="even">
+<td>ライン追従</td>
+<td>各物料点までラインを追従</td>
+<td>ライン認識、偏差調整</td>
+<td>物料点へ正確に到達</td>
+</tr>
+<tr class="odd">
+<td>物料認識と把持</td>
+<td>物料色を認識して把持</td>
+<td>OpenMV 画像処理、ロボットアーム制御</td>
+<td>物料を正確に認識・把持</td>
+</tr>
+<tr class="even">
+<td>物料搬送と配置</td>
+<td>対応する物料台へ搬送</td>
+<td>経路計画、ロボットアーム操作</td>
+<td>物料を正しく配置</td>
+</tr>
+<tr class="odd">
+<td>文字書き</td>
+<td>最後の物料色に応じて文字を書く</td>
+<td>文字書きモジュール制御</td>
+<td>色に対応する文字を正しく書く</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-役割分担">2. 役割分担</h3>
+<h4 id="1氏名賀詩璐">（1）氏名：賀詩璐</h4>
+<p>主な担当：</p>
+<ul>
+<li>プロジェクト全体の調整と進捗管理を担当し、各タスクを期限内に完了させる。</li>
+<li>各モジュールの統合とシステムデバッグを担当し、システム全体の協調動作を確保する。</li>
+<li>タスク実行中の障害切り分けを担当し、システムが故障なく動作するようにする。</li>
+</ul>
+<h4 id="2氏名李振興">（2）氏名：李振興</h4>
+<p>主な担当：</p>
+<ul>
+<li>ロボットの軌道に沿ったライン追従を担当し、タスク要求に従って始点から各物料点へ到達できるようにする。</li>
+<li>PID
       制御アルゴリズムの調整を担当し、ライン追従を最適化して、軌道上を滑らかに走行できるようにする。</li>
-      <li>ロボットアームの制御を担当し、物料を正確に把持、搬送、配置できるようにする。</li>
-      </ul>
-      <h4 id="3氏名林芝叶">（3）氏名：林芝叶</h4>
-      <p>主な担当：</p>
-      <ul>
-      <li>文字書きモジュールの操作を担当し、最後の物料搬送後に、その物料の色名を正確に書けるようにする。</li>
-      <li>ロボットアームの動作調整を担当し、各ステップの正確さを確保する。</li>
-      <li>物料色の初期認識を担当し、色情報をロボットアーム班へ伝達して、物料を正しく把持できるようにする。</li>
-      </ul>
-      <h3 id="3-実装過程">3. 実装過程</h3>
-      <p>本節では、タスクの説明、技術経路と方策、中心プログラムのロジック、実際に得られた結果を扱う。</p>
-      <h4 id="1タスクの説明">（1）タスクの説明</h4>
-      <p>本プロジェクトの主な目的は、ロボットを制御して所定の軌道上で複数のタスクを完了させることである。始点から各物料点まで軌道に沿って移動し、物料の色を認識し、くじ引きで決められた順序に従って指定位置まで搬送し、最後に筆記台で最後の物料の色を書く。具体的なタスク分解は次のとおりである。</p>
-      <ul>
-      <li>経路ナビゲーション：始点（A）を出発し、軌道に沿って異なる物料点（B）へ向かう。</li>
-      <li>物料認識：カメラで物料の色（赤、青、緑）を認識する。</li>
-      <li>物料搬送：くじ引きで指定された順序に従い、物料を対応する物料台（C、D、E）へ搬送する。</li>
-      <li>文字書き：最後の物料の色情報を書き、指定された筆記台（F）に置く。</li>
-      <li>終点への帰還：タスク完了後、始点へ戻る。</li>
-      </ul>
-      <h4 id="2技術経路と方策">（2）技術経路と方策</h4>
-      <p>本プロジェクトの技術的な実装経路は、主にロボットのハードウェア制御、ソフトウェア制御、モジュール間連携を中心に構成され、次の要点を含む。</p>
-      <h5 id="経路計画とナビゲーション">経路計画とナビゲーション</h5>
-      <ul>
-      <li>センサ選択：OpenMV
+<li>ロボットアームの制御を担当し、物料を正確に把持、搬送、配置できるようにする。</li>
+</ul>
+<h4 id="3氏名林芝叶">（3）氏名：林芝叶</h4>
+<p>主な担当：</p>
+<ul>
+<li>文字書きモジュールの操作を担当し、最後の物料搬送後に、その物料の色名を正確に書けるようにする。</li>
+<li>ロボットアームの動作調整を担当し、各ステップの正確さを確保する。</li>
+<li>物料色の初期認識を担当し、色情報をロボットアーム班へ伝達して、物料を正しく把持できるようにする。</li>
+</ul>
+<h3 id="3-実装過程">3. 実装過程</h3>
+<p>本節では、タスクの説明、技術経路と方策、中心プログラムのロジック、実際に得られた結果を扱う。</p>
+<h4 id="1タスクの説明">（1）タスクの説明</h4>
+<p>本プロジェクトの主な目的は、ロボットを制御して所定の軌道上で複数のタスクを完了させることである。始点から各物料点まで軌道に沿って移動し、物料の色を認識し、くじ引きで決められた順序に従って指定位置まで搬送し、最後に筆記台で最後の物料の色を書く。具体的なタスク分解は次のとおりである。</p>
+<ul>
+<li>経路ナビゲーション：始点（A）を出発し、軌道に沿って異なる物料点（B）へ向かう。</li>
+<li>物料認識：カメラで物料の色（赤、青、緑）を認識する。</li>
+<li>物料搬送：くじ引きで指定された順序に従い、物料を対応する物料台（C、D、E）へ搬送する。</li>
+<li>文字書き：最後の物料の色情報を書き、指定された筆記台（F）に置く。</li>
+<li>終点への帰還：タスク完了後、始点へ戻る。</li>
+</ul>
+<h4 id="2技術経路と方策">（2）技術経路と方策</h4>
+<p>本プロジェクトの技術的な実装経路は、主にロボットのハードウェア制御、ソフトウェア制御、モジュール間連携を中心に構成され、次の要点を含む。</p>
+<h5 id="経路計画とナビゲーション">経路計画とナビゲーション</h5>
+<ul>
+<li>センサ選択：OpenMV
       視覚センサをナビゲーションの主要手段として使用し、ロボットが軌道を認識できるようにする。</li>
-      <li>PID 調整：正確なライン追従のために PID
+<li>PID 調整：正確なライン追従のために PID
       制御アルゴリズムを用いて走行安定性を調整し、軌道に沿った滑らかで正確な走行を確保する。</li>
-      </ul>
-      <h5 id="物料認識と把持">物料認識と把持</h5>
-      <ul>
-      <li><p>センサ選択：OpenMV
+</ul>
+<h5 id="物料認識と把持">物料認識と把持</h5>
+<ul>
+<li><p>センサ選択：OpenMV
       カメラで物料色をリアルタイムに認識する。</p></li>
-      <li><p>色認識アルゴリズム：画像処理によって赤、青、緑を認識し、得られた色情報をタスクキューに保存する。</p></li>
-      <li><p>ロボットアーム制御：色情報に従って対応する物料を把持する。把持成功後はフィードバック信号を経路計画モジュールへ送り、規定の順序で正しく搬送できるようにする。</p></li>
-      </ul>
-      <h5 id="物料搬送と配置">物料搬送と配置</h5>
-      <ul>
-      <li>搬送経路計画：経路計画アルゴリズムにより、指定された物料台（C、D、E）へ正確に到達する。</li>
-      <li>ロボットアームによる正確な配置：目標の物料台に到達後、物料が落下またはずれないよう、アームで指定位置へ正確に配置する。</li>
-      </ul>
-      <h5 id="文字書きタスク">文字書きタスク</h5>
-      <ul>
-      <li>文字書きモジュール制御：タスクの最後に、最後の物料の色情報を書き、筆記台（F）に「十」、「T」、「二」のいずれかを正確に書く。</li>
-      <li>フィードバックと帰還：文字書き完了後、ロボットは始点へ戻ってタスクを終了する。</li>
-      </ul>
-      <h5 id="時間と障害対応の最適化">時間と障害対応の最適化</h5>
-      <ul>
-      <li>時間最適化：各タスク段階で経路選択を最適化し、動作回数を減らすことで、実行時間を短縮する。</li>
-      <li>障害復旧：色を認識できない、軌道から外れるなどの問題が発生した場合、再認識や経路修正など、あらかじめ設定した緊急動作を実行する。</li>
-      </ul>
-      <h4
-      id="3中心プログラムのロジック">（3）中心プログラムのロジック</h4>
-      <p>中心プログラムは次のモジュールに分かれ、それぞれが特定の機能を実装する。各モジュールを協調動作させることで、タスク全体を完了する。</p>
-      <h5 id="経路ライン追従モジュール">経路ライン追従モジュール</h5>
-      <p>コードのロジック：</p>
-      <ol type="1">
-      <li><code>cx_total</code> と <code>cy_total</code> の先頭
+<li><p>色認識アルゴリズム：画像処理によって赤、青、緑を認識し、得られた色情報をタスクキューに保存する。</p></li>
+<li><p>ロボットアーム制御：色情報に従って対応する物料を把持する。把持成功後はフィードバック信号を経路計画モジュールへ送り、規定の順序で正しく搬送できるようにする。</p></li>
+</ul>
+<h5 id="物料搬送と配置">物料搬送と配置</h5>
+<ul>
+<li>搬送経路計画：経路計画アルゴリズムにより、指定された物料台（C、D、E）へ正確に到達する。</li>
+<li>ロボットアームによる正確な配置：目標の物料台に到達後、物料が落下またはずれないよう、アームで指定位置へ正確に配置する。</li>
+</ul>
+<h5 id="文字書きタスク">文字書きタスク</h5>
+<ul>
+<li>文字書きモジュール制御：タスクの最後に、最後の物料の色情報を書き、筆記台（F）に「十」、「T」、「二」のいずれかを正確に書く。</li>
+<li>フィードバックと帰還：文字書き完了後、ロボットは始点へ戻ってタスクを終了する。</li>
+</ul>
+<h5 id="時間と障害対応の最適化">時間と障害対応の最適化</h5>
+<ul>
+<li>時間最適化：各タスク段階で経路選択を最適化し、動作回数を減らすことで、実行時間を短縮する。</li>
+<li>障害復旧：色を認識できない、軌道から外れるなどの問題が発生した場合、再認識や経路修正など、あらかじめ設定した緊急動作を実行する。</li>
+</ul>
+<h4 id="3中心プログラムのロジック">（3）中心プログラムのロジック</h4>
+<p>中心プログラムは次のモジュールに分かれ、それぞれが特定の機能を実装する。各モジュールを協調動作させることで、タスク全体を完了する。</p>
+<h5 id="経路ライン追従モジュール">経路ライン追従モジュール</h5>
+<p>コードのロジック：</p>
+<ol type="1">
+<li><code>cx_total</code> と <code>cy_total</code> の先頭
       <code>cxy_num // 4</code>
       個の点を集計し、黒線全体の中心点を計算する。</li>
-      <li>黒線の最後の検出点 <code>cx_total[cxy_num - 1]</code>
+<li>黒線の最後の検出点 <code>cx_total[cxy_num - 1]</code>
       を画像中心と比較し、PID 制御で補正する。</li>
-      </ol>
-      <p>コードの一部：</p>
-      <div class="sourceCode" id="cb1"><pre
-      class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 領域ごとに黒線の中心を探索</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>block_count <span class="op">=</span> <span class="dv">10</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>block_height <span class="op">=</span> gray_channel.height() <span class="op">//</span> block_count</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>cx_total <span class="op">=</span> []</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>cy_total <span class="op">=</span> []</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>cxy_num <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(block_count):</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    y_start <span class="op">=</span> i <span class="op">*</span> block_height</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    block <span class="op">=</span> gray_channel.copy()</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    block.crop(roi<span class="op">=</span>(<span class="dv">0</span>, y_start, gray_channel.width(), block_height))</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    blobs <span class="op">=</span> block.find_blobs([(<span class="dv">0</span>, <span class="dv">0</span>)], area_threshold<span class="op">=</span><span class="dv">200</span>)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> blobs:</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>        blob <span class="op">=</span> blobs[<span class="dv">0</span>]  <span class="co"># 最初の黒線領域を使用</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>        cx_total.append(blob.cx())</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>        cy_total.append(blob.cy() <span class="op">+</span> y_start)</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>        cxy_num <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># 黒線の中心を計算</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> cxy_num:</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    cx_average <span class="op">=</span> <span class="bu">sum</span>(cx_total[:cxy_num <span class="op">//</span> <span class="dv">4</span>]) <span class="op">//</span> <span class="bu">max</span>(<span class="dv">1</span>, (cxy_num <span class="op">//</span> <span class="dv">4</span>))</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    gray_channel.draw_cross(</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        cx_average,</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        <span class="bu">sum</span>(cy_total[:cxy_num <span class="op">//</span> <span class="dv">4</span>]) <span class="op">//</span> <span class="bu">max</span>(<span class="dv">1</span>, (cxy_num <span class="op">//</span> <span class="dv">4</span>))</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div>
-      <div class="sourceCode" id="cb2"><pre
-      class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># PID 制御量を計算</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>turn_output <span class="op">=</span> pid_turn.compute(</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    gray_channel.width() <span class="op">//</span> <span class="dv">2</span>,</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    cx_average <span class="cf">if</span> cxy_num <span class="cf">else</span> <span class="dv">0</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>x_output <span class="op">=</span> pid_x.compute(</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    gray_channel.width() <span class="op">//</span> <span class="dv">2</span>,</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    cx_total[<span class="op">-</span><span class="dv">1</span>] <span class="cf">if</span> cxy_num <span class="cf">else</span> <span class="dv">0</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 台車を制御</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>vx <span class="op">=</span> <span class="bu">max</span>(<span class="dv">300</span>, <span class="dv">477</span> <span class="op">-</span> <span class="bu">abs</span>(turn_output) <span class="op">*</span> <span class="fl">1.5</span>)  <span class="co"># 前進速度を動的に調整</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>send_to_chassis(vx, x_output, turn_output)</span></code></pre></div>
-      <h5 id="色認識モジュール">色認識モジュール</h5>
-      <p>コードのロジック：</p>
-      <ol type="1">
-      <li>色しきい値の定義：赤、青、緑の色範囲（しきい値）を設定し、画像内の特定色領域を抽出する。</li>
-      <li>色領域の検出：<code>find_blobs</code>
+</ol>
+<p>コードの一部：</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="co"># 領域ごとに黒線の中心を探索</span></span>
+<span id="cb1-2"><a aria-hidden="true" href="#cb1-2" tabindex="-1"></a>block_count <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb1-3"><a aria-hidden="true" href="#cb1-3" tabindex="-1"></a>block_height <span class="op">=</span> gray_channel.height() <span class="op">//</span> block_count</span>
+<span id="cb1-4"><a aria-hidden="true" href="#cb1-4" tabindex="-1"></a>cx_total <span class="op">=</span> []</span>
+<span id="cb1-5"><a aria-hidden="true" href="#cb1-5" tabindex="-1"></a>cy_total <span class="op">=</span> []</span>
+<span id="cb1-6"><a aria-hidden="true" href="#cb1-6" tabindex="-1"></a>cxy_num <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-7"><a aria-hidden="true" href="#cb1-7" tabindex="-1"></a></span>
+<span id="cb1-8"><a aria-hidden="true" href="#cb1-8" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(block_count):</span>
+<span id="cb1-9"><a aria-hidden="true" href="#cb1-9" tabindex="-1"></a>    y_start <span class="op">=</span> i <span class="op">*</span> block_height</span>
+<span id="cb1-10"><a aria-hidden="true" href="#cb1-10" tabindex="-1"></a>    block <span class="op">=</span> gray_channel.copy()</span>
+<span id="cb1-11"><a aria-hidden="true" href="#cb1-11" tabindex="-1"></a>    block.crop(roi<span class="op">=</span>(<span class="dv">0</span>, y_start, gray_channel.width(), block_height))</span>
+<span id="cb1-12"><a aria-hidden="true" href="#cb1-12" tabindex="-1"></a>    blobs <span class="op">=</span> block.find_blobs([(<span class="dv">0</span>, <span class="dv">0</span>)], area_threshold<span class="op">=</span><span class="dv">200</span>)</span>
+<span id="cb1-13"><a aria-hidden="true" href="#cb1-13" tabindex="-1"></a>    <span class="cf">if</span> blobs:</span>
+<span id="cb1-14"><a aria-hidden="true" href="#cb1-14" tabindex="-1"></a>        blob <span class="op">=</span> blobs[<span class="dv">0</span>]  <span class="co"># 最初の黒線領域を使用</span></span>
+<span id="cb1-15"><a aria-hidden="true" href="#cb1-15" tabindex="-1"></a>        cx_total.append(blob.cx())</span>
+<span id="cb1-16"><a aria-hidden="true" href="#cb1-16" tabindex="-1"></a>        cy_total.append(blob.cy() <span class="op">+</span> y_start)</span>
+<span id="cb1-17"><a aria-hidden="true" href="#cb1-17" tabindex="-1"></a>        cxy_num <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb1-18"><a aria-hidden="true" href="#cb1-18" tabindex="-1"></a></span>
+<span id="cb1-19"><a aria-hidden="true" href="#cb1-19" tabindex="-1"></a><span class="co"># 黒線の中心を計算</span></span>
+<span id="cb1-20"><a aria-hidden="true" href="#cb1-20" tabindex="-1"></a><span class="cf">if</span> cxy_num:</span>
+<span id="cb1-21"><a aria-hidden="true" href="#cb1-21" tabindex="-1"></a>    cx_average <span class="op">=</span> <span class="bu">sum</span>(cx_total[:cxy_num <span class="op">//</span> <span class="dv">4</span>]) <span class="op">//</span> <span class="bu">max</span>(<span class="dv">1</span>, (cxy_num <span class="op">//</span> <span class="dv">4</span>))</span>
+<span id="cb1-22"><a aria-hidden="true" href="#cb1-22" tabindex="-1"></a>    gray_channel.draw_cross(</span>
+<span id="cb1-23"><a aria-hidden="true" href="#cb1-23" tabindex="-1"></a>        cx_average,</span>
+<span id="cb1-24"><a aria-hidden="true" href="#cb1-24" tabindex="-1"></a>        <span class="bu">sum</span>(cy_total[:cxy_num <span class="op">//</span> <span class="dv">4</span>]) <span class="op">//</span> <span class="bu">max</span>(<span class="dv">1</span>, (cxy_num <span class="op">//</span> <span class="dv">4</span>))</span>
+<span id="cb1-25"><a aria-hidden="true" href="#cb1-25" tabindex="-1"></a>    )</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="co"># PID 制御量を計算</span></span>
+<span id="cb2-2"><a aria-hidden="true" href="#cb2-2" tabindex="-1"></a>turn_output <span class="op">=</span> pid_turn.compute(</span>
+<span id="cb2-3"><a aria-hidden="true" href="#cb2-3" tabindex="-1"></a>    gray_channel.width() <span class="op">//</span> <span class="dv">2</span>,</span>
+<span id="cb2-4"><a aria-hidden="true" href="#cb2-4" tabindex="-1"></a>    cx_average <span class="cf">if</span> cxy_num <span class="cf">else</span> <span class="dv">0</span></span>
+<span id="cb2-5"><a aria-hidden="true" href="#cb2-5" tabindex="-1"></a>)</span>
+<span id="cb2-6"><a aria-hidden="true" href="#cb2-6" tabindex="-1"></a>x_output <span class="op">=</span> pid_x.compute(</span>
+<span id="cb2-7"><a aria-hidden="true" href="#cb2-7" tabindex="-1"></a>    gray_channel.width() <span class="op">//</span> <span class="dv">2</span>,</span>
+<span id="cb2-8"><a aria-hidden="true" href="#cb2-8" tabindex="-1"></a>    cx_total[<span class="op">-</span><span class="dv">1</span>] <span class="cf">if</span> cxy_num <span class="cf">else</span> <span class="dv">0</span></span>
+<span id="cb2-9"><a aria-hidden="true" href="#cb2-9" tabindex="-1"></a>)</span>
+<span id="cb2-10"><a aria-hidden="true" href="#cb2-10" tabindex="-1"></a></span>
+<span id="cb2-11"><a aria-hidden="true" href="#cb2-11" tabindex="-1"></a><span class="co"># 台車を制御</span></span>
+<span id="cb2-12"><a aria-hidden="true" href="#cb2-12" tabindex="-1"></a>vx <span class="op">=</span> <span class="bu">max</span>(<span class="dv">300</span>, <span class="dv">477</span> <span class="op">-</span> <span class="bu">abs</span>(turn_output) <span class="op">*</span> <span class="fl">1.5</span>)  <span class="co"># 前進速度を動的に調整</span></span>
+<span id="cb2-13"><a aria-hidden="true" href="#cb2-13" tabindex="-1"></a>send_to_chassis(vx, x_output, turn_output)</span></code></pre></div>
+<h5 id="色認識モジュール">色認識モジュール</h5>
+<p>コードのロジック：</p>
+<ol type="1">
+<li>色しきい値の定義：赤、青、緑の色範囲（しきい値）を設定し、画像内の特定色領域を抽出する。</li>
+<li>色領域の検出：<code>find_blobs</code>
       でしきい値条件を満たす領域を検索し、<code>pixels_threshold</code>
       と <code>area_threshold</code> によって小面積領域を除外する。</li>
-      <li>検出結果：赤、青、緑の領域をそれぞれ
+<li>検出結果：赤、青、緑の領域をそれぞれ
       <code>blobs_red</code>、<code>blobs_blue</code>、<code>blobs_green</code>
       に保存し、後続処理で使用する。</li>
-      </ol>
-      <p>コードの一部：</p>
-      <div class="sourceCode" id="cb3"><pre
-      class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 色検出パラメータ</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>red_threshold <span class="op">=</span> [(<span class="dv">0</span>, <span class="dv">100</span>, <span class="dv">15</span>, <span class="dv">127</span>, <span class="dv">15</span>, <span class="dv">127</span>)]            <span class="co"># 赤のしきい値</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>blue_threshold <span class="op">=</span> [(<span class="dv">0</span>, <span class="dv">120</span>, <span class="op">-</span><span class="dv">127</span>, <span class="dv">127</span>, <span class="op">-</span><span class="dv">127</span>, <span class="op">-</span><span class="dv">15</span>)]       <span class="co"># 青のしきい値</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>green_threshold <span class="op">=</span> [(<span class="dv">0</span>, <span class="dv">100</span>, <span class="op">-</span><span class="dv">127</span>, <span class="op">-</span><span class="dv">15</span>, <span class="op">-</span><span class="dv">127</span>, <span class="dv">127</span>)]      <span class="co"># 緑のしきい値</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 色検出</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>blobs_red <span class="op">=</span> img_copy.find_blobs(</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    red_threshold, pixels_threshold<span class="op">=</span><span class="dv">200</span>,</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    area_threshold<span class="op">=</span><span class="dv">200</span>, merge<span class="op">=</span><span class="va">True</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
-      <div class="sourceCode" id="cb4"><pre
-      class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>blobs_blue <span class="op">=</span> img_copy.find_blobs(</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    blue_threshold, pixels_threshold<span class="op">=</span><span class="dv">200</span>,</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    area_threshold<span class="op">=</span><span class="dv">200</span>, merge<span class="op">=</span><span class="va">True</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>blobs_green <span class="op">=</span> img_copy.find_blobs(</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    green_threshold, pixels_threshold<span class="op">=</span><span class="dv">200</span>,</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    area_threshold<span class="op">=</span><span class="dv">200</span>, merge<span class="op">=</span><span class="va">True</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
-      <h5
-      id="ロボットアーム制御モジュール">ロボットアーム制御モジュール</h5>
-      <p>コードのロジック：</p>
-      <ol type="1">
-      <li>コマンド解析：<code>data_3bit</code>
+</ol>
+<p>コードの一部：</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="co"># 色検出パラメータ</span></span>
+<span id="cb3-2"><a aria-hidden="true" href="#cb3-2" tabindex="-1"></a>red_threshold <span class="op">=</span> [(<span class="dv">0</span>, <span class="dv">100</span>, <span class="dv">15</span>, <span class="dv">127</span>, <span class="dv">15</span>, <span class="dv">127</span>)]            <span class="co"># 赤のしきい値</span></span>
+<span id="cb3-3"><a aria-hidden="true" href="#cb3-3" tabindex="-1"></a>blue_threshold <span class="op">=</span> [(<span class="dv">0</span>, <span class="dv">120</span>, <span class="op">-</span><span class="dv">127</span>, <span class="dv">127</span>, <span class="op">-</span><span class="dv">127</span>, <span class="op">-</span><span class="dv">15</span>)]       <span class="co"># 青のしきい値</span></span>
+<span id="cb3-4"><a aria-hidden="true" href="#cb3-4" tabindex="-1"></a>green_threshold <span class="op">=</span> [(<span class="dv">0</span>, <span class="dv">100</span>, <span class="op">-</span><span class="dv">127</span>, <span class="op">-</span><span class="dv">15</span>, <span class="op">-</span><span class="dv">127</span>, <span class="dv">127</span>)]      <span class="co"># 緑のしきい値</span></span>
+<span id="cb3-5"><a aria-hidden="true" href="#cb3-5" tabindex="-1"></a></span>
+<span id="cb3-6"><a aria-hidden="true" href="#cb3-6" tabindex="-1"></a><span class="co"># 色検出</span></span>
+<span id="cb3-7"><a aria-hidden="true" href="#cb3-7" tabindex="-1"></a>blobs_red <span class="op">=</span> img_copy.find_blobs(</span>
+<span id="cb3-8"><a aria-hidden="true" href="#cb3-8" tabindex="-1"></a>    red_threshold, pixels_threshold<span class="op">=</span><span class="dv">200</span>,</span>
+<span id="cb3-9"><a aria-hidden="true" href="#cb3-9" tabindex="-1"></a>    area_threshold<span class="op">=</span><span class="dv">200</span>, merge<span class="op">=</span><span class="va">True</span></span>
+<span id="cb3-10"><a aria-hidden="true" href="#cb3-10" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a>blobs_blue <span class="op">=</span> img_copy.find_blobs(</span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a>    blue_threshold, pixels_threshold<span class="op">=</span><span class="dv">200</span>,</span>
+<span id="cb4-3"><a aria-hidden="true" href="#cb4-3" tabindex="-1"></a>    area_threshold<span class="op">=</span><span class="dv">200</span>, merge<span class="op">=</span><span class="va">True</span></span>
+<span id="cb4-4"><a aria-hidden="true" href="#cb4-4" tabindex="-1"></a>)</span>
+<span id="cb4-5"><a aria-hidden="true" href="#cb4-5" tabindex="-1"></a>blobs_green <span class="op">=</span> img_copy.find_blobs(</span>
+<span id="cb4-6"><a aria-hidden="true" href="#cb4-6" tabindex="-1"></a>    green_threshold, pixels_threshold<span class="op">=</span><span class="dv">200</span>,</span>
+<span id="cb4-7"><a aria-hidden="true" href="#cb4-7" tabindex="-1"></a>    area_threshold<span class="op">=</span><span class="dv">200</span>, merge<span class="op">=</span><span class="va">True</span></span>
+<span id="cb4-8"><a aria-hidden="true" href="#cb4-8" tabindex="-1"></a>)</span></code></pre></div>
+<h5 id="ロボットアーム制御モジュール">ロボットアーム制御モジュール</h5>
+<p>コードのロジック：</p>
+<ol type="1">
+<li>コマンド解析：<code>data_3bit</code>
       の値に応じてアームの変位を制御し、目標点を XYZ
       方向（下、上、後、前）へ変化させる。</li>
-      <li>目標点更新：変位に基づいて目標位置 <code>target_xyz</code>
+<li>目標点更新：変位に基づいて目標位置 <code>target_xyz</code>
       を更新する。</li>
-      <li>逆運動学計算：<code>total_ik</code>
+<li>逆運動学計算：<code>total_ik</code>
       関数で目標点に対応する関節角を計算し、エンドエフェクタを水平に保つ。</li>
-      <li>関節角設定：計算した関節角をサーボへ与え、アーム状態を更新して対応する把持動作を実行する。</li>
-      </ol>
-      <p>コードの一部——物体の把持：</p>
-      <div class="sourceCode" id="cb5"><pre
-      class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>bit_pin1 <span class="op">==</span> <span class="dv">1</span> <span class="op">&amp;&amp;</span> bit_pin2 <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 調整モード1（ブロックをつかむ）</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">1</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 下へ</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">-=</span> <span class="fl">0.01</span><span class="op">;</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">5</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 上へ</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">+=</span> <span class="fl">0.01</span><span class="op">;</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">3</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 後退</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">-=</span> <span class="fl">0.01</span><span class="op">;</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">4</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 前進</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">+=</span> <span class="fl">0.01</span><span class="op">;</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 目標点を更新</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">105</span> <span class="op">+</span> xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">];</span></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="dv">100</span> <span class="op">+</span> xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">];</span></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> target_j<span class="op">[</span><span class="dv">6</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">};</span></span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    total_ik<span class="op">(</span>target_xyz<span class="op">[</span><span class="dv">0</span><span class="op">],</span> target_xyz<span class="op">[</span><span class="dv">1</span><span class="op">],</span> target_xyz<span class="op">[</span><span class="dv">2</span><span class="op">],</span></span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>             <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">0</span><span class="op">],</span> <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">1</span><span class="op">],</span> <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">2</span><span class="op">],</span> <span class="dv">100</span><span class="op">,</span> <span class="dv">105</span><span class="op">);</span></span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    target_j<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span>target_j<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> target_j<span class="op">[</span><span class="dv">2</span><span class="op">];</span> <span class="co">// 手先を水平に保つ</span></span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 関節角度を更新</span></span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// 台座の回転</span></span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// 肩</span></span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// 肘</span></span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi <span class="op">+</span> <span class="dv">45</span><span class="op">;</span> <span class="co">// 手首</span></span>
-<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">100</span><span class="op">;</span> <span class="co">// 右旋回</span></span>
-<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">75</span><span class="op">;</span> <span class="co">// グリッパを開いたままにする</span></span>
-<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-      <p>物体の配置：</p>
-      <div class="sourceCode" id="cb6"><pre
-      class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>bit_pin1 <span class="op">==</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> bit_pin2 <span class="op">==</span> <span class="dv">1</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 調整モード2（ブロックを置く）</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">1</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 下へ</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">-=</span> <span class="fl">0.01</span><span class="op">;</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">5</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 上へ</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">+=</span> <span class="fl">0.01</span><span class="op">;</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">3</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 後退</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">-=</span> <span class="fl">0.01</span><span class="op">;</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">4</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 前進</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">+=</span> <span class="fl">0.01</span><span class="op">;</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 目標点を更新</span></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">105</span> <span class="op">+</span> xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">];</span></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="dv">100</span> <span class="op">+</span> xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">];</span></span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> target_j<span class="op">[</span><span class="dv">6</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">};</span></span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    total_ik<span class="op">(</span>target_xyz<span class="op">[</span><span class="dv">0</span><span class="op">],</span> target_xyz<span class="op">[</span><span class="dv">1</span><span class="op">],</span> target_xyz<span class="op">[</span><span class="dv">2</span><span class="op">],</span></span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>             <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">0</span><span class="op">],</span> <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">1</span><span class="op">],</span> <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">2</span><span class="op">],</span> <span class="dv">100</span><span class="op">,</span> <span class="dv">105</span><span class="op">);</span></span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    target_j<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span>target_j<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> target_j<span class="op">[</span><span class="dv">2</span><span class="op">];</span> <span class="co">// 手先を水平に保つ</span></span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 関節角度を更新</span></span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// 台座の回転</span></span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// 肩</span></span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// 肘</span></span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi <span class="op">+</span> <span class="dv">45</span><span class="op">;</span> <span class="co">// 手首</span></span>
-<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">100</span><span class="op">;</span> <span class="co">// 右旋回</span></span>
-<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">75</span><span class="op">;</span> <span class="co">// グリッパを開いたままにする</span></span>
-<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-      <h5 id="文字書きモジュール">文字書きモジュール</h5>
-      <p>コードのロジック：</p>
-      <ol type="1">
-      <li><p>初期高姿勢：<code>task_count &lt; 1500</code>
+<li>関節角設定：計算した関節角をサーボへ与え、アーム状態を更新して対応する把持動作を実行する。</li>
+</ol>
+<p>コードの一部——物体の把持：</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>bit_pin1 <span class="op">==</span> <span class="dv">1</span> <span class="op">&amp;&amp;</span> bit_pin2 <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 調整モード1（ブロックをつかむ）</span></span>
+<span id="cb5-2"><a aria-hidden="true" href="#cb5-2" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">1</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 下へ</span></span>
+<span id="cb5-3"><a aria-hidden="true" href="#cb5-3" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">-=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb5-4"><a aria-hidden="true" href="#cb5-4" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">5</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 上へ</span></span>
+<span id="cb5-5"><a aria-hidden="true" href="#cb5-5" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">+=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb5-6"><a aria-hidden="true" href="#cb5-6" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">3</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 後退</span></span>
+<span id="cb5-7"><a aria-hidden="true" href="#cb5-7" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">-=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb5-8"><a aria-hidden="true" href="#cb5-8" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">4</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 前進</span></span>
+<span id="cb5-9"><a aria-hidden="true" href="#cb5-9" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">+=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb5-10"><a aria-hidden="true" href="#cb5-10" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-11"><a aria-hidden="true" href="#cb5-11" tabindex="-1"></a></span>
+<span id="cb5-12"><a aria-hidden="true" href="#cb5-12" tabindex="-1"></a>    <span class="co">// 目標点を更新</span></span>
+<span id="cb5-13"><a aria-hidden="true" href="#cb5-13" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">105</span> <span class="op">+</span> xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">];</span></span>
+<span id="cb5-14"><a aria-hidden="true" href="#cb5-14" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-15"><a aria-hidden="true" href="#cb5-15" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="dv">100</span> <span class="op">+</span> xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">];</span></span>
+<span id="cb5-16"><a aria-hidden="true" href="#cb5-16" tabindex="-1"></a></span>
+<span id="cb5-17"><a aria-hidden="true" href="#cb5-17" tabindex="-1"></a>    <span class="dt">float</span> target_j<span class="op">[</span><span class="dv">6</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">};</span></span>
+<span id="cb5-18"><a aria-hidden="true" href="#cb5-18" tabindex="-1"></a>    total_ik<span class="op">(</span>target_xyz<span class="op">[</span><span class="dv">0</span><span class="op">],</span> target_xyz<span class="op">[</span><span class="dv">1</span><span class="op">],</span> target_xyz<span class="op">[</span><span class="dv">2</span><span class="op">],</span></span>
+<span id="cb5-19"><a aria-hidden="true" href="#cb5-19" tabindex="-1"></a>             <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">0</span><span class="op">],</span> <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">1</span><span class="op">],</span> <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">2</span><span class="op">],</span> <span class="dv">100</span><span class="op">,</span> <span class="dv">105</span><span class="op">);</span></span>
+<span id="cb5-20"><a aria-hidden="true" href="#cb5-20" tabindex="-1"></a>    target_j<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span>target_j<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> target_j<span class="op">[</span><span class="dv">2</span><span class="op">];</span> <span class="co">// 手先を水平に保つ</span></span>
+<span id="cb5-21"><a aria-hidden="true" href="#cb5-21" tabindex="-1"></a></span>
+<span id="cb5-22"><a aria-hidden="true" href="#cb5-22" tabindex="-1"></a>    <span class="co">// 関節角度を更新</span></span>
+<span id="cb5-23"><a aria-hidden="true" href="#cb5-23" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// 台座の回転</span></span>
+<span id="cb5-24"><a aria-hidden="true" href="#cb5-24" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// 肩</span></span>
+<span id="cb5-25"><a aria-hidden="true" href="#cb5-25" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// 肘</span></span>
+<span id="cb5-26"><a aria-hidden="true" href="#cb5-26" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi <span class="op">+</span> <span class="dv">45</span><span class="op">;</span> <span class="co">// 手首</span></span>
+<span id="cb5-27"><a aria-hidden="true" href="#cb5-27" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">100</span><span class="op">;</span> <span class="co">// 右旋回</span></span>
+<span id="cb5-28"><a aria-hidden="true" href="#cb5-28" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">75</span><span class="op">;</span> <span class="co">// グリッパを開いたままにする</span></span>
+<span id="cb5-29"><a aria-hidden="true" href="#cb5-29" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>物体の配置：</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>bit_pin1 <span class="op">==</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> bit_pin2 <span class="op">==</span> <span class="dv">1</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 調整モード2（ブロックを置く）</span></span>
+<span id="cb6-2"><a aria-hidden="true" href="#cb6-2" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">1</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 下へ</span></span>
+<span id="cb6-3"><a aria-hidden="true" href="#cb6-3" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">-=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb6-4"><a aria-hidden="true" href="#cb6-4" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">5</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 上へ</span></span>
+<span id="cb6-5"><a aria-hidden="true" href="#cb6-5" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">+=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb6-6"><a aria-hidden="true" href="#cb6-6" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">3</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 後退</span></span>
+<span id="cb6-7"><a aria-hidden="true" href="#cb6-7" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">-=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb6-8"><a aria-hidden="true" href="#cb6-8" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>data_3bit <span class="op">==</span> <span class="dv">4</span><span class="op">)</span> <span class="op">{</span> <span class="co">// 前進</span></span>
+<span id="cb6-9"><a aria-hidden="true" href="#cb6-9" tabindex="-1"></a>        xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">+=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb6-10"><a aria-hidden="true" href="#cb6-10" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-11"><a aria-hidden="true" href="#cb6-11" tabindex="-1"></a></span>
+<span id="cb6-12"><a aria-hidden="true" href="#cb6-12" tabindex="-1"></a>    <span class="co">// 目標点を更新</span></span>
+<span id="cb6-13"><a aria-hidden="true" href="#cb6-13" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">105</span> <span class="op">+</span> xyz_change<span class="op">[</span><span class="dv">0</span><span class="op">];</span></span>
+<span id="cb6-14"><a aria-hidden="true" href="#cb6-14" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb6-15"><a aria-hidden="true" href="#cb6-15" tabindex="-1"></a>    target_xyz<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="dv">100</span> <span class="op">+</span> xyz_change<span class="op">[</span><span class="dv">2</span><span class="op">];</span></span>
+<span id="cb6-16"><a aria-hidden="true" href="#cb6-16" tabindex="-1"></a></span>
+<span id="cb6-17"><a aria-hidden="true" href="#cb6-17" tabindex="-1"></a>    <span class="dt">float</span> target_j<span class="op">[</span><span class="dv">6</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">};</span></span>
+<span id="cb6-18"><a aria-hidden="true" href="#cb6-18" tabindex="-1"></a>    total_ik<span class="op">(</span>target_xyz<span class="op">[</span><span class="dv">0</span><span class="op">],</span> target_xyz<span class="op">[</span><span class="dv">1</span><span class="op">],</span> target_xyz<span class="op">[</span><span class="dv">2</span><span class="op">],</span></span>
+<span id="cb6-19"><a aria-hidden="true" href="#cb6-19" tabindex="-1"></a>             <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">0</span><span class="op">],</span> <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">1</span><span class="op">],</span> <span class="op">&amp;</span>target_j<span class="op">[</span><span class="dv">2</span><span class="op">],</span> <span class="dv">100</span><span class="op">,</span> <span class="dv">105</span><span class="op">);</span></span>
+<span id="cb6-20"><a aria-hidden="true" href="#cb6-20" tabindex="-1"></a>    target_j<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span>target_j<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">-</span> target_j<span class="op">[</span><span class="dv">2</span><span class="op">];</span> <span class="co">// 手先を水平に保つ</span></span>
+<span id="cb6-21"><a aria-hidden="true" href="#cb6-21" tabindex="-1"></a></span>
+<span id="cb6-22"><a aria-hidden="true" href="#cb6-22" tabindex="-1"></a>    <span class="co">// 関節角度を更新</span></span>
+<span id="cb6-23"><a aria-hidden="true" href="#cb6-23" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// 台座の回転</span></span>
+<span id="cb6-24"><a aria-hidden="true" href="#cb6-24" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// 肩</span></span>
+<span id="cb6-25"><a aria-hidden="true" href="#cb6-25" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi<span class="op">;</span> <span class="co">// 肘</span></span>
+<span id="cb6-26"><a aria-hidden="true" href="#cb6-26" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> target_j<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">*</span> <span class="dv">180</span> <span class="op">/</span> pi <span class="op">+</span> <span class="dv">45</span><span class="op">;</span> <span class="co">// 手首</span></span>
+<span id="cb6-27"><a aria-hidden="true" href="#cb6-27" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">100</span><span class="op">;</span> <span class="co">// 右旋回</span></span>
+<span id="cb6-28"><a aria-hidden="true" href="#cb6-28" tabindex="-1"></a>    theta<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">75</span><span class="op">;</span> <span class="co">// グリッパを開いたままにする</span></span>
+<span id="cb6-29"><a aria-hidden="true" href="#cb6-29" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h5 id="文字書きモジュール">文字書きモジュール</h5>
+<p>コードのロジック：</p>
+<ol type="1">
+<li><p>初期高姿勢：<code>task_count &lt; 1500</code>
       のとき、ロボットアームの関節角を固定された高姿勢に設定する。</p></li>
-      <li><p>線形補間：タスクカウントの各範囲において、正規化された進捗
+<li><p>線形補間：タスクカウントの各範囲において、正規化された進捗
       <span class="math inline"><em>t</em></span>（タスクカウントを 0～1
       に正規化）に基づき、関節角を滑らかに遷移させる。</p></li>
-      </ol>
-      <p>補間式は次のとおりである。</p>
-      <p><span
-      class="math display">new_value = (1−<em>t</em>) × start_value + <em>t</em> × end_value</span></p>
-      <p>コードの一部（「十」の筆記）：</p>
-      <div class="sourceCode" id="cb7"><pre
-      class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 上方姿勢</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>task_count <span class="op">&lt;</span> <span class="dv">1500</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">150</span><span class="op">;</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">115</span><span class="op">;</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">61</span><span class="op">;</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="fl">145.36</span><span class="op">;</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="dv">180</span><span class="op">;</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>task_count <span class="op">&gt;=</span> <span class="dv">1500</span> <span class="op">&amp;&amp;</span> task_count <span class="op">&lt;</span> <span class="dv">3000</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 1500 から 3000 まで補間</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> t <span class="op">=</span> <span class="op">(</span>task_count <span class="op">-</span> <span class="dv">1500</span><span class="op">)</span> <span class="op">/</span> <span class="fl">1500.0</span><span class="op">;</span> <span class="co">// 正規化した進捗</span></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="dv">1</span> <span class="op">-</span> t<span class="op">)</span> <span class="op">*</span> <span class="dv">150</span> <span class="op">+</span> t <span class="op">*</span> <span class="dv">145</span><span class="op">;</span> <span class="co">// 線形補間</span></span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">115</span><span class="op">;</span> <span class="co">// 変更なし</span></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">61</span><span class="op">;</span> <span class="co">// 変更なし</span></span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="dv">1</span> <span class="op">-</span> t<span class="op">)</span> <span class="op">*</span> <span class="fl">145.36</span> <span class="op">+</span> t <span class="op">*</span> <span class="fl">146.36</span><span class="op">;</span> <span class="co">// 線形補間</span></span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="dv">180</span><span class="op">;</span> <span class="co">// 変更なし</span></span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="co">// 変更なし</span></span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>task_count <span class="op">&gt;=</span> <span class="dv">3000</span> <span class="op">&amp;&amp;</span> task_count <span class="op">&lt;</span> <span class="dv">4500</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    <span class="co">// 3000 から 4500 まで補間</span></span></code></pre></div>
-      <div class="sourceCode" id="cb8"><pre
-      class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> t <span class="op">=</span> <span class="op">(</span>task_count <span class="op">-</span> <span class="dv">3000</span><span class="op">)</span> <span class="op">/</span> <span class="fl">1500.0</span><span class="op">;</span> <span class="co">// 正規化した進捗</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="dv">1</span> <span class="op">-</span> t<span class="op">)</span> <span class="op">*</span> <span class="dv">145</span> <span class="op">+</span> t <span class="op">*</span> <span class="dv">125</span><span class="op">;</span> <span class="co">// 線形補間</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">118</span><span class="op">;</span> <span class="co">// 変更なし</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">61</span><span class="op">;</span> <span class="co">// 変更なし</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="dv">1</span> <span class="op">-</span> t<span class="op">)</span> <span class="op">*</span> <span class="fl">146.36</span> <span class="op">+</span> t <span class="op">*</span> <span class="fl">150.36</span><span class="op">;</span> <span class="co">// 線形補間</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="dv">180</span><span class="op">;</span> <span class="co">// 変更なし</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="co">// 変更なし</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="co">// 垂直姿勢</span></span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>task_count <span class="op">&gt;=</span> <span class="dv">4500</span> <span class="op">&amp;&amp;</span> task_count <span class="op">&lt;</span> <span class="dv">5000</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">140</span><span class="op">;</span></span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">95</span><span class="op">;</span></span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">61</span><span class="op">;</span></span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="fl">155.36</span><span class="op">;</span></span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="dv">180</span><span class="op">;</span></span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>task_count <span class="op">&gt;=</span> <span class="dv">5000</span> <span class="op">&amp;&amp;</span> task_count <span class="op">&lt;</span> <span class="dv">5500</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">135</span><span class="op">;</span></span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">130</span><span class="op">;</span></span>
-<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">81</span><span class="op">;</span></span>
-<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="fl">100.36</span><span class="op">;</span></span>
-<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="dv">180</span><span class="op">;</span></span>
-<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-      <h4
-      id="4実装によって得られた結果">（4）実装によって得られた結果</h4>
-      <p>複数回のデバッグと最適化を経て、次の結果を実現した。</p>
-      <ul>
-      <li>ライン追従ナビゲーション：ロボットは設定された軌道に沿って正確に走行し、各物料点へ到達できた。</li>
-      <li>物料認識：OpenMV
+</ol>
+<p>補間式は次のとおりである。</p>
+<p><span class="math display">new_value = (1−<em>t</em>) × start_value + <em>t</em> × end_value</span></p>
+<p>コードの一部（「十」の筆記）：</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a aria-hidden="true" href="#cb7-1" tabindex="-1"></a><span class="co">// 上方姿勢</span></span>
+<span id="cb7-2"><a aria-hidden="true" href="#cb7-2" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>task_count <span class="op">&lt;</span> <span class="dv">1500</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-3"><a aria-hidden="true" href="#cb7-3" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">150</span><span class="op">;</span></span>
+<span id="cb7-4"><a aria-hidden="true" href="#cb7-4" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">115</span><span class="op">;</span></span>
+<span id="cb7-5"><a aria-hidden="true" href="#cb7-5" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">61</span><span class="op">;</span></span>
+<span id="cb7-6"><a aria-hidden="true" href="#cb7-6" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="fl">145.36</span><span class="op">;</span></span>
+<span id="cb7-7"><a aria-hidden="true" href="#cb7-7" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="dv">180</span><span class="op">;</span></span>
+<span id="cb7-8"><a aria-hidden="true" href="#cb7-8" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb7-9"><a aria-hidden="true" href="#cb7-9" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb7-10"><a aria-hidden="true" href="#cb7-10" tabindex="-1"></a><span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>task_count <span class="op">&gt;=</span> <span class="dv">1500</span> <span class="op">&amp;&amp;</span> task_count <span class="op">&lt;</span> <span class="dv">3000</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-11"><a aria-hidden="true" href="#cb7-11" tabindex="-1"></a>    <span class="co">// 1500 から 3000 まで補間</span></span>
+<span id="cb7-12"><a aria-hidden="true" href="#cb7-12" tabindex="-1"></a>    <span class="dt">float</span> t <span class="op">=</span> <span class="op">(</span>task_count <span class="op">-</span> <span class="dv">1500</span><span class="op">)</span> <span class="op">/</span> <span class="fl">1500.0</span><span class="op">;</span> <span class="co">// 正規化した進捗</span></span>
+<span id="cb7-13"><a aria-hidden="true" href="#cb7-13" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="dv">1</span> <span class="op">-</span> t<span class="op">)</span> <span class="op">*</span> <span class="dv">150</span> <span class="op">+</span> t <span class="op">*</span> <span class="dv">145</span><span class="op">;</span> <span class="co">// 線形補間</span></span>
+<span id="cb7-14"><a aria-hidden="true" href="#cb7-14" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">115</span><span class="op">;</span> <span class="co">// 変更なし</span></span>
+<span id="cb7-15"><a aria-hidden="true" href="#cb7-15" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">61</span><span class="op">;</span> <span class="co">// 変更なし</span></span>
+<span id="cb7-16"><a aria-hidden="true" href="#cb7-16" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="dv">1</span> <span class="op">-</span> t<span class="op">)</span> <span class="op">*</span> <span class="fl">145.36</span> <span class="op">+</span> t <span class="op">*</span> <span class="fl">146.36</span><span class="op">;</span> <span class="co">// 線形補間</span></span>
+<span id="cb7-17"><a aria-hidden="true" href="#cb7-17" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="dv">180</span><span class="op">;</span> <span class="co">// 変更なし</span></span>
+<span id="cb7-18"><a aria-hidden="true" href="#cb7-18" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="co">// 変更なし</span></span>
+<span id="cb7-19"><a aria-hidden="true" href="#cb7-19" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb7-20"><a aria-hidden="true" href="#cb7-20" tabindex="-1"></a><span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>task_count <span class="op">&gt;=</span> <span class="dv">3000</span> <span class="op">&amp;&amp;</span> task_count <span class="op">&lt;</span> <span class="dv">4500</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-21"><a aria-hidden="true" href="#cb7-21" tabindex="-1"></a>    <span class="co">// 3000 から 4500 まで補間</span></span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb8-1"><a aria-hidden="true" href="#cb8-1" tabindex="-1"></a>    <span class="dt">float</span> t <span class="op">=</span> <span class="op">(</span>task_count <span class="op">-</span> <span class="dv">3000</span><span class="op">)</span> <span class="op">/</span> <span class="fl">1500.0</span><span class="op">;</span> <span class="co">// 正規化した進捗</span></span>
+<span id="cb8-2"><a aria-hidden="true" href="#cb8-2" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="dv">1</span> <span class="op">-</span> t<span class="op">)</span> <span class="op">*</span> <span class="dv">145</span> <span class="op">+</span> t <span class="op">*</span> <span class="dv">125</span><span class="op">;</span> <span class="co">// 線形補間</span></span>
+<span id="cb8-3"><a aria-hidden="true" href="#cb8-3" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">118</span><span class="op">;</span> <span class="co">// 変更なし</span></span>
+<span id="cb8-4"><a aria-hidden="true" href="#cb8-4" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">61</span><span class="op">;</span> <span class="co">// 変更なし</span></span>
+<span id="cb8-5"><a aria-hidden="true" href="#cb8-5" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="dv">1</span> <span class="op">-</span> t<span class="op">)</span> <span class="op">*</span> <span class="fl">146.36</span> <span class="op">+</span> t <span class="op">*</span> <span class="fl">150.36</span><span class="op">;</span> <span class="co">// 線形補間</span></span>
+<span id="cb8-6"><a aria-hidden="true" href="#cb8-6" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="dv">180</span><span class="op">;</span> <span class="co">// 変更なし</span></span>
+<span id="cb8-7"><a aria-hidden="true" href="#cb8-7" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="co">// 変更なし</span></span>
+<span id="cb8-8"><a aria-hidden="true" href="#cb8-8" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb8-9"><a aria-hidden="true" href="#cb8-9" tabindex="-1"></a></span>
+<span id="cb8-10"><a aria-hidden="true" href="#cb8-10" tabindex="-1"></a><span class="co">// 垂直姿勢</span></span>
+<span id="cb8-11"><a aria-hidden="true" href="#cb8-11" tabindex="-1"></a><span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>task_count <span class="op">&gt;=</span> <span class="dv">4500</span> <span class="op">&amp;&amp;</span> task_count <span class="op">&lt;</span> <span class="dv">5000</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-12"><a aria-hidden="true" href="#cb8-12" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">140</span><span class="op">;</span></span>
+<span id="cb8-13"><a aria-hidden="true" href="#cb8-13" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">95</span><span class="op">;</span></span>
+<span id="cb8-14"><a aria-hidden="true" href="#cb8-14" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">61</span><span class="op">;</span></span>
+<span id="cb8-15"><a aria-hidden="true" href="#cb8-15" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="fl">155.36</span><span class="op">;</span></span>
+<span id="cb8-16"><a aria-hidden="true" href="#cb8-16" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="dv">180</span><span class="op">;</span></span>
+<span id="cb8-17"><a aria-hidden="true" href="#cb8-17" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb8-18"><a aria-hidden="true" href="#cb8-18" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb8-19"><a aria-hidden="true" href="#cb8-19" tabindex="-1"></a><span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>task_count <span class="op">&gt;=</span> <span class="dv">5000</span> <span class="op">&amp;&amp;</span> task_count <span class="op">&lt;</span> <span class="dv">5500</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-20"><a aria-hidden="true" href="#cb8-20" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">135</span><span class="op">;</span></span>
+<span id="cb8-21"><a aria-hidden="true" href="#cb8-21" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="dv">130</span><span class="op">;</span></span>
+<span id="cb8-22"><a aria-hidden="true" href="#cb8-22" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">81</span><span class="op">;</span></span>
+<span id="cb8-23"><a aria-hidden="true" href="#cb8-23" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="fl">100.36</span><span class="op">;</span></span>
+<span id="cb8-24"><a aria-hidden="true" href="#cb8-24" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="dv">180</span><span class="op">;</span></span>
+<span id="cb8-25"><a aria-hidden="true" href="#cb8-25" tabindex="-1"></a>    user_cmd<span class="op">[</span><span class="dv">5</span><span class="op">]</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb8-26"><a aria-hidden="true" href="#cb8-26" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h4 id="4実装によって得られた結果">（4）実装によって得られた結果</h4>
+<p>試験と調整を繰り返した結果、以下の動作を確認した。</p>
+<ul>
+<li>ライン追従ナビゲーション：ロボットは設定された軌道に沿って正確に走行し、各物料点へ到達できた。</li>
+<li>物料認識：OpenMV
       カメラと色認識アルゴリズムにより、赤、青、緑の 3
       色を正確に認識し、情報を伝達できた。</li>
-      <li>物料搬送：ロボットアームは物料を正確に把持・配置し、各物料を正しい目標位置へ搬送できた。</li>
-      <li>文字書き：最後の物料搬送後、筆記台に「十」、「T」、「二」のいずれかを正しく書くことができた。</li>
-      <li>時間最適化：経路計画と各工程の時間を最適化し、タスク実行時間を可能な限り短縮して効率を高めた。</li>
-      </ul>
-      <h3 id="4-所感">4. 所感</h3>
-      <p>今回の総合実践では、チームで協力し技術を実装することによって、複雑なロボットタスクを完了した。この活動は技術力を試すだけでなく、協働とコミュニケーションの能力も鍛えるものであった。プロジェクト全体を通じた所感を以下に記す。</p>
-      <h4
-      id="1チーム協働と役割分担の重要性">（1）チーム協働と役割分担の重要性</h4>
-      <p>プロジェクトを円滑に完了するには、メンバー間の緊密な連携が不可欠であった。実作業では各人が異なるタスクを担当したが、すべての工程が密接につながっていた。例えば、経路計画モジュールはロボットアームの操作や物料認識と密接に関係し、どれか一つのモジュールに問題が生じるだけで、タスク全体に影響する可能性があった。そのため、明確な分担と良好なチーム内コミュニケーションが成功の鍵となった。</p>
-      <h4
-      id="2技術実装における課題と進展">（2）技術実装における課題と進展</h4>
-      <p>技術面では、ライン追従、色認識、ロボットアーム制御、文字書きなど、複数モジュールの統合とデバッグが必要であった。実装中にはいくつかの課題に直面したが、問題を解決するたびに新しい知見と進展を得た。</p>
-      <p><strong>PID 調整と経路計画：</strong> 私はロボットの経路計画と
+<li>物料搬送：ロボットアームは物料を正確に把持・配置し、各物料を正しい目標位置へ搬送できた。</li>
+<li>文字書き：最後の物料搬送後、筆記台に「十」、「T」、「二」のいずれかを正しく書くことができた。</li>
+<li>時間最適化：経路計画と各工程の時間を最適化し、タスク実行時間を可能な限り短縮して効率を高めた。</li>
+</ul>
+<h3 id="4-所感">4. 所感</h3>
+<p>今回の総合実践では、チームで協力し技術を実装することによって、複雑なロボットタスクを完了した。この活動は技術力を試すだけでなく、協働とコミュニケーションの能力も鍛えるものであった。プロジェクト全体を通じた所感を以下に記す。</p>
+<h4 id="1チーム協働と役割分担の重要性">（1）チーム協働と役割分担の重要性</h4>
+<p>プロジェクトを円滑に完了するには、メンバー間の緊密な連携が不可欠であった。実作業では各人が異なるタスクを担当したが、すべての工程が密接につながっていた。例えば、経路計画モジュールはロボットアームの操作や物料認識と密接に関係し、どれか一つのモジュールに問題が生じるだけで、タスク全体に影響する可能性があった。そのため、明確な分担と良好なチーム内コミュニケーションが成功の鍵となった。</p>
+<h4 id="2技術実装における課題と進展">（2）技術実装における課題と進展</h4>
+<p>技術面では、ライン追従、色認識、ロボットアーム制御、文字書きなど、複数モジュールの統合とデバッグが必要であった。実装中にはいくつかの課題に直面したが、問題を解決するたびに新しい知見と進展を得た。</p>
+<p><strong>PID 調整と経路計画：</strong> 私はロボットの経路計画と
       PID 制御アルゴリズムのデバッグを担当した。当初は PID
       パラメータの調整が適切ではなく、ロボットが旋回時に不安定になった。比例、積分、微分の係数を繰り返し調整し、軌道上を滑らかに走行できる最適なパラメータの組を徐々に見つけた。この過程を通じて
       PID
       制御の原理に対する理解が深まり、制御システムのデバッグ能力も向上した。</p>
-      <p><strong>色認識と把持：</strong>
+<p><strong>色認識と把持：</strong>
       物料色の認識も重要なタスクであった。色認識では、照明条件の違いによって認識が不正確になる問題があった。カメラパラメータを調整し、色認識アルゴリズムを改善することで、異なる環境条件でも比較的高い認識精度を維持できるようにした。</p>
-      <p><strong>文字書きモジュール：</strong>
+<p><strong>文字書きモジュール：</strong>
       文字書きタスクでは、最後の物料色に応じてロボットが文字を書く必要があった。初期には筆画が十分ではなかったが、ロボットアームとペン制御システムをデバッグし、最終的に明瞭で安定した文字書きを実現した。</p>
-      <h4 id="3時間と効率の最適化">（3）時間と効率の最適化</h4>
-      <p>プロジェクトの成功は技術実装だけでなく、時間管理と効率の最適化にも依存した。タスク全体で各工程の時間ボトルネックを継続的に探し、最適化を試みた。特に物料の把持と配置では、余分な動作を減らし、全体の完了効率を向上させた。</p>
-      <p>複数回の実験と最適化によって経路計画時間を短縮し、ロボットアームの把持速度を改善した。その結果、規定時間内にタスクを完了でき、競技における競争力を高めた。</p>
-      <h4 id="4緊急対応と障害復旧能力">（4）緊急対応と障害復旧能力</h4>
-      <p>実際の運用では、予期しない故障を完全に避けることは難しい。例えば、ある試験では色認識に偏りが生じ、誤った物料を把持した。緊急デバッグを行い、カメラの再起動としきい値パラメータの調整によって問題を解決した。この経験から、緊急対応能力の重要性を強く認識した。</p>
-      <p>実際の応用では、ロボットシステムの安定性が重要である一方、突発的な故障に対して迅速に原因を見つけ、解決する能力はさらに重要である。</p>
-      <h4
-      id="5個人能力の向上と振り返り">（5）個人能力の向上と振り返り</h4>
-      <p>本プロジェクトへの参加を通じて、複数の側面で能力を向上させた。第一に、プログラミング能力が高まり、特に
+<h4 id="3時間と効率の最適化">（3）時間と効率の最適化</h4>
+<p>プロジェクトの成功は技術実装だけでなく、時間管理と効率の最適化にも依存した。タスク全体で各工程の時間ボトルネックを継続的に探し、最適化を試みた。特に物料の把持と配置では、余分な動作を減らし、全体の完了効率を向上させた。</p>
+<p>複数回の実験と最適化によって経路計画時間を短縮し、ロボットアームの把持速度を改善した。その結果、規定時間内にタスクを完了でき、競技における競争力を高めた。</p>
+<h4 id="4緊急対応と障害復旧能力">（4）緊急対応と障害復旧能力</h4>
+<p>実際の運用では、予期しない故障を完全に避けることは難しい。例えば、ある試験では色認識に偏りが生じ、誤った物料を把持した。緊急デバッグを行い、カメラの再起動としきい値パラメータの調整によって問題を解決した。この経験から、緊急対応能力の重要性を強く認識した。</p>
+<p>実際の応用では、ロボットシステムの安定性が重要である一方、突発的な故障に対して迅速に原因を見つけ、解決する能力はさらに重要である。</p>
+<h4 id="5個人能力の向上と振り返り">（5）個人能力の向上と振り返り</h4>
+<p>本プロジェクトへの参加を通じて、複数の側面で能力を向上させた。第一に、プログラミング能力が高まり、特に
       PID
       制御、色認識アルゴリズム、ロボットアーム制御のデバッグを通じて、多くの新しい技術的詳細を学んだ。第二に、チーム内コミュニケーション能力を鍛えた。タスク実行中に、チームメンバーと有効に意思疎通し、各モジュールの進捗を調整することが必要な技能となった。</p>
-      <p>一方で、一部の工程における不足も認識した。例えば、ライン追従の初期にはアルゴリズムに対する理解が十分でなく、計画効率が低下した。この経験から、アルゴリズム原理を深く理解することの重要性を認識した。デバッグによって多くの問題を解決できたものの、複雑なシステム統合に向き合う際には、システム思考をさらに強化し、プロジェクト全体のスケジューリングと最適化能力を高める必要がある。</p>
-    </main>
-  </div>
-
-  <script>
+<p>一方で、一部の工程における不足も認識した。例えば、ライン追従の初期にはアルゴリズムに対する理解が十分でなく、計画効率が低下した。この経験から、アルゴリズム原理を深く理解することの重要性を認識した。デバッグによって多くの問題を解決できたものの、複雑なシステム統合に向き合う際には、システム思考をさらに強化し、プロジェクト全体のスケジューリングと最適化能力を高める必要がある。</p>
+</main>
+</div>
+<script>
     document.querySelectorAll('.report-language a').forEach(function(link) {
       link.addEventListener('click', function() {
         var file = link.getAttribute('href');

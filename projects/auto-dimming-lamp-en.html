@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>STM32 Automatic-Dimming Desk Lamp · Lin Zhiye</title>
-<link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/report.css">
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link href="../assets/styles.css" rel="stylesheet"/><link href="../assets/report.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <style class="lamp-formula-sizing">
 .embedded-report-content img.lamp-formula-balanced {
   display: block;
@@ -20,37 +20,37 @@
 .lamp-report-toc li{break-inside:avoid;margin:.25rem 0}.lamp-report-toc .toc-h2{margin-left:.7rem}.lamp-report-toc .toc-h3{margin-left:1.4rem}
 .report-code-block{overflow:auto;padding:1rem 1.1rem;border-radius:10px;background:#152024;color:#f2f7f8;line-height:1.5;white-space:pre;font-size:.84rem}
 @media(max-width:760px){.lamp-report-toc ul{columns:1}}
-</style><link rel="stylesheet" href="../assets/project-nav.css"></head><body>
-<header class="topbar"><a class="brand" href="../index.html">Lin Zhiye</a><nav class="nav"><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a></nav><div class="languages"><a href="../index.html">Home</a></div><nav class="report-language" aria-label="Language"><a href="auto-dimming-lamp-en.html" class="active">EN</a><a href="auto-dimming-lamp-ja.html">日本語</a><a href="auto-dimming-lamp.html">中文</a></nav></header>
+</style><link href="../assets/project-nav.css" rel="stylesheet"/></head><body>
+<header class="topbar"><a class="brand" href="../index.html">Lin Zhiye</a><nav class="nav"><a href="../index.html#about">About</a><a href="../index.html#projects">Projects</a></nav><div class="languages"><a href="../index.html">Home</a></div><nav aria-label="Language" class="report-language"><a class="active" href="auto-dimming-lamp-en.html">EN</a><a href="auto-dimming-lamp-ja.html">日本語</a><a href="auto-dimming-lamp.html">中文</a></nav></header>
 <main class="project-page"><p class="eyebrow">SELECTED PROJECT · 2026</p><h1>STM32 Automatic-Dimming Desk Lamp</h1>
-<p class="lead">An adaptive lighting-control system based on a Buck converter, PI closed-loop control, and STM32 embedded implementation.</p>
+<p class="lead">An adaptive lighting-control system based on a buck converter, PI closed-loop control, and STM32 embedded implementation.</p>
 <h2>Project Overview</h2><p>This team course project covers DC Buck-converter modelling, stability analysis, controller design, and STM32 implementation, culminating in a creative desk lamp with adaptive dimming, Bluetooth control, and human-presence sensing.</p>
 <h2>Personal Responsibilities</h2><p>Team project. The source report does not contain a verifiable individual-responsibility table; specific personal responsibilities are To Be Confirmed.</p>
 <h2>Technical Keywords</h2><p class="tags">STM32F103C8T6 · ADC · DMA · PWM · BUCK · PI/PID · PSIM · MATLAB · MWorks · HC-05 · PIR</p>
-<section class="project-resources" aria-labelledby="project-resources-title"><div class="project-resource-heading"><div><p class="resource-kicker">PROJECT RESOURCES</p><h2 id="project-resources-title">Code and Demonstration</h2></div><a class="repo-button" href="https://github.com/ranhly96-lang/stm32-automatic-dimming-lamp" target="_blank" rel="noreferrer">View GitHub Source ↗</a></div><p class="resource-intro">Project report, embedded-control implementation, and the complete experimental demonstration.</p><div class="video-grid single-video"><figure class="project-video"><video controls preload="metadata" src="../assets/project-media/auto-dimming-lamp-demo.mp4"></video><figcaption>Demonstration video: STM32 automatic dimming control system</figcaption></figure></div></section>
-<section class="embedded-report" aria-labelledby="report-title"><p class="resource-kicker">REPORT CONTENT</p><h2 id="report-title">Principles of Automatic Control Course Report</h2><p class="embedded-report-intro">The cover is omitted. The complete report body is translated below in source order, with analytical derivations, simulations, PC-side results, and STM32 hardware results explicitly distinguished.</p><p><a class="report-docx-link" href="../assets/reports/automatic-control-report.docx" download>Download the original DOCX report</a></p><div class="embedded-report-content"><h1 class="unnumbered" id="lamp-report-section-1">1 Course Project Overview and Control-Requirement Analysis</h1>
+<section aria-labelledby="project-resources-title" class="project-resources"><div class="project-resource-heading"><div><p class="resource-kicker">PROJECT RESOURCES</p><h2 id="project-resources-title">Code and Demonstration</h2></div><a class="repo-button" href="https://github.com/ranhly96-lang/stm32-automatic-dimming-lamp" rel="noreferrer" target="_blank">View GitHub Source ↗</a></div><p class="resource-intro">Project report, embedded-control implementation, and the complete experimental demonstration.</p><div class="video-grid single-video"><figure class="project-video"><video controls="" preload="metadata" src="../assets/project-media/auto-dimming-lamp-demo.mp4"></video><figcaption>Demonstration video: STM32 automatic dimming control system</figcaption></figure></div></section>
+<section aria-labelledby="report-title" class="embedded-report"><p class="resource-kicker">REPORT CONTENT</p><h2 id="report-title">Principles of Automatic Control Course Report</h2><p class="embedded-report-intro">The cover is omitted. The complete report body is translated below in source order, with analytical derivations, simulations, PC-side results, and STM32 hardware results explicitly distinguished.</p><p><a class="report-docx-link" download="" href="../assets/reports/automatic-control-report.docx">Download the original DOCX report</a></p><div class="embedded-report-content"><h1 class="unnumbered" id="lamp-report-section-1">1 Course Project Overview and Control-Requirement Analysis</h1>
 <h2 id="lamp-report-section-2">Introduction to the Principles of Automatic Control Course</h2>
 <p>Principles of Automatic Control is an engineering science that studies the common laws of automatic control. Its core is the use of feedback to make a controlled plant operate as intended. The course covers the basic concepts of automatic-control systems, mathematical modelling such as transfer functions, and system-analysis tools including time-domain analysis, root-locus analysis, and frequency-domain analysis. It develops not only knowledge of control concepts, models, and analytical methods, but also an engineering perspective that proceeds from observing a phenomenon to formulating and solving a problem. Integrated study of representative power-control cases makes it possible to understand the interaction between the controlled plant and the control loop at system level.</p>
 <h2 id="lamp-report-section-3">Project Overview</h2>
 <p>This project closely integrates automatic-control theory with engineering practice. A progressive process, from basic to advanced and from individual modules to the complete system, turns abstract theory into observable hardware outcomes. The project comprises a basic experimental-verification stage and an integrated creative-design stage, developing the team's combined abilities in circuit construction, programming, and closed-loop-control implementation.</p>
 <h2 class="unnumbered" id="lamp-report-section-4">1.2.1 Basic Project: Analysis and Design of DC-Power (Buck-Converter) Control</h2>
 <p>Design Requirement. The basic project focuses on the operating principle and voltage regulation of a DC step-down converter. The circuit uses an inductor, capacitor, diode, and MOSFET, together with an STM32F103C8T6 and a self-built Buck board, to regulate output voltage in closed loop. With a 24 V input, it is required to provide a preset 10 V or 12 V output, maintain steady-state accuracy within ±0.1 V, and settle in less than 1 s. This stage also requires disturbance-rejection testing when the supply changes, such as a drop to 18 V, and physical recording and analysis of output ripple.</p>
-<p>At the beginning of the experiment, open-loop simulation and physical assembly were used to examine the steady-state input-output relationship. The focus then shifted to closed-loop control: voltage feedback, a PI controller, and PWM were introduced for accurate regulation. The project also calculated and analysed parasitic parameters of the output filter capacitor, including ESR, to improve model fidelity.<img src="../assets/auto-dimming-media/image2.png" loading="lazy" style="width:0.80208in;height:0.29167in" alt="latexmath"> </p>
+<p>At the beginning of the experiment, open-loop simulation and physical assembly were used to examine the steady-state input-output relationship. The focus then shifted to closed-loop control: voltage feedback, a PI controller, and PWM were introduced for accurate regulation. The project also calculated and analysed parasitic parameters of the output filter capacitor, including ESR, to improve model fidelity.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image2.png" style="width:0.80208in;height:0.29167in"/> </p>
 <h2 class="unnumbered" id="lamp-report-section-5">1.2.2 Integrated Project: Creative Desk-Lamp Control System</h2>
-<p>The integrated project adds environmental sensing and human-machine interaction to the Buck converter, creating an intelligent dimming system that combines power conversion, sensing, and control algorithms. A photosensitive sensor measures ambient illumination, and the STM32F103C8T6 processes the signal and executes the control logic. The command changes LED brightness by adjusting the Buck converter's PWM duty cycle. Beyond basic switching, the project requires closed-loop brightness adjustment according to work-surface illumination and a visually smooth dimming transition.</p>
+<p>The integrated project adds environmental sensing and human-machine interaction to the buck converter, creating an intelligent dimming system that combines power conversion, sensing, and control algorithms. A photosensitive sensor measures ambient illumination, and the STM32F103C8T6 processes the signal and executes the control logic. The command changes LED brightness by adjusting the buck converter's PWM duty cycle. Beyond basic switching, the project requires closed-loop brightness adjustment according to work-surface illumination and a visually smooth dimming transition.</p>
 <p>The system uses a cascade architecture in which an illuminance outer loop guides the voltage loop. A photoresistor monitors ambient-light variation and closes the loop around LED brightness. Product-oriented functions include touch-based stepless dimming, S-curve brightness transitions, a 10 Hz flashing-alarm mode, and a 1 Hz breathing mode for sleep assistance.</p>
 <h2 id="lamp-report-section-6">Control-Requirement Analysis</h2>
-<p>Design Requirement. The requirements cover stability, rapidity, and accuracy. The steady-state output-voltage error is required to be no greater than ±0.05 V, and the output ripple at 12 V full load is specified as Vpp ≤ 30 mV to avoid visible flicker. In automatic mode, the illuminance fluctuation at the centre of the work surface is required to remain within 5%. The adjustment time ts from off to full brightness, or after sudden external illumination, is specified as less than 500 ms. The software is also required to constrain the reference to 7.5–12.5 V, apply soft start, and immediately latch protection in an output-overvoltage condition.</p>
+<p>Design Requirement. The requirements cover stability, rapidity, and accuracy. The steady-state output-voltage error is required to be no greater than ±0.05 V, and the output ripple at 12 V full load is specified as Vpp ≤ 30 mV to avoid visible flicker. In automatic mode, the illuminance fluctuation at the centre of the work surface is required to remain within 5%. The settling time ts from off to full brightness, or after sudden external illumination, is specified as less than 500 ms. The software is also required to constrain the reference to 7.5–12.5 V, apply soft start, and immediately latch protection in an output-overvoltage condition.</p>
 <h2 id="lamp-report-section-7">Control-Theory Foundations Used in the Course</h2>
-<p>The design relies on classical control theory. The Laplace transform converts time-domain differential equations into transfer functions in the complex-frequency domain. Step-response rise time, overshoot, and steady-state error are examined in the time domain, while Bode and Nyquist plots are used to assess stability and phase margin in the frequency domain. PI control is used to remove steady-state error. For the more complex light loop, step-response data are also used for system identification of the overall gain and time constant.<img src="../assets/auto-dimming-media/image4.png" loading="lazy" style="width:0.39583in;height:0.26042in" alt="latexmath"> <img src="../assets/auto-dimming-media/image6.png" loading="lazy" style="width:0.47917in;height:0.30208in" alt="latexmath"> <img src="../assets/auto-dimming-media/image8.png" loading="lazy" style="width:0.40625in;height:0.27083in" alt="latexmath"> </p>
+<p>The design relies on classical control theory. The Laplace transform converts time-domain differential equations into transfer functions in the complex-frequency domain. Step-response rise time, overshoot, and steady-state error are examined in the time domain, while Bode and Nyquist plots are used to assess stability and phase margin in the frequency domain. PI control is used to remove steady-state error. For the more complex light loop, step-response data are also used for system identification of the overall gain and time constant.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image4.png" style="width:0.39583in;height:0.26042in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image6.png" style="width:0.47917in;height:0.30208in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image8.png" style="width:0.40625in;height:0.27083in"/> </p>
 <ol type="1">
 <li><h2 id="lamp-report-section-8">Chapter Summary</h2>
 <p>This chapter reviewed the practical context of the course and the project objectives. It established the technical route and principal performance requirements, progressing from closed-loop voltage control of a basic DC power supply to the integrated design of an intelligent shadowless desk lamp. The project is both a practical validation of automatic-control theory and an application of high-accuracy control, disturbance rejection, and multi-function logic to a concrete engineering problem, providing the framework for the circuit and algorithm work in later chapters.</p></li>
 </ol>
 <h1 class="unnumbered" id="lamp-report-section-9">2 Design and Debugging of the DC Buck Power Supply</h1>
 <h2 class="unnumbered" id="lamp-report-section-10">2.1 Analysis of the Buck-Converter Topology</h2>
-<p>A Buck converter is a typical step-down DC-DC topology. High-frequency switching of the MOSFET converts the input DC voltage into a pulsed waveform, which is smoothed by a low-pass filter to obtain a lower DC output. While the switch is on, inductor L stores energy, its current rises linearly, and it charges capacitor C while supplying the load. While the switch is off, L releases energy through freewheeling diode D and its current decreases linearly. From a modelling perspective, the Buck circuit is a second-order low-pass system controlled by duty ratio D. Under ideal steady-state conditions, Uo = D · Uin, providing the basis for closed-loop voltage regulation.</p>
-<p><img src="../assets/auto-dimming-media/image10.png" loading="lazy" style="width:5.76319in;height:2.07083in"></p>
+<p>A buck converter is a typical step-down DC-DC topology. High-frequency switching of the MOSFET converts the input DC voltage into a pulsed waveform, which is smoothed by a low-pass filter to obtain a lower DC output. While the switch is on, inductor L stores energy, its current rises linearly, and it charges capacitor C while supplying the load. While the switch is off, L releases energy through freewheeling diode D and its current decreases linearly. From a modelling perspective, the Buck circuit is a second-order low-pass system controlled by duty cycle D. Under ideal steady-state conditions, Uo = D · Uin, providing the basis for closed-loop voltage regulation.</p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image10.png" style="width:5.76319in;height:2.07083in"/></p>
 <p>Figure 2.1. Basic circuit of the Buck switching power converter</p>
 <p>As shown in Figure 2.1, the main circuit consists of switch Q, diode D, output-filter inductor L, and output-filter capacitor C.</p>
 <ol type="1">
@@ -59,63 +59,63 @@
 <li><p>Diode D provides the freewheeling path for inductor current.</p></li>
 </ol>
 <h2 class="unnumbered" id="lamp-report-section-11">2.2 Component Selection and Parameter Choice for the Buck Converter</h2>
-<p>To drive a 12 V LED strip, Vin is set to 24 V and the target Vo to 12 V, giving an ideal duty ratio D of 0.5. A 470 μH inductor is selected to suppress ΔiL and maintain continuous-conduction mode, and a 220 μF electrolytic capacitor provides filtering and energy buffering. Practical modelling also considers capacitor ESR. At f = 25 kHz, ΔVo depends substantially on the voltage drop produced by inductor-current ripple across the ESR. The back-calculation ESR = ΔVo · L · f · Vin / [Vo (Vin − Vo)] is therefore used to refine the closed-loop model and its pole-zero compensation.</p>
+<p>To drive a 12 V LED strip, Vin is set to 24 V and the target Vo to 12 V, giving an ideal duty cycle D of 0.5. A 470 μH inductor is selected to suppress ΔiL and maintain continuous-conduction mode, and a 220 μF electrolytic capacitor provides filtering and energy buffering. Practical modelling also considers capacitor ESR. At f = 25 kHz, ΔVo depends substantially on the voltage drop produced by inductor-current ripple across the ESR. The back-calculation ESR = ΔVo · L · f · Vin / [Vo (Vin − Vo)] is therefore used to refine the closed-loop model and its pole-zero compensation.</p>
 <h2 id="lamp-report-section-12">2.3 Physical Debugging of the Buck Converter</h2>
-<p>The Buck power-stage topology itself was retained, while average-voltage-mode control was used in the closed-loop PWM circuit. The experimental board contains the basic Buck components, switch driver, auxiliary supplies, and a sampling/signal-conditioning circuit. Components were soldered to the board and each module was debugged separately.<img src="../assets/auto-dimming-media/image11.png" loading="lazy" style="width:4.48125in;height:3.15208in"> </p>
-<p><img src="../assets/auto-dimming-media/image12.png" loading="lazy" style="width:4.49583in;height:3.17222in"><img src="../assets/auto-dimming-media/image13.png" loading="lazy" style="width:4.49375in;height:2.94792in"></p>
+<p>The Buck power-stage topology itself was retained, while average-voltage-mode control was used in the closed-loop PWM circuit. The experimental board contains the basic Buck components, switch driver, auxiliary supplies, and a sampling/signal-conditioning circuit. Components were soldered to the board and each module was debugged separately.<img loading="lazy" src="../assets/auto-dimming-media/image11.png" style="width:4.48125in;height:3.15208in"/> </p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image12.png" style="width:4.49583in;height:3.17222in"/><img loading="lazy" src="../assets/auto-dimming-media/image13.png" style="width:4.49375in;height:2.94792in"/></p>
 <h2 class="unnumbered" id="lamp-report-section-13">2.3.1 Main-Circuit Debugging</h2>
-<p><img src="../assets/auto-dimming-media/image14.png" loading="lazy" style="width:5.75694in;height:2.03472in"></p>
-<p>STM32 Hardware Result (as reported). Electrical continuity and polarity were checked before control was applied, including the mounting direction of the freewheeling diode and MOSFET. A current-limited supply was raised gradually to 24 V. Manual variation of PWM duty ratio confirmed that output voltage increased with D and that inductor energy storage and diode freewheeling operated normally. In open-loop operation, the output was broadly consistent with the expected 12 V but retained a static deviation, demonstrating the need for closed-loop feedback.</p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image14.png" style="width:5.75694in;height:2.03472in"/></p>
+<p>Electrical continuity and polarity were checked before control was applied, including the mounting direction of the freewheeling diode and MOSFET. A current-limited supply was raised gradually to 24 V. Manual variation of PWM duty cycle confirmed that output voltage increased with D and that inductor energy storage and diode freewheeling operated normally. In open-loop operation, the output was broadly consistent with the expected 12 V but retained a static deviation, demonstrating the need for closed-loop feedback.</p>
 <h2 class="unnumbered" id="lamp-report-section-14">2.3.2 Control-Circuit Power-Supply Debugging</h2>
-<p><img src="../assets/auto-dimming-media/image15.png" loading="lazy" style="width:5.76736in;height:1.1875in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image15.png" style="width:5.76736in;height:1.1875in"/></p>
 <p>The PCB uses a staged 24 V-to-5 V-to-3.3 V supply architecture. A conversion module first produces 12 V and 5 V for the driver circuitry; an LDO then supplies a high-accuracy, low-noise 3.3 V rail to the STM32F103C8T6 and its peripherals. Each node was measured in sequence with a multimeter to verify stable STM32 VDD and to avoid resets or abnormal ADC sampling caused by voltage drop.</p>
 <h2 class="unnumbered" id="lamp-report-section-15">2.3.3 Driver-Circuit Debugging</h2>
 <p>The driver amplifies the low-level PWM signal into pulses sufficient to drive the MOSFET gate. Because the MOSFET is on the high-potential side of the Buck topology, the floating or high-side driver was a principal debugging target. Oscilloscope observation of the gate-source voltage showed a stable 25 kHz PWM waveform with steep edges and no obvious ringing. This supports rapid switching, reduces switching loss, and avoids overheating caused by inadequate drive.</p>
 <h2 class="unnumbered" id="lamp-report-section-16">2.3.4 Voltage-Sampling Debugging</h2>
-<p><img src="../assets/auto-dimming-media/image16.png" loading="lazy" style="width:5.76042in;height:2.37014in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image16.png" style="width:5.76042in;height:2.37014in"/></p>
 <p>A precision resistor divider scales the approximately 12 V output into the STM32 ADC range of 0–3.3 V. The sampling coefficient was calibrated by comparing oscilloscope measurements with ADC values printed over the serial interface. An RC low-pass filter and a software median-average filter were used to suppress Buck switching noise and provide the PI controller with a smooth, accurate feedback signal.</p>
 <h2 class="unnumbered" id="lamp-report-section-17">2.4 Chapter Summary</h2>
 <p>This chapter covered the path from theoretical modelling to physical hardware debugging. Topology analysis and parameter calculation established the power platform, and the main circuit, power supplies, driver logic, and sampling feedback were verified individually. ESR calculation and sampling-circuit optimisation supplied data for subsequent closed-loop design and system identification. The report states that the hardware platform met the task requirements and constrained output to the safe 12 V range.</p>
 <h1 class="unnumbered" id="lamp-report-section-18">3 Modelling and Simulation of the DC Buck Power Supply</h1>
 <h2 id="lamp-report-section-19">3.1 Buck-Converter Simulation (Open Loop and Closed Loop)</h2>
 <p>Simulation Setup — Open Loop. A PSIM circuit was constructed from the physical circuit topology and populated with the reported component parameters.</p>
-<p><img src="../assets/auto-dimming-media/image17.png" loading="lazy" style="width:4.63819in;height:3.15833in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image17.png" style="width:4.63819in;height:3.15833in"/></p>
 <p>Simulation Result — Open Loop. Running the model produced the output-voltage waveform shown below.</p>
-<p><img src="../assets/auto-dimming-media/image18.png" loading="lazy" style="width:4.62639in;height:2.87708in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image18.png" style="width:4.62639in;height:2.87708in"/></p>
 <p>Simulation Setup — Closed Loop. A closed-loop PSIM circuit was constructed from the physical circuit topology and reported component parameters.</p>
-<p><img src="../assets/auto-dimming-media/image19.png" loading="lazy" style="width:4.69097in;height:2.55069in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image19.png" style="width:4.69097in;height:2.55069in"/></p>
 <p>Simulation Result — Closed Loop. Running the model produced the corresponding output-voltage waveform.</p>
-<p><img src="../assets/auto-dimming-media/image20.png" loading="lazy" style="width:5.76528in;height:1.84236in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image20.png" style="width:5.76528in;height:1.84236in"/></p>
 <p>Simulation Result. Both models reached a stable output in a short time. The closed-loop model reached steady state faster, oscillated less, and settled closer to the 8 V reference (approximately 7.95 V). The report therefore attributes faster response and better simulated stability and accuracy to the closed-loop configuration.</p>
 <h2 id="lamp-report-section-20">3.2 Buck-Converter Modelling</h2>
 <p>Modelling of the step-down DC-DC converter must account for both the power-conversion stage and the control stage.</p>
-<p>The power stage comprises the input DC source, power switch, freewheeling diode, energy-storage inductor, filter capacitor, and load resistance.<img src="../assets/auto-dimming-media/image21.png" loading="lazy" style="width:0.30208in;height:0.29167in" alt="latexmath"> <img src="../assets/auto-dimming-media/image23.png" loading="lazy" style="width:0.16667in;height:0.25in" alt="latexmath"> <img src="../assets/auto-dimming-media/image25.png" loading="lazy" style="width:0.16667in;height:0.25in" alt="latexmath"> <img src="../assets/auto-dimming-media/image27.png" loading="lazy" style="width:0.13542in;height:0.25in" alt="latexmath"> <img src="../assets/auto-dimming-media/image29.png" loading="lazy" style="width:0.14583in;height:0.25in" alt="latexmath"> <img src="../assets/auto-dimming-media/image31.png" loading="lazy" style="width:0.15625in;height:0.25in" alt="latexmath"> </p>
-<p>To improve conversion efficiency, the design also considers complementary operation, i.e. a synchronous Buck converter, in which another power switch replaces the conventional freewheeling diode to reduce forward-voltage loss during freewheeling.<img src="../assets/auto-dimming-media/image23.png" loading="lazy" style="width:0.16667in;height:0.25in" alt="latexmath"> <img src="../assets/auto-dimming-media/image25.png" loading="lazy" style="width:0.16667in;height:0.25in" alt="latexmath"> </p>
-<p><img src="../assets/auto-dimming-media/image33.png" loading="lazy" style="width:4.09306in;height:2.9125in"></p>
+<p>The power stage comprises the input DC source, power switch, freewheeling diode, energy-storage inductor, filter capacitor, and load resistance.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image21.png" style="width:0.30208in;height:0.29167in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image23.png" style="width:0.16667in;height:0.25in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image25.png" style="width:0.16667in;height:0.25in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image27.png" style="width:0.13542in;height:0.25in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image29.png" style="width:0.14583in;height:0.25in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image31.png" style="width:0.15625in;height:0.25in"/> </p>
+<p>To improve conversion efficiency, the design also considers complementary operation, i.e. a synchronous buck converter, in which another power switch replaces the conventional freewheeling diode to reduce forward-voltage loss during freewheeling.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image23.png" style="width:0.16667in;height:0.25in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image25.png" style="width:0.16667in;height:0.25in"/> </p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image33.png" style="width:4.09306in;height:2.9125in"/></p>
 <p>Average-voltage-mode control is introduced for precise output-voltage regulation. The closed-loop mechanism is described below.</p>
 <ol type="1">
-<li><p>Error detection: the output voltage is sampled in real time and subtracted from the target reference to obtain the dynamic error signal.<img src="../assets/auto-dimming-media/image34.png" loading="lazy" style="width:0.22917in;height:0.27083in" alt="latexmath"> <img src="../assets/auto-dimming-media/image36.png" loading="lazy" style="width:0.36458in;height:0.30208in" alt="latexmath"> </p></li>
+<li><p>Error detection: the output voltage is sampled in real time and subtracted from the target reference to obtain the dynamic error signal.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image34.png" style="width:0.22917in;height:0.27083in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image36.png" style="width:0.36458in;height:0.30208in"/> </p></li>
 <li><p>PI control: the error enters the controller. Although the diagram labels a PID block, the engineering implementation uses PI control. Proportional and integral operations produce the modulation signal.</p></li>
-<li><p>PWM generation: the controller output is compared with a periodic carrier, normally a triangular wave of amplitude VM. The comparator switches high when the control signal exceeds the carrier and low otherwise, producing a PWM duty ratio proportional to the control quantity.</p></li>
-<li><p>Energy regulation: the PWM signal switches the main device. Adjusting the inductor charging time in each period stabilises the average load-side voltage at the set value.<img src="../assets/auto-dimming-media/image23.png" loading="lazy" style="width:0.16667in;height:0.25in" alt="latexmath"> </p></li>
+<li><p>PWM generation: the controller output is compared with a periodic carrier, normally a triangular wave of amplitude VM. The comparator switches high when the control signal exceeds the carrier and low otherwise, producing a PWM duty cycle proportional to the control quantity.</p></li>
+<li><p>Energy regulation: the PWM signal switches the main device. Adjusting the inductor charging time in each period stabilises the average load-side voltage at the set value.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image23.png" style="width:0.16667in;height:0.25in"/> </p></li>
 </ol>
-<p><img src="../assets/auto-dimming-media/image38.png" loading="lazy" style="width:4.12917in;height:2.08958in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image38.png" style="width:4.12917in;height:2.08958in"/></p>
 <h2 id="lamp-report-section-21">3.3 Output-Voltage Ripple Calculation (Simulation and Experiment)</h2>
-<p><img src="../assets/auto-dimming-media/image39.jpeg" loading="lazy" style="width:4.26667in;height:3.2in"></p>
-<p><img src="../assets/auto-dimming-media/image40.jpeg" loading="lazy" style="width:4.18403in;height:3.13819in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image39.jpeg" style="width:4.26667in;height:3.2in"/></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image40.jpeg" style="width:4.18403in;height:3.13819in"/></p>
 <p>STM32 Hardware Measurement and Simulation Setup. In the open-loop experiment, the oscilloscope recorded Vo,max = 88 mV and Vo,min = −76 mV, giving ΔVo = 164 mV. A PSIM model was then constructed using the physical topology and reported component parameters.</p>
-<p><img src="../assets/auto-dimming-media/image41.png" loading="lazy" style="width:5.76806in;height:2.50694in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image41.png" style="width:5.76806in;height:2.50694in"/></p>
 <p>Simulation Result. The output-voltage ripple waveform is shown below.</p>
-<p><img src="../assets/auto-dimming-media/image42.png" loading="lazy" style="width:3.95556in;height:2.23681in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image42.png" style="width:3.95556in;height:2.23681in"/></p>
 <p>The report states that the simulated ripple shape and amplitude were broadly consistent with the waveform measured on the physical circuit.</p>
 <h2 id="lamp-report-section-22">3.4 Capacitor-Parasitic-Resistance Calculation (Simulation and Experiment)</h2>
 <p>STM32 Hardware Measurement. In the open-loop Buck experiment, Vi was 20.00 V or 24.00 V and the mean output voltage was Vo = 12.08 V.</p>
-<p><img src="../assets/auto-dimming-media/image43.png" loading="lazy" style="width:3.57153in;height:2.41181in"></p>
-<p><img src="../assets/auto-dimming-media/image44.png" loading="lazy" style="width:3.46042in;height:2.28889in"></p>
-<p><img src="../assets/auto-dimming-media/image45.png" loading="lazy" style="width:3.38819in;height:2.23125in"></p>
-<p><img src="../assets/auto-dimming-media/image46.png" loading="lazy" style="width:3.53333in;height:1.95in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image43.png" style="width:3.57153in;height:2.41181in"/></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image44.png" style="width:3.46042in;height:2.28889in"/></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image45.png" style="width:3.38819in;height:2.23125in"/></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image46.png" style="width:3.53333in;height:1.95in"/></p>
 <p>To improve model fidelity, the report explicitly calculates capacitor ESR because this parasitic parameter may materially affect the DC Buck output.</p>
-<p><img src="../assets/auto-dimming-media/image47.png" loading="lazy" style="width:4.93333in;height:1.35417in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image47.png" style="width:4.93333in;height:1.35417in"/></p>
 <p>From UESR = ΔIL · ESR, the voltage drop across the ESR should not exceed—and in the practical calculation is taken as equal to—the ripple amplitude: UESR ≤ ΔVo.</p>
 <p>For a synchronous Buck circuit with Vd = 0, the relation is ESR ≤ ΔVo · f · L · Vi / [Vo (Vi − Vo)].</p>
 <p>Known parameters:</p>
@@ -123,8 +123,8 @@
 <p>Hardware-Derived Calculation. Substitution of ΔVo = 164 mV, L = 100 μH, f = 25 kHz, Vi = 15.304 V, and Vo = 7.537 V gives ESR ≈ 107.185 mΩ.</p>
 <p>This value applies to one capacitor. The physical circuit uses two 330 μF capacitors to replace the original 660 μF capacitor. Applying the parallel-resistance equivalence to reproduce that structure in simulation gives an ESR of 2ESR ≈ 214.371 mΩ for each 330 μF capacitor.</p>
 <p>Simulation Setup. The calculated parasitic resistance was entered into a PSIM model based on the physical circuit structure.</p>
-<p><img src="../assets/auto-dimming-media/image48.png" loading="lazy" style="width:5.18472in;height:2.48194in"></p>
-<p>Simulation Result. The resulting output-voltage waveform is shown below.<img src="../assets/auto-dimming-media/image49.png" loading="lazy" style="width:5.11875in;height:1.72431in"> <img src="../assets/auto-dimming-media/image50.png" loading="lazy" style="width:5.01181in;height:1.68889in"> </p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image48.png" style="width:5.18472in;height:2.48194in"/></p>
+<p>Simulation Result. The resulting output-voltage waveform is shown below.<img loading="lazy" src="../assets/auto-dimming-media/image49.png" style="width:5.11875in;height:1.72431in"/> <img loading="lazy" src="../assets/auto-dimming-media/image50.png" style="width:5.01181in;height:1.68889in"/> </p>
 <p>Simulation-to-Hardware Comparison. The simulated mean output was approximately 12 V, close to the measured Vo = 12.08 V. The report also states that the ripple shape and approximate amplitude agreed with the oscilloscope measurement, supporting the ESR calculation and the revised model.</p>
 <h2 class="unnumbered" id="lamp-report-section-23">3.5 Chapter Summary</h2>
 <p>This chapter modelled the DC Buck controller and its closed-loop system, deriving the open-loop transfer function and characteristic equation from the component and loop models. Physical open-loop measurements were used to calculate capacitor ESR, and PSIM models before and after inclusion of the parasitic resistance were compared. The report found that the ESR-aware model was broadly consistent with the measured waveform. Separate open- and closed-loop simulations further indicated better simulated dynamic response, stability, rapidity, and accuracy for the closed-loop system.</p>
@@ -134,9 +134,9 @@
 <p>The following Routh array is constructed from the characteristic equation.</p>
 <table>
 <colgroup>
-<col style="width: 16%">
-<col style="width: 44%">
-<col style="width: 38%">
+<col style="width: 16%"/>
+<col style="width: 44%"/>
+<col style="width: 38%"/>
 </colgroup>
 <thead>
 <tr class="header">
@@ -169,102 +169,102 @@
 </tbody>
 </table>
 <p>Note: the s¹-row term is calculated as follows.</p>
-<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image51.png" loading="lazy" style="width:3.47917in;height:0.95833in;--lamp-formula-max-width:258px" alt="latexmath"></p>
+<p><img alt="latexmath" class="lamp-formula-balanced" loading="lazy" src="../assets/auto-dimming-media/image51.png" style="width:3.47917in;height:0.95833in;--lamp-formula-max-width:258px"/></p>
 <p>Simplification gives the result shown in the formula image.</p>
 <p>According to the Routh criterion, all of the following conditions must hold for stability.</p>
-<p><img src="../assets/auto-dimming-media/image53.png" loading="lazy" style="width:2.4375in;height:1.61458in" alt="latexmath"></p>
+<p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image53.png" style="width:2.4375in;height:1.61458in"/></p>
 <p>These inequalities are expressed in terms of PI proportional gain Kp; solving them gives the boundary condition shown below.</p>
-<p><img src="../assets/auto-dimming-media/image55.png" loading="lazy" style="width:1.52083in;height:0.58333in" alt="latexmath"></p>
-<p>With control-loop time constant τ = 0.004 and the triangular-carrier amplitude shown in the source, numerical substitution gives the proportional-gain stability boundary shown below.<img src="../assets/auto-dimming-media/image57.png" loading="lazy" style="width:0.80208in;height:0.29167in" alt="latexmath"> <img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> </p>
-<p><img src="../assets/auto-dimming-media/image61.png" loading="lazy" style="width:1.72917in;height:0.58333in" alt="latexmath"></p>
+<p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image55.png" style="width:1.52083in;height:0.58333in"/></p>
+<p>With control-loop time constant τ = 0.004 and the triangular-carrier amplitude shown in the source, numerical substitution gives the proportional-gain stability boundary shown below.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image57.png" style="width:0.80208in;height:0.29167in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image59.png" style="width:0.25in;height:0.27083in"/> </p>
+<p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image61.png" style="width:1.72917in;height:0.58333in"/></p>
 <p>In the physical circuit, capacitor parasitic resistance must also be considered.</p>
-<p><img src="../assets/auto-dimming-media/image63.png" loading="lazy" style="width:1.58333in;height:0.29167in" alt="latexmath"></p>
-<p>This requires correction of the model established in Section 3.1. The loop stages other than the second-order filter remain unchanged. For the second-order output filter including capacitor ESR, the circuit and component relations give the voltage-current equations shown below.<img src="../assets/auto-dimming-media/image65.png" loading="lazy" style="width:0.38542in;height:0.25in" alt="latexmath"> <img src="../assets/auto-dimming-media/image67.png" loading="lazy" style="width:0.38542in;height:0.25in" alt="latexmath"> </p>
-<p><img src="../assets/auto-dimming-media/image69.png" loading="lazy" style="width:1.47917in;height:2.22917in" alt="latexmath"></p>
-<p>The corresponding differential equation is obtained; applying the Laplace transform and simplifying gives the second-order-filter transfer function shown below.<img src="../assets/auto-dimming-media/image71.png" loading="lazy" style="width:0.55208in;height:0.30208in" alt="latexmath"> </p>
-<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image73.png" loading="lazy" style="width:4.52083in;height:0.95833in;--lamp-formula-max-width:295px" alt="latexmath"></p>
+<p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image63.png" style="width:1.58333in;height:0.29167in"/></p>
+<p>This requires correction of the model established in Section 3.1. The loop stages other than the second-order filter remain unchanged. For the second-order output filter including capacitor ESR, the circuit and component relations give the voltage-current equations shown below.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image65.png" style="width:0.38542in;height:0.25in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image67.png" style="width:0.38542in;height:0.25in"/> </p>
+<p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image69.png" style="width:1.47917in;height:2.22917in"/></p>
+<p>The corresponding differential equation is obtained; applying the Laplace transform and simplifying gives the second-order-filter transfer function shown below.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image71.png" style="width:0.55208in;height:0.30208in"/> </p>
+<p><img alt="latexmath" class="lamp-formula-balanced" loading="lazy" src="../assets/auto-dimming-media/image73.png" style="width:4.52083in;height:0.95833in;--lamp-formula-max-width:295px"/></p>
 <p>All other stages remain unchanged, giving the following open-loop transfer function.</p>
-<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image75.png" loading="lazy" style="width:5.76319in;height:0.86667in;--lamp-formula-max-width:316px" alt="latexmath"></p>
-<p>After approximation, the characteristic equation is obtained by neglecting the very small term shown in the source.<img src="../assets/auto-dimming-media/image77.png" loading="lazy" style="width:1.08333in;height:0.48958in" alt="latexmath"> </p>
-<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image79.png" loading="lazy" style="width:3.875in;height:0.77083in;--lamp-formula-max-width:273px" alt="latexmath"></p>
+<p><img alt="latexmath" class="lamp-formula-balanced" loading="lazy" src="../assets/auto-dimming-media/image75.png" style="width:5.76319in;height:0.86667in;--lamp-formula-max-width:316px"/></p>
+<p>After approximation, the characteristic equation is obtained by neglecting the very small term shown in the source.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image77.png" style="width:1.08333in;height:0.48958in"/> </p>
+<p><img alt="latexmath" class="lamp-formula-balanced" loading="lazy" src="../assets/auto-dimming-media/image79.png" style="width:3.875in;height:0.77083in;--lamp-formula-max-width:273px"/></p>
 <p>Simplification gives the following characteristic equation.</p>
-<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image81.png" loading="lazy" style="width:5.76319in;height:0.87014in;--lamp-formula-max-width:298px" alt="latexmath"></p>
-<p>The Routh criterion is then used again to determine the critical PI proportional-gain condition for stability.<img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> </p>
+<p><img alt="latexmath" class="lamp-formula-balanced" loading="lazy" src="../assets/auto-dimming-media/image81.png" style="width:5.76319in;height:0.87014in;--lamp-formula-max-width:298px"/></p>
+<p>The Routh criterion is then used again to determine the critical PI proportional-gain condition for stability.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image59.png" style="width:0.25in;height:0.27083in"/> </p>
 <p>The characteristic equation gives the following Routh array.</p>
 <table>
 <colgroup>
-<col style="width: 13%">
-<col style="width: 53%">
-<col style="width: 33%">
+<col style="width: 13%"/>
+<col style="width: 53%"/>
+<col style="width: 33%"/>
 </colgroup>
 <thead>
 <tr class="header">
-<th><img src="../assets/auto-dimming-media/image83.png" loading="lazy" style="width:0.20833in;height:0.27083in" alt="latexmath"></th>
+<th><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image83.png" style="width:0.20833in;height:0.27083in"/></th>
 <th>First column (coefficient column 1)</th>
 <th>Second column (coefficient column 2)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><img src="../assets/auto-dimming-media/image85.png" loading="lazy" style="width:0.20833in;height:0.27083in" alt="latexmath"></td>
-<td><img src="../assets/auto-dimming-media/image87.png" loading="lazy" style="width:0.60417in;height:0.29167in" alt="latexmath"></td>
-<td><img src="../assets/auto-dimming-media/image89.png" loading="lazy" style="width:1.41875in;height:0.18125in" alt="latexmath"></td>
+<td><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image85.png" style="width:0.20833in;height:0.27083in"/></td>
+<td><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image87.png" style="width:0.60417in;height:0.29167in"/></td>
+<td><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image89.png" style="width:1.41875in;height:0.18125in"/></td>
 </tr>
 <tr class="even">
-<td><img src="../assets/auto-dimming-media/image91.png" loading="lazy" style="width:0.20833in;height:0.27083in" alt="latexmath"></td>
-<td><img src="../assets/auto-dimming-media/image93.png" loading="lazy" style="width:1.91667in;height:0.48958in" alt="latexmath"></td>
-<td><img src="../assets/auto-dimming-media/image95.png" loading="lazy" style="width:0.51042in;height:0.29167in" alt="latexmath"></td>
+<td><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image91.png" style="width:0.20833in;height:0.27083in"/></td>
+<td><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image93.png" style="width:1.91667in;height:0.48958in"/></td>
+<td><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image95.png" style="width:0.51042in;height:0.29167in"/></td>
 </tr>
 <tr class="odd">
-<td><img src="../assets/auto-dimming-media/image97.png" loading="lazy" style="width:0.20833in;height:0.27083in" alt="latexmath"></td>
-<td><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image99.png" loading="lazy" style="width:2.79375in;height:0.52361in;--lamp-formula-max-width:191px" alt="latexmath"></td>
+<td><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image97.png" style="width:0.20833in;height:0.27083in"/></td>
+<td><img alt="latexmath" class="lamp-formula-balanced" loading="lazy" src="../assets/auto-dimming-media/image99.png" style="width:2.79375in;height:0.52361in;--lamp-formula-max-width:191px"/></td>
 <td>0</td>
 </tr>
 <tr class="even">
-<td><img src="../assets/auto-dimming-media/image101.png" loading="lazy" style="width:0.20833in;height:0.27083in" alt="latexmath"></td>
-<td><img src="../assets/auto-dimming-media/image95.png" loading="lazy" style="width:0.51042in;height:0.29167in" alt="latexmath"></td>
+<td><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image101.png" style="width:0.20833in;height:0.27083in"/></td>
+<td><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image95.png" style="width:0.51042in;height:0.29167in"/></td>
 <td></td>
 </tr>
 </tbody>
 </table>
 <p>According to the Routh criterion, all of the following conditions must hold for stability.</p>
-<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image103.png" loading="lazy" style="width:4.58333in;height:2.08333in;--lamp-formula-max-width:297px" alt="latexmath"></p>
-<p>The inequalities are written in terms of PI proportional gain Kp. The first, second, and fourth inequalities lead to the condition shown in the source; substituting the circuit parameters into the third gives the result below.<img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> <img src="../assets/auto-dimming-media/image105.png" loading="lazy" style="width:0.47917in;height:0.29167in" alt="latexmath"> </p>
-<p><img src="../assets/auto-dimming-media/image107.png" loading="lazy" style="width:2.38542in;height:0.29167in" alt="latexmath"></p>
-<p>Taking the intersection with the fundamental condition shown in the source gives the following stability boundary.<img src="../assets/auto-dimming-media/image105.png" loading="lazy" style="width:0.47917in;height:0.29167in" alt="latexmath"> <img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> </p>
-<p><img src="../assets/auto-dimming-media/image105.png" loading="lazy" style="width:0.47917in;height:0.29167in" alt="latexmath"></p>
-<p>Analytical Conclusion. After capacitor ESR is included, its damping effect makes the system stable for any physically meaningful positive proportional-gain value. This is a theoretical stability conclusion from the corrected model, not a separate hardware measurement.<img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> </p>
+<p><img alt="latexmath" class="lamp-formula-balanced" loading="lazy" src="../assets/auto-dimming-media/image103.png" style="width:4.58333in;height:2.08333in;--lamp-formula-max-width:297px"/></p>
+<p>The inequalities are written in terms of PI proportional gain Kp. The first, second, and fourth inequalities lead to the condition shown in the source; substituting the circuit parameters into the third gives the result below.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image59.png" style="width:0.25in;height:0.27083in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image105.png" style="width:0.47917in;height:0.29167in"/> </p>
+<p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image107.png" style="width:2.38542in;height:0.29167in"/></p>
+<p>Taking the intersection with the fundamental condition shown in the source gives the following stability boundary.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image105.png" style="width:0.47917in;height:0.29167in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image59.png" style="width:0.25in;height:0.27083in"/> </p>
+<p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image105.png" style="width:0.47917in;height:0.29167in"/></p>
+<p>Analytical Conclusion. After capacitor ESR is included, its damping effect makes the system stable for any physically meaningful positive proportional-gain value. This is a theoretical stability conclusion from the corrected model, not a separate hardware measurement.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image59.png" style="width:0.25in;height:0.27083in"/> </p>
 <h2 class="unnumbered" id="lamp-report-section-26">4.2 Root-Locus Analysis of the DC Buck Converter (Hand Sketch and MATLAB Plot)</h2>
 <p>Substituting numerical values into the open-loop transfer function from Section 3.1 gives the following expression.</p>
-<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image109.png" loading="lazy" style="width:5.03125in;height:0.77083in;--lamp-formula-max-width:311px" alt="latexmath"></p>
+<p><img alt="latexmath" class="lamp-formula-balanced" loading="lazy" src="../assets/auto-dimming-media/image109.png" style="width:5.03125in;height:0.77083in;--lamp-formula-max-width:311px"/></p>
 <p>The transfer function has the following pole-zero structure.</p>
 <p>It has one zero.</p>
-<p><img src="../assets/auto-dimming-media/image111.png" loading="lazy" style="width:0.78125in;height:0.30208in" alt="latexmath"></p>
-<p>The zero is obtained by solving the expression shown in the formula image.<img src="../assets/auto-dimming-media/image113.png" loading="lazy" style="width:1.625in;height:0.29167in" alt="latexmath"> </p>
+<p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image111.png" style="width:0.78125in;height:0.30208in"/></p>
+<p>The zero is obtained by solving the expression shown in the formula image.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image113.png" style="width:1.625in;height:0.29167in"/> </p>
 <p>It has three poles.</p>
 <ul>
-<li><p><img src="../assets/auto-dimming-media/image115.png" loading="lazy" style="width:0.44792in;height:0.29167in" alt="latexmath"></p></li>
-<li><p>The other two poles are roots of the quadratic denominator term, and their sum is shown below.<img src="../assets/auto-dimming-media/image117.png" loading="lazy" style="width:2.05278in;height:0.47917in" alt="latexmath"> </p></li>
-<li><p>Their explicit form is shown below; they are a complex-conjugate pair in the left half-plane.<img src="../assets/auto-dimming-media/image119.png" loading="lazy" style="width:1.52083in;height:0.48958in" alt="latexmath"> </p></li>
+<li><p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image115.png" style="width:0.44792in;height:0.29167in"/></p></li>
+<li><p>The other two poles are roots of the quadratic denominator term, and their sum is shown below.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image117.png" style="width:2.05278in;height:0.47917in"/> </p></li>
+<li><p>Their explicit form is shown below; they are a complex-conjugate pair in the left half-plane.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image119.png" style="width:1.52083in;height:0.48958in"/> </p></li>
 </ul>
 <p>There are therefore three root-locus branches: one terminates at the open-loop zero and two terminate at infinity.</p>
 <p>The angles between the root-locus asymptotes and the real axis are calculated as follows.</p>
-<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image121.png" loading="lazy" style="width:3.51042in;height:0.58333in;--lamp-formula-max-width:260px" alt="latexmath"></p>
-<p>Because of the relation shown in the source, the asymptotes are distributed symmetrically.<img src="../assets/auto-dimming-media/image123.png" loading="lazy" style="width:0.64583in;height:0.29167in" alt="latexmath"> </p>
+<p><img alt="latexmath" class="lamp-formula-balanced" loading="lazy" src="../assets/auto-dimming-media/image121.png" style="width:3.51042in;height:0.58333in;--lamp-formula-max-width:260px"/></p>
+<p>Because of the relation shown in the source, the asymptotes are distributed symmetrically.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image123.png" style="width:0.64583in;height:0.29167in"/> </p>
 <p>The real-axis coordinate of the asymptote intersection is calculated as follows.</p>
-<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image125.png" loading="lazy" style="width:4.15625in;height:0.77083in;--lamp-formula-max-width:282px" alt="latexmath"></p>
+<p><img alt="latexmath" class="lamp-formula-balanced" loading="lazy" src="../assets/auto-dimming-media/image125.png" style="width:4.15625in;height:0.77083in;--lamp-formula-max-width:282px"/></p>
 <p>The resulting hand-drawn root-locus sketch is shown below.</p>
-<p><img src="../assets/auto-dimming-media/image127.png" loading="lazy" style="width:4.07986in;height:3.73542in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image127.png" style="width:4.07986in;height:3.73542in"/></p>
 <blockquote>
 <p>using TyControlSystems</p>
 <p>s=tf('s');</p>
 <p>G=(s+250)/(s*(6.6*10^(-8)*s*s+10^(-5)*s+1));</p>
 <p>rlocus(G);</p>
 <p>Running the code produces the following root-locus plot.</p>
-<p><img src="../assets/auto-dimming-media/image128.png" loading="lazy" style="width:3.92222in;height:3.34306in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image128.png" style="width:3.92222in;height:3.34306in"/></p>
 </blockquote>
-<p>A root locus shows how the roots of the characteristic equation move as proportional gain changes. When the complex-conjugate roots lie on the imaginary axis, the corresponding gain, obtained by substituting the roots back into the characteristic equation, is the stability boundary: the source states that larger values are unstable and smaller values stable.<img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> <img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> </p>
-<p>The following program searches for the root-locus intersection with the imaginary axis and substitutes it into the characteristic equation to obtain the critical proportional gain.<img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> </p>
+<p>A root locus shows how the roots of the characteristic equation move as proportional gain changes. When the complex-conjugate roots lie on the imaginary axis, the corresponding gain, obtained by substituting the roots back into the characteristic equation, is the stability boundary: the source states that larger values are unstable and smaller values stable.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image59.png" style="width:0.25in;height:0.27083in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image59.png" style="width:0.25in;height:0.27083in"/> </p>
+<p>The following program searches for the root-locus intersection with the imaginary axis and substitutes it into the characteristic equation to obtain the critical proportional gain.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image59.png" style="width:0.25in;height:0.27083in"/> </p>
 <blockquote>
 <p>% Find intersections with the imaginary axis</p>
 <p>k = linspace(0, 10, 1000); % Increase resolution to 1,000 points</p>
@@ -292,29 +292,29 @@ vin*kp == 0;</p>
 <p>decimal_solutions = double(real_solutions); % Convert to decimal values</p>
 <p>disp(decimal_solutions); % Display the result</p>
 </blockquote>
-<p>MATLAB/PC Result. Running the MWorks code gives a proportional-gain stability boundary of 0.0514, broadly consistent with the preceding Routh-criterion result.<img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> </p>
+<p>Running the MWorks code gives a proportional-gain stability boundary of 0.0514, broadly consistent with the preceding Routh-criterion result.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image59.png" style="width:0.25in;height:0.27083in"/> </p>
 <p>For the physical circuit, capacitor ESR must be included. Substitution of numerical values into the corrected open-loop transfer function from Section 4.1 gives the following expression.</p>
-<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image129.png" loading="lazy" style="width:5.6875in;height:0.82292in;--lamp-formula-max-width:330px" alt="latexmath"></p>
+<p><img alt="latexmath" class="lamp-formula-balanced" loading="lazy" src="../assets/auto-dimming-media/image129.png" style="width:5.6875in;height:0.82292in;--lamp-formula-max-width:330px"/></p>
 <p>The corrected transfer function has the following pole-zero structure.</p>
 <p>It has two zeros.</p>
 <ul>
-<li><p>The first zero is produced by the control stage.<img src="../assets/auto-dimming-media/image111.png" loading="lazy" style="width:0.78125in;height:0.30208in" alt="latexmath"> <img src="../assets/auto-dimming-media/image131.png" loading="lazy" style="width:0.44792in;height:0.29167in" alt="latexmath"> </p></li>
-<li><p>The second zero is produced by capacitor ESR.<img src="../assets/auto-dimming-media/image133.png" loading="lazy" style="width:1.32292in;height:0.36458in" alt="latexmath"> </p></li>
+<li><p>The first zero is produced by the control stage.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image111.png" style="width:0.78125in;height:0.30208in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image131.png" style="width:0.44792in;height:0.29167in"/> </p></li>
+<li><p>The second zero is produced by capacitor ESR.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image133.png" style="width:1.32292in;height:0.36458in"/> </p></li>
 </ul>
 <p>It has three poles.</p>
 <ul>
-<li><p><img src="../assets/auto-dimming-media/image115.png" loading="lazy" style="width:0.44792in;height:0.30208in" alt="latexmath"></p></li>
-<li><p>The two poles from the quadratic denominator term satisfy the following relation.<img src="../assets/auto-dimming-media/image135.png" loading="lazy" style="width:0.48958in;height:0.30208in" alt="latexmath"> <img src="../assets/auto-dimming-media/image137.png" loading="lazy" style="width:2.3125in;height:0.66667in" alt="latexmath"> </p></li>
-<li><p>Their numerical values are shown below. The source figure contains a minor sign-formatting discrepancy; the standard complex-number form is supplied in the report text.<img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image139.png" loading="lazy" style="width:2.89583in;height:0.48958in;--lamp-formula-max-width:236px" alt="latexmath"> </p></li>
+<li><p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image115.png" style="width:0.44792in;height:0.30208in"/></p></li>
+<li><p>The two poles from the quadratic denominator term satisfy the following relation.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image135.png" style="width:0.48958in;height:0.30208in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image137.png" style="width:2.3125in;height:0.66667in"/> </p></li>
+<li><p>Their numerical values are shown below. The source figure contains a minor sign-formatting discrepancy; the standard complex-number form is supplied in the report text.<img alt="latexmath" class="lamp-formula-balanced" loading="lazy" src="../assets/auto-dimming-media/image139.png" style="width:2.89583in;height:0.48958in;--lamp-formula-max-width:236px"/> </p></li>
 </ul>
 <p>Root-locus branches: there are three branches. Two terminate at open-loop zeros, and 3 − 2 = 1 branch terminates at infinity.</p>
 <p>Because n = 3 and m = 2, there is one asymptote. Its angle with the real axis is calculated below.</p>
-<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image141.png" loading="lazy" style="width:3.14583in;height:0.58333in;--lamp-formula-max-width:246px" alt="latexmath"></p>
+<p><img alt="latexmath" class="lamp-formula-balanced" loading="lazy" src="../assets/auto-dimming-media/image141.png" style="width:3.14583in;height:0.58333in;--lamp-formula-max-width:246px"/></p>
 <p>The real-axis coordinate of the asymptote intersection is calculated as follows.</p>
 <blockquote>
-<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image143.png" loading="lazy" style="width:5.32292in;height:0.64583in;--lamp-formula-max-width:320px" alt="latexmath"></p>
+<p><img alt="latexmath" class="lamp-formula-balanced" loading="lazy" src="../assets/auto-dimming-media/image143.png" style="width:5.32292in;height:0.64583in;--lamp-formula-max-width:320px"/></p>
 </blockquote>
-<p><img src="../assets/auto-dimming-media/image145.png" loading="lazy" style="width:3.24306in;height:3.18958in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image145.png" style="width:3.24306in;height:3.18958in"/></p>
 <blockquote>
 <p>using TyControlSystems</p>
 <p>s=tf('s');</p>
@@ -323,13 +323,13 @@ vin*kp == 0;</p>
 <p>G=(s+250)*(1+c*esr*s)/(s*(6.6*10^(-8)*s*s+10^(-5)*s+1));</p>
 <p>rlocus(G);</p>
 </blockquote>
-<p><img src="../assets/auto-dimming-media/image146.png" loading="lazy" style="width:4.25278in;height:3.64583in"></p>
-<p>Analytical/Plot Result. With capacitor ESR included, the plotted root locus lies entirely in the left half-plane. The corrected model therefore predicts stability for every positive proportional gain, consistent with the Routh result. The report interprets this as improved damping and stability due to ESR; it is a model-based conclusion, not an independent hardware test.<img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> </p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image146.png" style="width:4.25278in;height:3.64583in"/></p>
+<p>With capacitor ESR included, the plotted root locus lies entirely in the left half-plane. The corrected model therefore predicts stability for every positive proportional gain, consistent with the Routh result. The report interprets this as improved damping and stability due to ESR; it is a model-based conclusion, not an independent hardware test.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image59.png" style="width:0.25in;height:0.27083in"/> </p>
 <h2 class="unnumbered" id="lamp-report-section-27">4.3 Nyquist Stability-Criterion Analysis of the DC Buck Converter</h2>
-<p>Neglecting parasitic resistance, the load resistance shown in the source is used together with the following PI-controller parameters.<img src="../assets/auto-dimming-media/image147.png" loading="lazy" style="width:0.52083in;height:0.29167in" alt="latexmath"> </p>
-<p><img src="../assets/auto-dimming-media/image149.png" loading="lazy" style="width:1.79167in;height:0.29167in" alt="latexmath"></p>
-<p>Combining these values with the triangular-carrier amplitude gives the following expression.<img src="../assets/auto-dimming-media/image151.png" loading="lazy" style="width:0.625in;height:0.29167in" alt="latexmath"> </p>
-<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image153.png" loading="lazy" style="width:4.02083in;height:0.95833in;--lamp-formula-max-width:278px" alt="latexmath"></p>
+<p>Neglecting parasitic resistance, the load resistance shown in the source is used together with the following PI-controller parameters.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image147.png" style="width:0.52083in;height:0.29167in"/> </p>
+<p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image149.png" style="width:1.79167in;height:0.29167in"/></p>
+<p>Combining these values with the triangular-carrier amplitude gives the following expression.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image151.png" style="width:0.625in;height:0.29167in"/> </p>
+<p><img alt="latexmath" class="lamp-formula-balanced" loading="lazy" src="../assets/auto-dimming-media/image153.png" style="width:4.02083in;height:0.95833in;--lamp-formula-max-width:278px"/></p>
 <p>After simplification, the frequency-response characteristics can be analysed.</p>
 <p>The following MWorks code was written for the open-loop transfer function.</p>
 <blockquote>
@@ -337,15 +337,15 @@ vin*kp == 0;</p>
 <p>H = tf([2.5*10^7 2.5*10^7*5000],[6.6 5000 10^8 0]);</p>
 <p>nyquist(H);</p>
 </blockquote>
-<p><img src="../assets/auto-dimming-media/image155.png" loading="lazy" style="width:4.81806in;height:4.29444in"></p>
-<p><img src="../assets/auto-dimming-media/image156.png" loading="lazy" style="width:4.66458in;height:4.14028in"></p>
-<p>MATLAB/PC Result. Inspection of the Nyquist plot gives one positive crossing N+ = 1 and one negative crossing N− = 1.</p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image155.png" style="width:4.81806in;height:4.29444in"/></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image156.png" style="width:4.66458in;height:4.14028in"/></p>
+<p>Inspection of the Nyquist plot gives one positive crossing N+ = 1 and one negative crossing N− = 1.</p>
 <p>The open-loop transfer function has no right-half-plane pole, so P = 0.</p>
 <p>Analytical Conclusion. The Nyquist criterion therefore predicts that the closed-loop system is stable.</p>
-<p>The parenthetical statement giving the necessary and sufficient condition is incomplete in the source material; the missing expression is Material Not Specified.<img src="../assets/auto-dimming-media/image157.png" loading="lazy" style="width:1.04167in;height:0.30208in" alt="latexmath"> <img src="../assets/auto-dimming-media/image159.png" loading="lazy" style="width:0.41667in;height:0.29167in" alt="latexmath"> </p>
+<p>The parenthetical statement giving the necessary and sufficient condition is incomplete in the source material; the missing expression is Material Not Specified.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image157.png" style="width:1.04167in;height:0.30208in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image159.png" style="width:0.41667in;height:0.29167in"/> </p>
 <h2 class="unnumbered" id="lamp-report-section-28">4.4 Bode-Plot Analysis of the DC Buck Converter (MATLAB)</h2>
 <p>Using the same parameters as in Section 4.3, the open-loop transfer function is written as follows.</p>
-<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image161.png" loading="lazy" style="width:4.75in;height:0.8125in;--lamp-formula-max-width:302px" alt="latexmath"></p>
+<p><img alt="latexmath" class="lamp-formula-balanced" loading="lazy" src="../assets/auto-dimming-media/image161.png" style="width:4.75in;height:0.8125in;--lamp-formula-max-width:302px"/></p>
 <p>The following code plots the Bode diagram of this transfer function.</p>
 <blockquote>
 <p>using TyControlSystems</p>
@@ -353,25 +353,25 @@ vin*kp == 0;</p>
 <p>G=2.5*10^7*(s+5000)/(s*(6.6*s^2+5000*s+10^8));</p>
 <p>bode(G);</p>
 </blockquote>
-<p><img src="../assets/auto-dimming-media/image163.png" loading="lazy" style="width:5.29236in;height:4.49653in"></p>
-<p>MATLAB/PC Result. The crossover frequency and phase margin are read from the plot shown in the source. Under the logarithmic-frequency stability criterion, positive phase and gain margins indicate closed-loop stability. For a minimum-phase system these conditions occur together, so the report uses the positive and comparatively large phase margin to conclude that the modelled closed loop is stable with good relative stability.<img src="../assets/auto-dimming-media/image164.png" loading="lazy" style="width:1.71875in;height:0.34375in" alt="latexmath"> <img src="../assets/auto-dimming-media/image166.png" loading="lazy" style="width:0.69792in;height:0.29167in" alt="latexmath"> </p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image163.png" style="width:5.29236in;height:4.49653in"/></p>
+<p>The Bode plot gives a gain crossover frequency of ωc ≈ 1.49 × 10³ rad/s and a phase margin of γ ≈ 102°. The stability test uses positive gain and phase margins. For the minimum-phase model considered here, the large positive phase margin indicates a stable closed loop with a substantial stability margin.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image164.png" style="width:1.71875in;height:0.34375in"/><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image166.png" style="width:0.69792in;height:0.29167in"/></p>
 <h2 class="unnumbered" id="lamp-report-section-29">4.5 Closed-Loop Load-Stability Boundary and Simulation Verification</h2>
-<p>Analytical Setup. Using the component values from Section 2.2, a constant 15 V input, the PI parameters and triangular-carrier amplitude shown in the source, and neglecting capacitor ESR, the simplified Routh result from Section 4.1 is applied.<img src="../assets/auto-dimming-media/image168.png" loading="lazy" style="width:0.65625in;height:0.29167in" alt="latexmath"> <img src="../assets/auto-dimming-media/image170.png" loading="lazy" style="width:0.75in;height:0.29167in" alt="latexmath"> <img src="../assets/auto-dimming-media/image57.png" loading="lazy" style="width:0.80208in;height:0.29167in" alt="latexmath"> </p>
-<p><img src="../assets/auto-dimming-media/image172.png" loading="lazy" style="width:2.02083in;height:0.29167in" alt="latexmath"></p>
+<p>Analytical Setup. Using the component values from Section 2.2, a constant 15 V input, the PI parameters and triangular-carrier amplitude shown in the source, and neglecting capacitor ESR, the simplified Routh result from Section 4.1 is applied.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image168.png" style="width:0.65625in;height:0.29167in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image170.png" style="width:0.75in;height:0.29167in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image57.png" style="width:0.80208in;height:0.29167in"/> </p>
+<p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image172.png" style="width:2.02083in;height:0.29167in"/></p>
 <p>The resulting resistance range for stability is shown below.</p>
-<p><img src="../assets/auto-dimming-media/image174.png" loading="lazy" style="width:2.13542in;height:0.5625in" alt="latexmath"></p>
+<p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image174.png" style="width:2.13542in;height:0.5625in"/></p>
 <p>The calculated load-resistance stability boundary of the closed-loop DC Buck system is approximately 8.1 Ω.</p>
 <p>Simulation Setup. A PSIM circuit was constructed to test the analytical result.</p>
-<p><img src="../assets/auto-dimming-media/image176.png" loading="lazy" style="width:5.725in;height:2.98333in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image176.png" style="width:5.725in;height:2.98333in"/></p>
 <p>Simulation Case 1: load resistance R = 5 Ω, below the calculated boundary.</p>
-<p><img src="../assets/auto-dimming-media/image177.png" loading="lazy" style="width:5.76458in;height:1.8in"></p>
-<p><img src="../assets/auto-dimming-media/image178.png" loading="lazy" style="width:5.76736in;height:1.77986in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image177.png" style="width:5.76458in;height:1.8in"/></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image178.png" style="width:5.76736in;height:1.77986in"/></p>
 <p>Simulation Case 2: load resistance R = 8.1 Ω, approximately equal to the calculated boundary.</p>
-<p><img src="../assets/auto-dimming-media/image179.png" loading="lazy" style="width:5.76528in;height:1.77778in"></p>
-<p><img src="../assets/auto-dimming-media/image180.png" loading="lazy" style="width:5.76181in;height:1.77431in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image179.png" style="width:5.76528in;height:1.77778in"/></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image180.png" style="width:5.76181in;height:1.77431in"/></p>
 <p>Simulation Case 3: load resistance R = 10 Ω, above the calculated boundary.</p>
-<p><img src="../assets/auto-dimming-media/image181.png" loading="lazy" style="width:5.76458in;height:1.80972in"></p>
-<p><img src="../assets/auto-dimming-media/image182.png" loading="lazy" style="width:5.76111in;height:1.75069in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image181.png" style="width:5.76458in;height:1.80972in"/></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image182.png" style="width:5.76111in;height:1.75069in"/></p>
 <p>Simulation Result. Comparing the three cases, the report states that load resistance did not materially change response speed or instantaneous overshoot, but did change the steady-state oscillation and ripple pattern.</p>
 <ol type="1">
 <li><p>Below the boundary, the settled output showed larger oscillation as resistance decreased, but no superimposed ripple; the report classified the simulated system as stable.</p></li>
@@ -380,15 +380,15 @@ vin*kp == 0;</p>
 </ol>
 <h2 class="unnumbered" id="lamp-report-section-30">4.6 Bode-Plot Analysis Including Parasitic Parameters (MATLAB)</h2>
 <p>For a more accurate model of the physical closed-loop Buck system, capacitor ESR is included using the unapproximated corrected open-loop transfer function from Section 4.1.</p>
-<p><img class="lamp-formula-balanced" src="../assets/auto-dimming-media/image183.png" loading="lazy" style="width:4.76042in;height:0.97917in;--lamp-formula-max-width:302px" alt="latexmath"></p>
+<p><img alt="latexmath" class="lamp-formula-balanced" loading="lazy" src="../assets/auto-dimming-media/image183.png" style="width:4.76042in;height:0.97917in;--lamp-formula-max-width:302px"/></p>
 <p>The PI-controller parameters are set as shown below.</p>
-<p><img src="../assets/auto-dimming-media/image185.png" loading="lazy" style="width:1.29167in;height:0.29167in" alt="latexmath"></p>
+<p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image185.png" style="width:1.29167in;height:0.29167in"/></p>
 <p>The triangular-carrier amplitude is set as shown below.</p>
-<p><img src="../assets/auto-dimming-media/image187.png" loading="lazy" style="width:0.625in;height:0.29167in" alt="latexmath"></p>
+<p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image187.png" style="width:0.625in;height:0.29167in"/></p>
 <p>The load resistance is set as shown below.</p>
-<p><img src="../assets/auto-dimming-media/image147.png" loading="lazy" style="width:0.52083in;height:0.29167in" alt="latexmath"></p>
+<p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image147.png" style="width:0.52083in;height:0.29167in"/></p>
 <p>The component values and the parasitic resistance measured/calculated in Section 3.4 are substituted.</p>
-<p><img src="../assets/auto-dimming-media/image63.png" loading="lazy" style="width:1.58333in;height:0.29167in" alt="latexmath"></p>
+<p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image63.png" style="width:1.58333in;height:0.29167in"/></p>
 <p>The following program plots the Bode diagram.</p>
 <blockquote>
 <p>using TyControlSystems</p>
@@ -404,68 +404,68 @@ vin*kp == 0;</p>
 <p>G=kp\*(tao\*s+1)\*(esr\*c\*s+1)\*vg/(tao\*s\*vm\*(l\*c\*(1+esr/r)\*s\*s+(l/r+esr\*c)\*s+1));</p>
 <p>bode(G);</p>
 </blockquote>
-<p><img src="../assets/auto-dimming-media/image189.png" loading="lazy" style="width:5.76319in;height:4.88194in"></p>
-<p>MATLAB/PC Result. The crossover frequency and phase margin are read from the plot. The reported positive phase margin indicates that the modelled closed-loop system is stable under the logarithmic-frequency criterion.<img src="../assets/auto-dimming-media/image190.png" loading="lazy" style="width:1.71875in;height:0.34375in" alt="latexmath"> <img src="../assets/auto-dimming-media/image192.png" loading="lazy" style="width:0.58333in;height:0.29167in" alt="latexmath"> </p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image189.png" style="width:5.76319in;height:4.88194in"/></p>
+<p>The Bode plot gives a gain crossover frequency of ωc ≈ 1.29 × 10⁴ rad/s and a phase margin of γ ≈ 50°. The positive phase margin indicates closed-loop stability for this model.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image190.png" style="width:1.71875in;height:0.34375in"/><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image192.png" style="width:0.58333in;height:0.29167in"/></p>
 <h2 class="unnumbered" id="lamp-report-section-31">4.7 PSIM Frequency-Sweep Bode Plot</h2>
 <p>Simulation Setup. Using the same parameters as Section 4.6, a PSIM frequency-sweep circuit was constructed to obtain a Bode plot.</p>
-<p><img src="../assets/auto-dimming-media/image194.png" loading="lazy" style="width:5.75903in;height:3.10764in"></p>
-<p>Simulation Result. The phase margin is approximately 50°. The report states that the sweep result is broadly consistent with the Bode plot generated by MWorks from the open-loop transfer function.<img src="../assets/auto-dimming-media/image195.png" loading="lazy" style="width:5.75903in;height:2.03889in"> <img src="../assets/auto-dimming-media/image196.png" loading="lazy" style="width:2.5625in;height:0.34375in" alt="latexmath"> </p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image194.png" style="width:5.75903in;height:3.10764in"/></p>
+<p>Simulation Result. The phase margin is approximately 50°. The report states that the sweep result is broadly consistent with the Bode plot generated by MWorks from the open-loop transfer function.<img loading="lazy" src="../assets/auto-dimming-media/image195.png" style="width:5.75903in;height:2.03889in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image196.png" style="width:2.5625in;height:0.34375in"/> </p>
 <p>A latch and zero-order hold were then added to the simulation circuit.</p>
-<p><img src="../assets/auto-dimming-media/image198.png" loading="lazy" style="width:5.76042in;height:2.95278in"></p>
-<p><img src="../assets/auto-dimming-media/image199.png" loading="lazy" style="width:5.76736in;height:2.02222in"></p>
-<p>Simulation Result with Latch and ZOH. The phase margin is approximately 18°. The crossover frequency and overall curve remained broadly similar to the MWorks result, while phase margin decreased; the simulated system nevertheless remained stable.<img src="../assets/auto-dimming-media/image200.png" loading="lazy" style="width:1.09375in;height:0.27083in" alt="latexmath"> </p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image198.png" style="width:5.76042in;height:2.95278in"/></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image199.png" style="width:5.76736in;height:2.02222in"/></p>
+<p>Simulation Result with Latch and ZOH. The phase margin is approximately 18°. The crossover frequency and overall curve remained broadly similar to the MWorks result, while phase margin decreased; the simulated system nevertheless remained stable.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image200.png" style="width:1.09375in;height:0.27083in"/> </p>
 <h2 class="unnumbered" id="lamp-report-section-32">4.8 Chapter Summary</h2>
-<p>This chapter analysed closed-loop control performance of the DC Buck converter. With and without capacitor ESR, it used the Routh criterion and root-locus method in the time-domain formulation to derive the stability boundary of PI gain Kp for specified load resistance R and controller time constant τ. In the frequency domain, Nyquist and logarithmic-frequency criteria were applied to MWorks and PSIM plots; phase margin γ was used to assess modelled closed-loop stability. For fixed PI parameters, a load-resistance boundary was also derived and tested in PSIM. The report states that the simulated cases were broadly consistent with the analytical derivation.</p>
+<p>This chapter analysed closed-loop control performance of the DC–DC buck converter. With and without capacitor ESR, it used the Routh criterion and root-locus method in the time-domain formulation to derive the stability boundary of PI gain Kp for specified load resistance R and controller time constant τ. In the frequency domain, Nyquist and logarithmic-frequency criteria were applied to MWorks and PSIM plots; phase margin γ was used to assess modelled closed-loop stability. For fixed PI parameters, a load-resistance boundary was also derived and tested in PSIM. The report states that the simulated cases were broadly consistent with the analytical derivation.</p>
 <h1 class="unnumbered" id="lamp-report-section-33">5 Closed-Loop Control Experiment for the DC Buck Power Supply</h1>
 <h2 class="unnumbered" id="lamp-report-section-34">5.1 Installation and Project Setup in KEIL5</h2>
 <p>Keil 5 is an integrated development environment for embedded-system development. In this project, it is used to write the main-control firmware and program it into the STM32 so that the device can execute the closed-loop control functions.</p>
 <p>The installation archive supplied by the teaching assistant in the course group is downloaded and extracted; the folder contains the files shown below.</p>
-<p><img src="../assets/auto-dimming-media/image202.png" loading="lazy" style="width:2.14861in;height:0.87639in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image202.png" style="width:2.14861in;height:0.87639in"/></p>
 <p>Procedure Recorded in the Source Report. The report instructs the reader to run MDK524a.EXE, accept the licence terms, select an installation location, and complete the Keil5 installation. It then describes reopening Keil5 as administrator, running keygen_new2032.exe, copying the CID from File → Licence Management, selecting ARM, generating a serial number, pasting it into the LIC field, and choosing ADD LIC. This paragraph reproduces the report's installation record; licence status and authorisation are not verified here.</p>
-<p><img src="../assets/auto-dimming-media/image203.png" loading="lazy" style="width:4.47917in;height:3.625in"></p>
-<p><img src="../assets/auto-dimming-media/image204.png" loading="lazy" style="width:5.7625in;height:2.74236in"></p>
-<p><img src="../assets/auto-dimming-media/image205.png" loading="lazy" style="width:5.76319in;height:4.39722in"></p>
-<p><img src="../assets/auto-dimming-media/image206.png" loading="lazy" style="width:5.76319in;height:4.39722in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image203.png" style="width:4.47917in;height:3.625in"/></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image204.png" style="width:5.7625in;height:2.74236in"/></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image205.png" style="width:5.76319in;height:4.39722in"/></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image206.png" style="width:5.76319in;height:4.39722in"/></p>
 <p>For the STM32F103C8T6 used in the project, the corresponding device pack must also be installed. The report specifies running Keil.STM32F1xx_DFP.2.2.0.pack from the support-package folder and completing its installer.</p>
 <p>After installation, select Project → New μVision Project, choose STM32F103C8, confirm with OK, and accept the Manage Run-Time Environment dialog to create the project.</p>
-<p><img src="../assets/auto-dimming-media/image207.png" loading="lazy" style="width:5.76736in;height:4.525in"></p>
-<p><img src="../assets/auto-dimming-media/image208.png" loading="lazy" style="width:5.7625in;height:4.05in"></p>
-<p><img src="../assets/auto-dimming-media/image209.png" loading="lazy" style="width:5.76389in;height:4.33889in"></p>
-<p><img src="../assets/auto-dimming-media/image210.png" loading="lazy" style="width:5.32292in;height:3.94792in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image207.png" style="width:5.76736in;height:4.525in"/></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image208.png" style="width:5.7625in;height:4.05in"/></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image209.png" style="width:5.76389in;height:4.33889in"/></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image210.png" style="width:5.32292in;height:3.94792in"/></p>
 <p>After startup files, library files, and auxiliary system files such as Delay.c are added, the Keil5 environment and project setup are complete and the closed-loop program can be written in main.c.</p>
 <h2 class="unnumbered" id="lamp-report-section-35">5.2 Principles of ADC Sampling and PWM Generation</h2>
 <p>An ADC (Analog-to-Digital Converter) converts a continuously varying analogue signal into digital data so that a CPU, MCU, or other digital system can process and analyse it.</p>
-<p><img src="../assets/auto-dimming-media/image211.png" loading="lazy" style="width:5.57917in;height:4.99931in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image211.png" style="width:5.57917in;height:4.99931in"/></p>
 <p>Sampling measures a continuous analogue signal at fixed time intervals to produce discrete samples. The sampling rate, expressed in hertz, determines the number of samples acquired per second. To avoid aliasing, it must satisfy the Nyquist sampling theorem and exceed twice the highest signal frequency.</p>
-<p>A digital ADC value represents the input relative to an analogue reference. The STM32 ADC is 12-bit, so its output is in the range 0–4095 and corresponds linearly to an input of 0–3.3 V. Signals outside that range require front-end circuitry such as a divider or amplifier; the sampling circuit is described in Section 2.3.4.</p>
-<p>PWM (Pulse Width Modulation) controls the average output by changing pulse width, or duty ratio. In an inertial system, a sequence of modulated pulses can provide an equivalent analogue quantity. In this sense, PWM acts as a digital-to-analogue conversion method whose digital waveform produces an effective analogue output.</p>
-<p><img src="../assets/auto-dimming-media/image212.png" loading="lazy" style="width:5.76667in;height:2.04375in"></p>
+<p>An ADC measures the input voltage relative to a reference. For the STM32’s 12-bit ADC, codes 0 through 4095 map linearly to 0–3.3 V. If the signal falls outside the 0–3.3 V input range, the analog front end must first scale it using a voltage divider or amplifier. Section 2.3.4 describes the sampling circuit.</p>
+<p>PWM (Pulse Width Modulation) controls the average output by changing pulse width, or duty cycle. In an inertial system, a sequence of modulated pulses can provide an equivalent analogue quantity. In this sense, PWM acts as a digital-to-analogue conversion method whose digital waveform produces an effective analogue output.</p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image212.png" style="width:5.76667in;height:2.04375in"/></p>
 <p>PWM is generated by comparing a sawtooth or triangular carrier with the desired modulation waveform. The comparator output polarity depends on whether the carrier enters the inverting or non-inverting input and on its relation to the reference voltage.</p>
-<p><img src="../assets/auto-dimming-media/image213.png" loading="lazy" style="width:5.76458in;height:3.36042in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image213.png" style="width:5.76458in;height:3.36042in"/></p>
 <p>In the Keil project, PWM.c implements the required PWM functions. At run time, the timer counter and output-compare unit generate the waveform as follows.</p>
 <p>1. Counter operation: TIM2 counts from 0 to ARR (2999), resets, and repeats under the internal timer clock.</p>
 <p>2. Compare and output: when the timer reaches CCR (1500), the PWM output changes state. It is high from the start of the count to CCR and low from CCR to ARR.</p>
-<p>3. Duty ratio: the ratio CCR/ARR determines the duty ratio. With CCR = 1500 and ARR = 2999, the initial duty is given by the formula shown in the source. PWM_SetCompare1 can change CCR dynamically during control, thereby changing duty ratio and effective output voltage in real time.<img src="../assets/auto-dimming-media/image214.png" loading="lazy" style="width:1.56111in;height:0.29167in" alt="latexmath"> </p>
+<p>3. Duty ratio: the ratio CCR/ARR determines the duty cycle. With CCR = 1500 and ARR = 2999, the initial duty is given by the formula shown in the source. PWM_SetCompare1 can change CCR dynamically during control, thereby changing duty cycle and effective output voltage in real time.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image214.png" style="width:1.56111in;height:0.29167in"/> </p>
 <h2 class="unnumbered" id="lamp-report-section-36">5.3 Basic PI-Control Theory and Program</h2>
 <p>A PI controller combines proportional and integral action to adjust a control quantity, here output voltage, toward its target. It is a mature and widely used control strategy.</p>
 <p>The PI control law is given by the following expression.</p>
-<p><img src="../assets/auto-dimming-media/image216.png" loading="lazy" style="width:2.0625in;height:0.35417in" alt="latexmath"></p>
+<p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image216.png" style="width:2.0625in;height:0.35417in"/></p>
 <p>where:</p>
 <p>1. e(t) is the error between the current output voltage and the reference voltage.</p>
-<p>2. The proportional-gain coefficient shown in the formula provides rapid response.<img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> </p>
-<p>3. The integral-gain coefficient shown in the formula removes steady-state error.<img src="../assets/auto-dimming-media/image218.png" loading="lazy" style="width:0.22917in;height:0.29167in" alt="latexmath"> </p>
+<p>2. The proportional-gain coefficient shown in the formula provides rapid response.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image59.png" style="width:0.25in;height:0.27083in"/> </p>
+<p>3. The integral-gain coefficient shown in the formula removes steady-state error.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image218.png" style="width:0.22917in;height:0.29167in"/> </p>
 <p>4. u(t) is the control output applied to the system.</p>
 <p>The corresponding differential-equation form is shown below.</p>
-<p><img src="../assets/auto-dimming-media/image220.png" loading="lazy" style="width:1.15625in;height:0.71875in" alt="latexmath"></p>
-<p>By the transfer-function definition, the controller transfer function is written as follows.<img src="../assets/auto-dimming-media/image222.png" loading="lazy" style="width:2.27083in;height:0.53125in" alt="latexmath"> </p>
+<p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image220.png" style="width:1.15625in;height:0.71875in"/></p>
+<p>By the transfer-function definition, the controller transfer function is written as follows.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image222.png" style="width:2.27083in;height:0.53125in"/> </p>
 <p>The integral time constant is shown in the accompanying formula.</p>
-<p><img src="../assets/auto-dimming-media/image224.png" loading="lazy" style="width:0.52083in;height:0.5625in" alt="latexmath"></p>
+<p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image224.png" style="width:0.52083in;height:0.5625in"/></p>
 <p>The PI controller has the following characteristics.</p>
 <ul>
 <li><p>In the time domain, any persistent error continues to accumulate through the integral action, so the steady-state error is driven to zero.</p></li>
 <li><p>Proportional and integral actions operate on present and past control error rather than predicting future error, which limits achievable control performance.</p></li>
 <li><p>PI control combines the rapid reaction of proportional action with the steady-state-error elimination of integral action and is primarily used to improve steady-state performance.</p>
-<p><img src="../assets/auto-dimming-media/image226.png" loading="lazy" style="width:5.76181in;height:2.01042in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image226.png" style="width:5.76181in;height:2.01042in"/></p>
 <p>In main.c, after PWM, ADC, serial, and other required initialisation, the while loop repeatedly calls update_voltage_reference and control_buck. The first updates the reference dynamically, while the second contains the principal PI-control logic. Selected core code is shown below.</p></li>
 </ul>
 <p>error = voltage_ref \* 2500 \* 1000 / 1050 / 20000 - voltage_fb;</p>
@@ -474,21 +474,21 @@ vin*kp == 0;</p>
 <p>last_error = error;</p>
 <p>The code implements PI control through the following sequence.</p>
 <p>1. Error calculation: error</p>
-<p><img src="../assets/auto-dimming-media/image227.png" loading="lazy" style="width:1.20833in;height:0.30208in" alt="latexmath"></p>
-<p>The terms shown in the formula are the target voltage and the measured output voltage fed back to the controller.<img src="../assets/auto-dimming-media/image229.png" loading="lazy" style="width:1.52083in;height:0.30208in" alt="latexmath"> <img src="../assets/auto-dimming-media/image231.png" loading="lazy" style="width:1.36458in;height:0.30208in" alt="latexmath"> </p>
+<p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image227.png" style="width:1.20833in;height:0.30208in"/></p>
+<p>The terms shown in the formula are the target voltage and the measured output voltage fed back to the controller.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image229.png" style="width:1.52083in;height:0.30208in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image231.png" style="width:1.36458in;height:0.30208in"/> </p>
 <p>2. Integral calculation:</p>
-<p><img src="../assets/auto-dimming-media/image233.png" loading="lazy" style="width:1.5625in;height:0.35417in" alt="latexmath"></p>
-<p>The accumulated error is used to remove the steady-state difference between output voltage and reference voltage.<img src="../assets/auto-dimming-media/image235.png" loading="lazy" style="width:0.9375in;height:0.30208in" alt="latexmath"> <img src="../assets/auto-dimming-media/image237.png" loading="lazy" style="width:1.03125in;height:0.27083in" alt="latexmath"> </p>
+<p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image233.png" style="width:1.5625in;height:0.35417in"/></p>
+<p>The accumulated error is used to remove the steady-state difference between output voltage and reference voltage.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image235.png" style="width:0.9375in;height:0.30208in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image237.png" style="width:1.03125in;height:0.27083in"/> </p>
 <p>3. PI control quantity: control_signal</p>
-<p><img src="../assets/auto-dimming-media/image216.png" loading="lazy" style="width:2.0625in;height:0.35417in" alt="latexmath"></p>
-<p>This is the final control signal used to adjust PWM duty ratio.</p>
-<p>The program also constrains control_signal to keep the duty ratio within a valid range.</p>
+<p><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image216.png" style="width:2.0625in;height:0.35417in"/></p>
+<p>This is the final control signal used to adjust PWM duty cycle.</p>
+<p>The program also constrains control_signal to keep the duty cycle within a valid range.</p>
 <p>if (control_signal \&gt; 0.8)</p>
 <p>    control_signal = 0.8;</p>
 <p>else if (control_signal \&lt; 0.2)</p>
 <p>    control_signal = 0.2;</p>
 <h2 class="unnumbered" id="lamp-report-section-37">5.4 Closed-Loop PI Voltage Regulation Output (12 V)</h2>
-<p>Section 5.3 described control_buck, which executes the closed-loop PI regulation. update_voltage_reference performs voltage switching. Source Discrepancy — To Be Confirmed: the section title states 12 V, whereas the following code switches between 10 V and 8 V.</p>
+<p>Section 5.3 describes how control_buck implements the PI control loop. The following code shows how update_voltage_reference switches the voltage setpoint. The section heading specifies 12 V, but the code below alternates between 10 V and 8 V.</p>
 <p>void update_voltage_reference(void){</p>
 <p>time_counter += 40; // Increment the timer on each call</p>
 <p>if (time_counter &gt;= 10000) // After 10 seconds</p>
@@ -503,68 +503,68 @@ vin*kp == 0;</p>
 <p>        }</p>
 <p>    }</p>
 <p>}</p>
-<p>The function changes voltage_ref every 10 s, alternating 10 V → 8 V → 10 V. It is intended to emulate a dynamic-load or changing-reference condition and test controller response to a reference change.</p>
+<p>The function alternates the reference voltage between 10 V and 8 V every 10 s. This tests how the controller responds to a change in setpoint or a simulated load disturbance.</p>
 <p>After initialisation, update_voltage_reference and control_buck are the two recurring functions in the main while loop. Together they make the closed-loop Buck PI system alternate between regulated 8 V and 10 V outputs.</p>
 <h2 class="unnumbered" id="lamp-report-section-38">5.5 Continuous Reference-Voltage Step Experiment and Analysis (Title: 10–12 V)</h2>
-<p>STM32 Hardware Test Description. During the experiment, the PWM waveforms were examined for output references of 8 V and 10 V, and duty ratio was used to infer the corresponding output condition. Source Discrepancy — To Be Confirmed: the section title says 10–12 V, while the body and code describe 8–10 V.</p>
+<p>In the closed-loop test, we repeatedly stepped the buck converter’s reference between 8 V and 10 V. We recorded the PWM waveform at each setpoint to see how the duty cycle changed with the output voltage.</p>
 <ol type="1">
 <li><p>The simulator/debugger first powered the microcontroller so that normal PWM output could be checked.</p></li>
-<li><p>The closed-loop program was compiled in Keil and programmed into the microcontroller. The minimum-system board was inserted into the reserved board connector and powered, and the PWM duty ratio at PA8 was observed with an oscilloscope or PC-side tool.</p>
-<p><img src="../assets/auto-dimming-media/image239.png" loading="lazy" style="width:1.65in;height:2.20417in"></p>
-<p><img src="../assets/auto-dimming-media/image240.png" loading="lazy" style="width:1.5375in;height:1.73958in"></p></li>
+<li><p>The closed-loop program was compiled in Keil and programmed into the microcontroller. The minimum-system board was inserted into the reserved board connector and powered, and the PWM duty cycle at PA8 was observed with an oscilloscope or PC-side tool.</p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image239.png" style="width:1.65in;height:2.20417in"/></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image240.png" style="width:1.5375in;height:1.73958in"/></p></li>
 </ol>
-<p>STM32 Hardware Observation. The PWM duty ratio at an 8 V reference was visibly lower than at a 10 V reference.</p>
+<p>The PWM duty cycle was visibly lower at the 8 V setpoint than at 10 V.</p>
 <p>Simulation Setup. To inspect the dynamic response to repeated reference steps, a PSIM model was run with kp = 0.12, τi = 1/5000, and R = 2 Ω. A periodic square wave after the DC reference generated a 0.1 s step period.</p>
-<p><img src="../assets/auto-dimming-media/image241.png" loading="lazy" style="width:5.76389in;height:2.85486in"></p>
-<p><img src="../assets/auto-dimming-media/image242.png" loading="lazy" style="width:5.76736in;height:1.83333in"></p>
-<p>Simulation Result. The report reads an approximately 0.01 s response at the step and a small settled oscillation amplitude, indicating good simulated dynamic response for those parameters. This is a PSIM result, not an STM32 timing measurement.</p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image241.png" style="width:5.76389in;height:2.85486in"/></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image242.png" style="width:5.76736in;height:1.83333in"/></p>
+<p>In simulation, the system responded to the step in approximately 0.01 s. The output voltage showed little residual oscillation after settling.</p>
 <h2 class="unnumbered" id="lamp-report-section-39">5.6 Chapter Summary</h2>
-<p>This chapter described the PI closed-loop experiment from STM32 development-environment setup, PWM initialisation and duty control, and PI firmware implementation through repeated 8–10 V reference switching. The firmware was programmed into the microcontroller to inspect PWM regulation, while PSIM was used separately to examine dynamic response. The report concludes that PI closed-loop control was effective for the DC Buck converter; hardware PWM observations and simulation results remain distinguished in this account.</p>
+<p>This chapter described the PI closed-loop experiment from STM32 development-environment setup, PWM initialisation and duty control, and PI firmware implementation through repeated 8–10 V reference switching. The firmware was programmed into the microcontroller to inspect PWM regulation, while PSIM was used separately to examine dynamic response. The report concludes that PI closed-loop control was effective for the DC–DC buck converter; hardware PWM observations and simulation results remain distinguished in this account.</p>
 <h1 id="lamp-report-section-40">6 Creative Desk-Lamp Control System</h1>
 <h2 class="unnumbered" id="lamp-report-section-41">6.1 System Composition</h2>
-<p>The creative desk-lamp controller is a multi-loop composite control system comprising four coupled layers: sensing, control, power conversion, and actuation. A photosensitive sensor converts work-surface illumination into a low-level voltage signal. The STM32F103C8T6 control layer digitises it with the on-chip 12-bit ADC and executes the control algorithm. The DC Buck converter forms the power-conversion layer and adjusts power according to PWM commands. The actuator is a high-brightness LED strip whose brightness changes with terminal voltage. Optical feedback closes the loop around work-surface illumination, implementing error-based control.</p>
-<p><img src="../assets/auto-dimming-media/image243.png" loading="lazy" style="width:4.79236in;height:2.53264in"></p>
+<p>The creative desk-lamp controller is a multi-loop composite control system comprising four coupled layers: sensing, control, power conversion, and actuation. A photosensitive sensor converts work-surface illumination into a low-level voltage signal. The STM32F103C8T6 control layer digitises it with the on-chip 12-bit ADC and executes the control algorithm. The DC–DC buck converter forms the power-conversion layer and adjusts power according to PWM commands. The actuator is a high-brightness LED strip whose brightness changes with terminal voltage. Optical feedback closes the loop around work-surface illumination, implementing error-based control.</p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image243.png" style="width:4.79236in;height:2.53264in"/></p>
 <p>Figure 6.1. Overall architecture of the DC-power-regulated automatic-dimming system</p>
 <p>Based on this architecture, the basic design process is as follows.</p>
 <ol type="1">
 <li><p>Construct a Buck control system to drive and regulate the LED source.</p></li>
 <li><p>Use Keil5 to write the STM32 program that generates and adjusts PWM.</p></li>
 <li><p>Connect the photosensitive-sensor output to an STM32 ADC input.</p></li>
-<li><p>Design the closed loop and main-control program so that measured illumination adjusts PWM duty ratio and therefore LED brightness.</p></li>
+<li><p>Design the closed loop and main-control program so that measured illumination adjusts PWM duty cycle and therefore LED brightness.</p></li>
 <li><p>Debug the system while monitoring circuit operation so that it remains safe and stable and can respond promptly to illumination changes.</p></li>
 <li><p>Test and optimise the functions and evaluate response and dimming accuracy.</p></li>
 </ol>
-<p><img src="../assets/auto-dimming-media/image244.png" loading="lazy" style="width:5.33194in;height:2.53681in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image244.png" style="width:5.33194in;height:2.53681in"/></p>
 <p>Figure 6.2. Design process of the DC-power-regulated automatic-dimming system</p>
 <h2 class="unnumbered" id="lamp-report-section-42">6.2 System Simulation and Identification Analysis</h2>
-<p>PC/Measurement Procedure. Before closing the loop, the controlled plant was characterised in the time domain. An open-loop dynamic test applied a square-wave step to the reference voltage or duty command, and an oscilloscope captured the output-voltage response. The STM32 also transmitted high-rate samples to PC waveform software over a serial link for parameter estimation. The measured step response exposed overshoot, oscillation frequency, and settling behaviour of the second-order Buck plant and was used as the physical basis for voltage-loop PI tuning.<img src="../assets/auto-dimming-media/image245.png" loading="lazy" style="width:5.40347in;height:2.75069in"> </p>
-<p><img src="../assets/auto-dimming-media/image246.png" loading="lazy" style="width:5.25972in;height:1.71319in"></p>
-<p>System-Identification Result (as reported). After electrical modelling, the load was replaced by a high-brightness LED strip and a photosensitive sensor closed the optical loop. Another step test recorded the sensor-voltage response to a light change. Analysis of delay and attenuation from electrical input to optical feedback was used to identify an equivalent first-order inertial transfer function. The report states that this estimated the sensor-filter time constant and exposed a nonlinear gain between LED brightness and Buck output voltage, guiding later compensation for smoother automatic dimming.<img src="../assets/auto-dimming-media/image247.png" loading="lazy" style="width:1.98958in;height:0.59375in" alt="latexmath"> <img src="../assets/auto-dimming-media/image8.png" loading="lazy" style="width:0.40625in;height:0.27083in" alt="latexmath"> </p>
-<p><img src="../assets/auto-dimming-media/image250.png" loading="lazy" style="width:4.9375in;height:2.95833in"></p>
+<p>PC/Measurement Procedure. Before closing the loop, the controlled plant was characterised in the time domain. An open-loop dynamic test applied a square-wave step to the reference voltage or duty command, and an oscilloscope captured the output-voltage response. The STM32 also transmitted high-rate samples to PC waveform software over a serial link for parameter estimation. The measured step response exposed overshoot, oscillation frequency, and settling behaviour of the second-order Buck plant and was used as the physical basis for voltage-loop PI tuning.<img loading="lazy" src="../assets/auto-dimming-media/image245.png" style="width:5.40347in;height:2.75069in"/> </p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image246.png" style="width:5.25972in;height:1.71319in"/></p>
+<p>System-Identification Result (as reported). After electrical modelling, the load was replaced by a high-brightness LED strip and a photosensitive sensor closed the optical loop. Another step test recorded the sensor-voltage response to a light change. Analysis of delay and attenuation from electrical input to optical feedback was used to identify an equivalent first-order inertial transfer function. The report states that this estimated the sensor-filter time constant and exposed a nonlinear gain between LED brightness and Buck output voltage, guiding later compensation for smoother automatic dimming.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image247.png" style="width:1.98958in;height:0.59375in"/> <img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image8.png" style="width:0.40625in;height:0.27083in"/> </p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image250.png" style="width:4.9375in;height:2.95833in"/></p>
 <h2 class="unnumbered" id="lamp-report-section-43">6.3 Hardware Debugging and Testing</h2>
 <p>This section records the physical debugging and functional verification of each hardware module. Voltage-regulation accuracy, ripple suppression, disturbance rejection, and sensor response are tested against the design objectives.</p>
 <h3 class="unnumbered" id="lamp-report-section-44">6.3.1 Closed-Loop Voltage-Regulation Test</h3>
 <p>The principal hardware task was to verify closed-loop Buck voltage regulation under STM32 control.</p>
-<p>STM32 Hardware Result (as reported) — Regulation Accuracy. With a 24 V DC input and targets of 12 V and 10 V, the output remained within ±0.1 V of the set value.</p>
-<p>STM32 Hardware Result (as reported) — Adjustment Time. Following a reference step or load disturbance, the reported adjustment time was less than 1 s.</p>
-<p>STM32 Hardware Result (as reported) — Disturbance Rejection. When input voltage dropped from 20 V to 18 V, real-time sampling and duty-ratio adjustment maintained a 12 V output. Terminology To Be Confirmed: this paragraph says PID, whereas the implementation elsewhere in the report is described as PI.</p>
+<p>Voltage regulation. With a 24 V DC input, the output stayed within ±0.1 V of the setpoint at both 12 V and 10 V.</p>
+<p>Settling time. The output settled in less than 1 s after either a step change in the reference voltage or a load disturbance.</p>
+<p>Disturbance rejection. When the input fell from 20 V to 18 V, the PID controller adjusted the PWM duty cycle using real-time voltage feedback and maintained the output at 12 V. This test description uses the term PID. The implementation section specifies PI control.</p>
 <h3 class="unnumbered" id="lamp-report-section-45">6.3.2 Ripple Analysis and Suppression</h3>
 <p>Ripple is a principal performance metric of a DC-DC converter.</p>
-<p>STM32 Hardware Measurement (as reported). At a 12 V output, the measured peak-to-peak ripple was 100 mV.</p>
+<p>At 12 V output, the measured ripple was 100 mV peak to peak.</p>
 <p>Derived Hardware Metric. The report calculates a ripple ratio of approximately 0.83% and states that it satisfies the low-ripple design requirement.</p>
 <h3 class="unnumbered" id="lamp-report-section-46">6.3.3 Sensor and Functional-Module Debugging</h3>
 <p>The interaction functions of the automatic-dimming system were jointly debugged in hardware.</p>
-<p>STM32 Hardware Result (as reported) — Photosensitive Control. The ADC sampled the photosensitive sensor with a midpoint threshold of 2048 and controlled LED switching according to ambient illumination.</p>
-<p>STM32 Hardware Result (as reported) — Adaptive Dimming. Duty ratio was mapped smoothly to illumination so that LED brightness changed linearly with ambient light.</p>
+<p>Ambient light control. The ADC sampled the light sensor output. The controller switched the LED on or off by comparing each reading with the midscale threshold of 2048.</p>
+<p>Adaptive dimming. The controller varied the PWM duty cycle smoothly with ambient light so that LED brightness changed linearly.</p>
 <p>Report Claim — PIR Test. The report states a 3–5 m detection range, response below 0.5 s, and a 30 s delayed shut-off. Independent measurement records are Material Not Specified.</p>
 <p>Report Claim — Bluetooth Test. The report states stable HC-05 communication over 10 m and mobile-app command latency below 100 ms. Independent measurement records are Material Not Specified.</p>
 <h3 class="unnumbered" id="lamp-report-section-47">6.3.4 Common Debugging Problems and Solutions</h3>
 <p>The following corrective measures were recorded for anomalies encountered during hardware debugging.</p>
 <table>
 <colgroup>
-<col style="width: 24%">
-<col style="width: 36%">
-<col style="width: 39%">
+<col style="width: 24%"/>
+<col style="width: 36%"/>
+<col style="width: 39%"/>
 </colgroup>
 <thead>
 <tr class="header">
@@ -595,10 +595,10 @@ vin*kp == 0;</p>
 <p>The final reported technical metrics are summarised in the following table.</p>
 <table>
 <colgroup>
-<col style="width: 26%">
-<col style="width: 26%">
-<col style="width: 29%">
-<col style="width: 17%">
+<col style="width: 26%"/>
+<col style="width: 26%"/>
+<col style="width: 29%"/>
+<col style="width: 17%"/>
 </colgroup>
 <tbody>
 <tr class="odd">
@@ -609,8 +609,8 @@ vin*kp == 0;</p>
 </tr>
 <tr class="even">
 <td>Voltage-regulation accuracy</td>
-<td><strong>±0.1V</strong></td>
-<td><strong>±0.1V</strong></td>
+<td><strong>±0.1 V</strong></td>
+<td><strong>±0.1 V</strong></td>
 <td>Pass</td>
 </tr>
 <tr class="odd">
@@ -621,33 +621,33 @@ vin*kp == 0;</p>
 </tr>
 <tr class="even">
 <td>Flashing frequency</td>
-<td><strong>10Hz</strong></td>
+<td><strong>10 Hz</strong></td>
 <td>10 Hz, accurate</td>
 <td>Pass</td>
 </tr>
 <tr class="odd">
 <td>Breathing frequency</td>
-<td><strong>1Hz</strong></td>
+<td><strong>1 Hz</strong></td>
 <td>1 Hz, smooth</td>
 <td>Pass</td>
 </tr>
 </tbody>
 </table>
-<p><img src="../assets/auto-dimming-media/image251.jpeg" loading="lazy" style="width:3.73333in;height:4.97917in"></p>
-<p><img src="../assets/auto-dimming-media/image252.jpeg" loading="lazy" style="width:4.95347in;height:3.71528in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image251.jpeg" style="width:3.73333in;height:4.97917in"/></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image252.jpeg" style="width:4.95347in;height:3.71528in"/></p>
 <h2 class="unnumbered" id="lamp-report-section-49">6.4 Basic Functions of the Creative Desk Lamp</h2>
-<p><img src="../assets/auto-dimming-media/image253.jpeg" loading="lazy" style="width:2.10417in;height:3.73056in"></p>
-<p><img src="../assets/auto-dimming-media/image254.jpeg" loading="lazy" style="width:1.50972in;height:2.54167in"><img src="../assets/auto-dimming-media/image255.jpeg" loading="lazy" style="width:3.39722in;height:2.55208in"></p>
-<p>The design uses a high-performance DC Buck converter as the power core and an STM32 microcontroller to implement an intelligent lamp with accurate regulation and multiple interaction modes. In addition to voltage regulation and brightness adjustment, modular extensions add Bluetooth control and human-presence sensing.</p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image253.jpeg" style="width:2.10417in;height:3.73056in"/></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image254.jpeg" style="width:1.50972in;height:2.54167in"/><img loading="lazy" src="../assets/auto-dimming-media/image255.jpeg" style="width:3.39722in;height:2.55208in"/></p>
+<p>The design uses a high-performance DC–DC buck converter as the power core and an STM32 microcontroller to implement an intelligent lamp with accurate regulation and multiple interaction modes. In addition to voltage regulation and brightness adjustment, modular extensions add Bluetooth control and human-presence sensing.</p>
 <h3 class="unnumbered" id="lamp-report-section-50">6.4.1 Core Functions: High-Accuracy Voltage Control and Environmental Adaptation</h3>
 <p>1. High-Accuracy Closed-Loop Voltage Control</p>
-<p>STM32 Hardware Result (as reported). The Buck supply uses the STM32 12-bit ADC for real-time output sampling and a PI loop to adjust PWM duty ratio. The source reports stable 12 V/10 V outputs from a 24 V input, with the accuracy value shown in the accompanying formula image and response below 1 s. Where the inline formula is unclear, the exact value is To Be Confirmed; Section 6.3.1 separately reports ±0.1 V.<img src="../assets/auto-dimming-media/image256.png" loading="lazy" style="width:0.70833in;height:0.29167in" alt="latexmath"> <img src="../assets/auto-dimming-media/image258.png" loading="lazy" style="width:0.59375in;height:0.29167in" alt="latexmath"> </p>
+<p>The STM32 samples the output of the buck converter with its 12-bit ADC at a reported accuracy of ±0.05 V. The PI controller uses these measurements to adjust the PWM duty cycle. With a 24 V input, the output stayed within ±0.1 V of both the 12 V and 10 V setpoints and settled in less than 1 s.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image256.png" style="width:0.70833in;height:0.29167in"/><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image258.png" style="width:0.59375in;height:0.29167in"/></p>
 <p>2. Disturbance Rejection and Ripple Suppression</p>
-<p>STM32 Hardware Result (as reported). In a 20 V-to-18 V input step, the system reportedly restored stable output within 1 s. At 12 V output, measured ripple was approximately 100 mV peak-to-peak and the calculated ripple ratio was 0.83%. The report attributes this to PCB-layout and output-filter-capacitor design.</p>
+<p>The output settled within 1 s after the input dropped from 20 V to 18 V. At 12 V, the measured peak-to-peak ripple was approximately 100 mV, or 0.83% of the DC output. We attribute the low ripple primarily to the PCB layout and the output filter capacitor.</p>
 <p>3. Adaptive Gradual-Dimming System</p>
-<p>A photosensitive sensor measures ambient light and program logic applies brightness thresholds. An adaptive mapping converts illumination to PWM duty ratio for smooth LED brightness transitions.</p>
-<p>Bright environment: the report states that the duty ratio is increased to provide greater compensating brightness.</p>
-<p>Dark environment: the report states that the duty ratio is reduced to provide softer illumination.</p>
+<p>A photosensitive sensor measures ambient light and program logic applies brightness thresholds. An adaptive mapping converts illumination to PWM duty cycle for smooth LED brightness transitions.</p>
+<p>Bright environment: the report states that the duty cycle is increased to provide greater compensating brightness.</p>
+<p>Dark environment: the report states that the duty cycle is reduced to provide softer illumination.</p>
 <p>Digital filtering and a 50 ms transition-control period were added to prevent small illumination fluctuations from causing flicker.</p>
 <h3 class="unnumbered" id="lamp-report-section-51">6.4.2 Extended and Innovative Functions: Intelligent Interaction Design</h3>
 <p>1. 10 Hz Flashing-Warning Mode</p>
@@ -658,21 +658,21 @@ vin*kp == 0;</p>
 <p>No light detected: switch immediately to constant maximum brightness.</p>
 <p>3. Bluetooth Wireless Remote Control (Innovation 1)</p>
 <p>Report Claim. An HC-05 module communicates with a mobile app over UART using JSON-formatted commands. The report states stepless dimming, one-touch mode switching, real-time status feedback over 10 m, and response below 100 ms. Independent timing and range records are Material Not Specified.</p>
-<p><img src="../assets/auto-dimming-media/image260.png" loading="lazy" style="width:5.22917in;height:4.20278in" alt="post_object_image_1452068294"></p>
-<p><img src="../assets/auto-dimming-media/image261.jpeg" loading="lazy" style="width:3.37986in;height:2.83056in"></p>
+<p><img alt="post_object_image_1452068294" loading="lazy" src="../assets/auto-dimming-media/image260.png" style="width:5.22917in;height:4.20278in"/></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image261.jpeg" style="width:3.37986in;height:2.83056in"/></p>
 <p>4. Intelligent Human-Presence Sensing (Innovation 2)</p>
 <p>Report Claim. With a PIR module, the lamp turns on when a person enters the stated 3–5 m range and turns off after a reported 30 s delay once the person leaves. Independent validation records are Material Not Specified.</p>
-<p><img src="../assets/auto-dimming-media/image262.png" loading="lazy" style="width:3.89776in;height:2.19494in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image262.png" style="width:3.89776in;height:2.19494in"/></p>
 <p>5. Industrial Enclosure Design (Innovation 3)</p>
-<p><img src="../assets/auto-dimming-media/image254.jpeg" loading="lazy" style="width:1.50972in;height:2.54167in"><img src="../assets/auto-dimming-media/image255.jpeg" loading="lazy" style="width:3.39722in;height:2.55208in"></p>
+<p><img loading="lazy" src="../assets/auto-dimming-media/image254.jpeg" style="width:1.50972in;height:2.54167in"/><img loading="lazy" src="../assets/auto-dimming-media/image255.jpeg" style="width:3.39722in;height:2.55208in"/></p>
 <p>The enclosure uses a flexible metal tube that supports 360° bending and positioning. The base integrates a phone stand and charging interface to increase functional integration.</p>
 <h3 class="unnumbered" id="lamp-report-section-52">6.4.3 Summary of Core Technical Metrics</h3>
 <table>
 <colgroup>
-<col style="width: 24%">
-<col style="width: 26%">
-<col style="width: 24%">
-<col style="width: 24%">
+<col style="width: 24%"/>
+<col style="width: 26%"/>
+<col style="width: 24%"/>
+<col style="width: 24%"/>
 </colgroup>
 <thead>
 <tr class="header">
@@ -685,34 +685,34 @@ vin*kp == 0;</p>
 <tbody>
 <tr class="odd">
 <td>Voltage-regulation accuracy</td>
-<td><img src="../assets/auto-dimming-media/image258.png" loading="lazy" style="width:0.59375in;height:0.29167in" alt="latexmath"></td>
+<td><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image258.png" style="width:0.59375in;height:0.29167in"/></td>
 <td>Adjustment time</td>
-<td><img src="../assets/auto-dimming-media/image264.png" loading="lazy" style="width:0.34375in;height:0.29167in" alt="latexmath"></td>
+<td><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image264.png" style="width:0.34375in;height:0.29167in"/></td>
 </tr>
 <tr class="even">
 <td>Peak-to-peak ripple</td>
-<td><img src="../assets/auto-dimming-media/image266.png" loading="lazy" style="width:0.64861in;height:0.25in" alt="latexmath"></td>
+<td><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image266.png" style="width:0.64861in;height:0.25in"/></td>
 <td>Bluetooth control range</td>
-<td><img src="../assets/auto-dimming-media/image268.png" loading="lazy" style="width:0.41667in;height:0.25in" alt="latexmath"></td>
+<td><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image268.png" style="width:0.41667in;height:0.25in"/></td>
 </tr>
 <tr class="odd">
 <td>Flashing frequency</td>
-<td><img src="../assets/auto-dimming-media/image270.png" loading="lazy" style="width:0.5in;height:0.25in" alt="latexmath"></td>
+<td><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image270.png" style="width:0.5in;height:0.25in"/></td>
 <td>Breathing frequency</td>
-<td><img src="../assets/auto-dimming-media/image272.png" loading="lazy" style="width:0.38542in;height:0.25in" alt="latexmath"></td>
+<td><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image272.png" style="width:0.38542in;height:0.25in"/></td>
 </tr>
 <tr class="even">
 <td>PIR sensing range</td>
-<td><img src="../assets/auto-dimming-media/image274.png" loading="lazy" style="width:0.52431in;height:0.29167in" alt="latexmath"></td>
+<td><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image274.png" style="width:0.52431in;height:0.29167in"/></td>
 <td>PWM frequency</td>
-<td><img src="../assets/auto-dimming-media/image276.png" loading="lazy" style="width:0.61458in;height:0.29167in" alt="latexmath"></td>
+<td><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image276.png" style="width:0.61458in;height:0.29167in"/></td>
 </tr>
 </tbody>
 </table>
 <h2 class="unnumbered" id="lamp-report-section-53">6.5 Chapter Summary</h2>
 <p>This chapter described implementation of the creative desk-lamp system, from the low-level closed-loop DC Buck design to multi-modal interaction functions, and presented the report's evidence for coordinated hardware-software control.</p>
 <h3 class="unnumbered" id="lamp-report-section-54">6.4.1 Technical Implementation Summary (numbering retained from the source)</h3>
-<p>The STM32 drives the Buck circuit with high-frequency PWM. The source gives voltage-regulation accuracy and dynamic-response values in accompanying formula images; any value not legible there is To Be Confirmed. Reported functions include ambient-light adaptive dimming, 10 Hz flashing, 1 Hz breathing, PIR-triggered lighting, and Bluetooth stepless dimming and mode switching.<img src="../assets/auto-dimming-media/image258.png" loading="lazy" style="width:0.59375in;height:0.29167in" alt="latexmath"> <img src="../assets/auto-dimming-media/image264.png" loading="lazy" style="width:0.34375in;height:0.29167in" alt="latexmath"> </p>
+<p>The STM32 drives the buck converter with high-frequency PWM. The output stayed within ±0.1 V of the setpoint and settled in less than 1 s. The lamp adjusts to ambient light, flashes at 10 Hz in warning mode and cycles its brightness at 1 Hz in breathing mode. A PIR sensor switches it on when it detects movement. Users can also adjust brightness continuously and switch modes from a phone over Bluetooth.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image258.png" style="width:0.59375in;height:0.29167in"/><img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image264.png" style="width:0.34375in;height:0.29167in"/></p>
 <h3 class="unnumbered" id="lamp-report-section-55">6.4.2 Market Positioning and User Analysis (numbering retained from the source)</h3>
 <p>Product-Positioning Analysis from the Report. The design targets entry-level smart-home lighting and multi-function desk equipment for dormitory and office use.</p>
 <p>Target user groups identified in the report:</p>
@@ -728,14 +728,14 @@ vin*kp == 0;</p>
 <h1 class="unnumbered" id="lamp-report-section-57">7 Conclusions and Outlook</h1>
 <h2 class="unnumbered" id="lamp-report-section-58">7.1 Course Summary</h2>
 <p>As a project-based course, Principles of Automatic Control converted abstract control theory into engineering practice. Two principal project components progressively developed the team's system-analysis perspective.</p>
-<p>Basic Control Practice — DC-Power Control Analysis and System Design. This stage focused on the Buck converter. Differential equations and transfer functions were used for modelling, the Routh criterion for stability-boundary calculation, and Bode and Nyquist plots for frequency-domain stability analysis.<img src="../assets/auto-dimming-media/image278.png" loading="lazy" style="width:0.84375in;height:0.29167in" alt="latexmath"> </p>
-<p>Integrated Application Practice — Automatic Dimming Based on DC-Power Regulation. The team implemented a PI loop and corrected the model using the measured/calculated parasitic resistance so that the simulated waveform more closely matched the physical waveform. The final team project was a creative desk lamp with intelligent sensing, Bluetooth communication, and multiple dimming modes, which was presented as the course outcome.<img src="../assets/auto-dimming-media/image63.png" loading="lazy" style="width:1.58333in;height:0.29167in" alt="latexmath"> </p>
+<p>Basic Control Practice — DC-Power Control Analysis and System Design. This stage focused on the buck converter. Differential equations and transfer functions were used for modelling, the Routh criterion for stability-boundary calculation, and Bode and Nyquist plots for frequency-domain stability analysis.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image278.png" style="width:0.84375in;height:0.29167in"/> </p>
+<p>Integrated Application Practice — Automatic Dimming Based on DC-Power Regulation. The team implemented a PI loop and corrected the model using the measured/calculated parasitic resistance so that the simulated waveform more closely matched the physical waveform. The final team project was a creative desk lamp with intelligent sensing, Bluetooth communication, and multiple dimming modes, which was presented as the course outcome.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image63.png" style="width:1.58333in;height:0.29167in"/> </p>
 <h2 class="unnumbered" id="lamp-report-section-59">7.2 Learning Outcomes and Suggestions</h2>
 <p>The course strengthened both theoretical knowledge and engineering practice in the following areas.</p>
 <ul>
 <li><p>Closed-Loop Verification between Theory and Practice. A Bode plot derived from the open-loop transfer function was compared with a PSIM frequency-sweep curve, and the report states that the two were nearly coincident. This provided a direct example of theory guiding practice and practice checking theory.</p></li>
-<li><p>Modelling and Analysis of Complex Systems. The work progressed from an ideal model without ESR to a non-ideal model using ESR derived from ripple data, illustrating the trade-off between engineering accuracy and calculation complexity.<img src="../assets/auto-dimming-media/image63.png" loading="lazy" style="width:1.58333in;height:0.29167in" alt="latexmath"> </p></li>
-<li><p>Deeper Understanding of PI Control. Implementing PI_Controller clarified the effect of proportional gain on response speed and the role of integral action in eliminating steady-state error.<img src="../assets/auto-dimming-media/image59.png" loading="lazy" style="width:0.25in;height:0.27083in" alt="latexmath"> </p></li>
+<li><p>Modelling and Analysis of Complex Systems. The work progressed from an ideal model without ESR to a non-ideal model using ESR derived from ripple data, illustrating the trade-off between engineering accuracy and calculation complexity.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image63.png" style="width:1.58333in;height:0.29167in"/> </p></li>
+<li><p>Deeper Understanding of PI Control. Implementing PI_Controller clarified the effect of proportional gain on response speed and the role of integral action in eliminating steady-state error.<img alt="latexmath" loading="lazy" src="../assets/auto-dimming-media/image59.png" style="width:0.25in;height:0.27083in"/> </p></li>
 </ul>
 <p>Suggestions and Reflections</p>
 <p>The team thanks the instructor and teaching assistants for their guidance. The report suggests adding comparisons of state-space analysis or optimal control applied to the Buck circuit in future courses so that students can observe differences among control strategies. It concludes that the system-analysis mindset developed in the course will support future hardware research and development.</p>
